@@ -1,0 +1,7 @@
+mldsa_44_verify_test.json: numberOfTests 181, 181 tests run (104 invalid, 77 valid), 0 mismatches
+  new test tcId 181 (github/RatioLabsEU/pqc-edge-vectors/hint-padding 0.1): expected invalid, verifier says reject -> OK; flags ['InvalidHintsEncoding']
+mldsa_65_verify_test.json: numberOfTests 211, 211 tests run (132 invalid, 79 valid), 0 mismatches
+  new test tcId 211 (github/RatioLabsEU/pqc-edge-vectors/hint-padding 0.1): expected invalid, verifier says reject -> OK; flags ['InvalidHintsEncoding']
+mldsa_87_verify_test.json: numberOfTests 242, 242 tests run (171 invalid, 71 valid), 0 mismatches
+  new test tcId 242 (github/RatioLabsEU/pqc-edge-vectors/hint-padding 0.1): expected invalid, verifier says reject -> OK; flags ['InvalidHintsEncoding']
+total mismatches: 0

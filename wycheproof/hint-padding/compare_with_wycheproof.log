@@ -1,0 +1,118 @@
+## A. Wycheproof hint tests (InvalidHintsEncoding, or 'hint' in the comment)
+ML-DSA-44 tcId 13 [github/gendx] invalid ['ModifiedSignature'] | signature with a bit flip in hints | indices in use 62 of 80; non-zero padding bytes at none
+ML-DSA-44 tcId 15 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with hints in reverse order | indices in use 66 of 80; non-zero padding bytes at none
+ML-DSA-44 tcId 16 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with too many hints (causing a buffer overflow) | counters out of range or decreasing: padding not defined
+ML-DSA-44 tcId 17 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with non-zero padding in hints | indices in use 66 of 80; non-zero padding bytes at 66-79 (values [42])
+ML-DSA-44 tcId 18 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with a repeated hint | indices in use 67 of 80; non-zero padding bytes at none
+ML-DSA-44 tcId 19 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with omega+1 hints (causing a buffer overflow) | counters out of range or decreasing: padding not defined
+ML-DSA-44 tcId 135 [github/FiloSottile/hintlimits] valid ['BoundaryCondition'] | valid signature with maximum (ω) hints | indices in use 80 of 80; non-zero padding bytes at none
+ML-DSA-44 tcId 136 [github/FiloSottile/hintlimits] valid ['BoundaryCondition'] | valid signature where one polynomial has zero hints | indices in use 37 of 80; non-zero padding bytes at none
+ML-DSA-44 tcId 137 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: hint limit goes backwards (limit < idx) | counters out of range or decreasing: padding not defined
+ML-DSA-44 tcId 138 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: crafted hint section with last limit=255, strictly increasing indices read past hint section causing buffer overread | counters out of range or decreasing: padding not defined
+ML-DSA-44 tcId 139 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: crafted hint section with last limit=ω+k+1=85, reads one byte past hint section | counters out of range or decreasing: padding not defined
+ML-DSA-44 tcId 147 [github/gendx] valid ['ValidSignature', 'BoundaryCondition', 'ZeroPublicKey'] | signature that calls use_hint(1, 0) | indices in use 1 of 80; non-zero padding bytes at none
+ML-DSA-44 tcId 148 [github/gendx] invalid ['InvalidSignature', 'BoundaryCondition', 'ZeroPublicKey'] | invalid signature that calls use_hint(1, 0) | indices in use 1 of 80; non-zero padding bytes at none
+ML-DSA-65 tcId 14 [github/gendx] invalid ['ModifiedSignature'] | signature with a bit flip in hints | indices in use 43 of 55; non-zero padding bytes at none
+ML-DSA-65 tcId 16 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with hints in reverse order | indices in use 32 of 55; non-zero padding bytes at none
+ML-DSA-65 tcId 17 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with too many hints (causing a buffer overflow) | counters out of range or decreasing: padding not defined
+ML-DSA-65 tcId 18 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with non-zero padding in hints | indices in use 32 of 55; non-zero padding bytes at 32-54 (values [42])
+ML-DSA-65 tcId 19 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with a repeated hint | indices in use 33 of 55; non-zero padding bytes at none
+ML-DSA-65 tcId 20 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with omega+1 hints (causing a buffer overflow) | counters out of range or decreasing: padding not defined
+ML-DSA-65 tcId 148 [github/FiloSottile/hintlimits] valid ['BoundaryCondition'] | valid signature with maximum (ω) hints | indices in use 55 of 55; non-zero padding bytes at none
+ML-DSA-65 tcId 149 [github/FiloSottile/hintlimits] valid ['BoundaryCondition'] | valid signature where one polynomial has zero hints | indices in use 25 of 55; non-zero padding bytes at none
+ML-DSA-65 tcId 150 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: hint limit goes backwards (limit < idx) | counters out of range or decreasing: padding not defined
+ML-DSA-65 tcId 151 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: crafted hint section with last limit=255, strictly increasing indices read past hint section causing buffer overread | counters out of range or decreasing: padding not defined
+ML-DSA-65 tcId 152 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: crafted hint section with last limit=ω+k+1=62, reads one byte past hint section | counters out of range or decreasing: padding not defined
+ML-DSA-65 tcId 160 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: signature with ω+1 hints, encoded so the extra hint overlaps with limits[0] | counters out of range or decreasing: padding not defined
+ML-DSA-65 tcId 161 [github/gendx] valid ['ValidSignature', 'BoundaryCondition', 'ZeroPublicKey'] | signature that calls use_hint(1, 0) | indices in use 1 of 55; non-zero padding bytes at none
+ML-DSA-65 tcId 162 [github/gendx] invalid ['InvalidSignature', 'BoundaryCondition', 'ZeroPublicKey'] | invalid signature that calls use_hint(1, 0) | indices in use 1 of 55; non-zero padding bytes at none
+ML-DSA-87 tcId 16 [github/gendx] invalid ['ModifiedSignature'] | signature with a bit flip in hints | indices in use 49 of 75; non-zero padding bytes at none
+ML-DSA-87 tcId 18 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with hints in reverse order | indices in use 62 of 75; non-zero padding bytes at none
+ML-DSA-87 tcId 19 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with too many hints (causing a buffer overflow) | counters out of range or decreasing: padding not defined
+ML-DSA-87 tcId 20 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with non-zero padding in hints | indices in use 62 of 75; non-zero padding bytes at 62-74 (values [42])
+ML-DSA-87 tcId 21 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with a repeated hint | indices in use 63 of 75; non-zero padding bytes at none
+ML-DSA-87 tcId 22 [github/gendx] invalid ['InvalidHintsEncoding'] | signature with omega+1 hints (causing a buffer overflow) | counters out of range or decreasing: padding not defined
+ML-DSA-87 tcId 161 [github/FiloSottile/hintlimits] valid ['BoundaryCondition'] | valid signature with maximum (ω) hints | indices in use 75 of 75; non-zero padding bytes at none
+ML-DSA-87 tcId 162 [github/FiloSottile/hintlimits] valid ['BoundaryCondition'] | valid signature where one polynomial has zero hints | indices in use 61 of 75; non-zero padding bytes at none
+ML-DSA-87 tcId 163 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: hint limit goes backwards (limit < idx) | counters out of range or decreasing: padding not defined
+ML-DSA-87 tcId 164 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: crafted hint section with last limit=255, strictly increasing indices read past hint section causing buffer overread | counters out of range or decreasing: padding not defined
+ML-DSA-87 tcId 165 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: crafted hint section with last limit=ω+k+1=84, reads one byte past hint section | counters out of range or decreasing: padding not defined
+ML-DSA-87 tcId 173 [github/FiloSottile/hintlimits] invalid ['InvalidHintsEncoding'] | invalid: signature with ω+1 hints, encoded so the extra hint overlaps with limits[0] | counters out of range or decreasing: padding not defined
+ML-DSA-87 tcId 174 [github/gendx] valid ['ValidSignature', 'BoundaryCondition', 'ZeroPublicKey'] | signature that calls use_hint(1, 0) | indices in use 1 of 75; non-zero padding bytes at none
+ML-DSA-87 tcId 175 [github/gendx] invalid ['InvalidSignature', 'BoundaryCondition', 'ZeroPublicKey'] | invalid signature that calls use_hint(1, 0) | indices in use 1 of 75; non-zero padding bytes at none
+
+## B. Wycheproof tests with a ctx field
+ML-DSA-44 tcId 2 [github/gendx] valid ['ValidSignature'] | ctx 0 bytes, zero bytes: 0 | empty provided context
+ML-DSA-44 tcId 3 [github/gendx] valid ['ValidSignature'] | ctx 7 bytes, zero bytes: 0 | non-empty context
+ML-DSA-44 tcId 4 [github/gendx] valid ['ValidSignature'] | ctx 255 bytes, zero bytes: 0 | longest context
+ML-DSA-44 tcId 5 [github/gendx] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 0 | context too long
+ML-DSA-44 tcId 140 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with length byte 0x00 (len mod 256)
+ML-DSA-44 tcId 141 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with length byte 0xFF (min(len, 255))
+ML-DSA-44 tcId 142 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with 2-byte big-endian length 0x0100
+ML-DSA-44 tcId 143 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with 2-byte little-endian length 0x0001
+ML-DSA-44: 180 tests in all
+ML-DSA-65 tcId 2 [github/gendx] valid ['ValidSignature'] | ctx 0 bytes, zero bytes: 0 | empty provided context
+ML-DSA-65 tcId 3 [github/gendx] valid ['ValidSignature'] | ctx 7 bytes, zero bytes: 0 | non-empty context
+ML-DSA-65 tcId 4 [github/gendx] valid ['ValidSignature'] | ctx 255 bytes, zero bytes: 0 | longest context
+ML-DSA-65 tcId 5 [github/gendx] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 0 | context too long
+ML-DSA-65 tcId 153 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with length byte 0x00 (len mod 256)
+ML-DSA-65 tcId 154 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with length byte 0xFF (min(len, 255))
+ML-DSA-65 tcId 155 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with 2-byte big-endian length 0x0100
+ML-DSA-65 tcId 156 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with 2-byte little-endian length 0x0001
+ML-DSA-65: 210 tests in all
+ML-DSA-87 tcId 2 [github/gendx] valid ['ValidSignature'] | ctx 0 bytes, zero bytes: 0 | empty provided context
+ML-DSA-87 tcId 3 [github/gendx] valid ['ValidSignature'] | ctx 7 bytes, zero bytes: 0 | non-empty context
+ML-DSA-87 tcId 4 [github/gendx] valid ['ValidSignature'] | ctx 255 bytes, zero bytes: 0 | longest context
+ML-DSA-87 tcId 5 [github/gendx] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 0 | context too long
+ML-DSA-87 tcId 166 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with length byte 0x00 (len mod 256)
+ML-DSA-87 tcId 167 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with length byte 0xFF (min(len, 255))
+ML-DSA-87 tcId 168 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with 2-byte big-endian length 0x0100
+ML-DSA-87 tcId 169 [github/FiloSottile/ctxlen] invalid ['InvalidContext'] | ctx 256 bytes, zero bytes: 256 | invalid: 256-byte context signed with 2-byte little-endian length 0x0001
+ML-DSA-87: 241 tests in all
+
+## C. Measured faults that E10 vectors detect, vector by vector
+(only faults that some E10 vector detects are listed; FP = accepts an invalid vector, FN = rejects a valid one)
+
+### Blind ML-DSA mutants (blind_mldsa.MUTANTS), all 18 E10 vectors per set; W from mutants_blind.md
+fault | E10 vectors that detect it (tcId:FP/FN/ERR per set) | W cell in the table | 'Detected by' in the table
+ctx_no_limit | 44: 13:FP 15:FP; 65: 13:FP 15:FP; 87: 13:FP 15:FP | W 6/0/0 | both
+ctx_255_rejected | 44: 9:FN; 65: 9:FN; 87: 9:FN | W 0/3/0 | both
+ctx_as_c_string | 44: -; 65: -; 87: 9:FN | W 0/0/0 | only ours
+hint_no_zero_padding | 44: 17:FP 18:FP; 65: 17:FP 18:FP; 87: 17:FP 18:FP | W 3/0/0 | both
+hint_padding_skips_last | 44: 17:FP; 65: 17:FP; 87: 17:FP | W 0/0/0 | only ours
+usehint_r0_zero | 44: 10:FN 11:FP; 65: 10:FN 11:FP; 87: 10:FN 11:FP | W 0/3/0 | both
+
+### mutants_mldsa.MUTANTS, E10 tcIds 7, 17, 18 only; W from mutants_mldsa.md
+fault | E10 vectors that detect it (tcId:FP/FN/ERR per set) | W cell in the table | 'Detected by' in the table
+hint: padding not checked | 44: 17:FP 18:FP; 65: 17:FP 18:FP; 87: 17:FP 18:FP | W 3/0/0 | both
+
+### mutants_mldsa.LENIENT, E10 tcIds 7, 17, 18 only; W from mutants_mldsa_lenient.md
+fault | E10 vectors that detect it (tcId:FP/FN/ERR per set) | W cell in the table | 'Detected by' in the table
+lenient: non-zero padding in the hints | 44: 17:FP 18:FP; 65: 17:FP 18:FP; 87: 17:FP 18:FP | W 3/0/0 | both
+
+### mutants_mldsa.REAL, E10 tcIds 7, 17, 18 only; W from mutants_mldsa_real.md
+fault | E10 vectors that detect it (tcId:FP/FN/ERR per set) | W cell in the table | 'Detected by' in the table
+
+E10 tcId 7 detects: no measured fault
+E10 tcId 17 detects: hint: padding not checked; hint_no_zero_padding; hint_padding_skips_last; lenient: non-zero padding in the hints
+E10 tcId 18 detects: hint: padding not checked; hint_no_zero_padding; lenient: non-zero padding in the hints
+
+## D. Hint-padding faults on the Wycheproof files, before and after the merge
+blind hint_padding_skips_last | before | mldsa_44_verify_test.json | FP/FN/ERR 0/0/0 | tcIds -
+blind hint_padding_skips_last | before | mldsa_65_verify_test.json | FP/FN/ERR 0/0/0 | tcIds -
+blind hint_padding_skips_last | before | mldsa_87_verify_test.json | FP/FN/ERR 0/0/0 | tcIds -
+blind hint_padding_skips_last | after | mldsa_44_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [181]
+blind hint_padding_skips_last | after | mldsa_65_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [211]
+blind hint_padding_skips_last | after | mldsa_87_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [242]
+blind hint_no_zero_padding | before | mldsa_44_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [17]
+blind hint_no_zero_padding | before | mldsa_65_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [18]
+blind hint_no_zero_padding | before | mldsa_87_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [20]
+blind hint_no_zero_padding | after | mldsa_44_verify_test.json | FP/FN/ERR 2/0/0 | tcIds [17, 181]
+blind hint_no_zero_padding | after | mldsa_65_verify_test.json | FP/FN/ERR 2/0/0 | tcIds [18, 211]
+blind hint_no_zero_padding | after | mldsa_87_verify_test.json | FP/FN/ERR 2/0/0 | tcIds [20, 242]
+mutants_mldsa 'hint: padding not checked' | before | mldsa_44_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [17]
+mutants_mldsa 'hint: padding not checked' | before | mldsa_65_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [18]
+mutants_mldsa 'hint: padding not checked' | before | mldsa_87_verify_test.json | FP/FN/ERR 1/0/0 | tcIds [20]
+mutants_mldsa 'hint: padding not checked' | after | mldsa_44_verify_test.json | FP/FN/ERR 2/0/0 | tcIds [17, 181]
+mutants_mldsa 'hint: padding not checked' | after | mldsa_65_verify_test.json | FP/FN/ERR 2/0/0 | tcIds [18, 211]
+mutants_mldsa 'hint: padding not checked' | after | mldsa_87_verify_test.json | FP/FN/ERR 2/0/0 | tcIds [20, 242]

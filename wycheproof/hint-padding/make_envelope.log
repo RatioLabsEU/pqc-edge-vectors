@@ -1,0 +1,15 @@
+envelope_mldsa_44.json: 1 test(s); source github/RatioLabsEU/pqc-edge-vectors/hint-padding 0.1
+  our tcId 17: differs from tcId 1 only in signature byte 2415 = hint index byte omega - 1 = 79 (67 of the 80 index bytes in use), 0 -> 1; flags ['HintPadding'] -> ['InvalidHintsEncoding']
+  publicKeyDer: SPKI prefix 30820532300b06096086480165030403110382052100 (the same as the first group of the Wycheproof file) + publicKey
+  test keys: ['comment', 'msg', 'sig', 'result', 'flags']
+  notes: none (every flag is already defined by Wycheproof)
+envelope_mldsa_65.json: 1 test(s); source github/RatioLabsEU/pqc-edge-vectors/hint-padding 0.1
+  our tcId 17: differs from tcId 1 only in signature byte 3302 = hint index byte omega - 1 = 54 (32 of the 55 index bytes in use), 0 -> 1; flags ['HintPadding'] -> ['InvalidHintsEncoding']
+  publicKeyDer: SPKI prefix 308207b2300b0609608648016503040312038207a100 (the same as the first group of the Wycheproof file) + publicKey
+  test keys: ['comment', 'msg', 'sig', 'result', 'flags']
+  notes: none (every flag is already defined by Wycheproof)
+envelope_mldsa_87.json: 1 test(s); source github/RatioLabsEU/pqc-edge-vectors/hint-padding 0.1
+  our tcId 17: differs from tcId 1 only in signature byte 4618 = hint index byte omega - 1 = 74 (38 of the 75 index bytes in use), 0 -> 1; flags ['HintPadding'] -> ['InvalidHintsEncoding']
+  publicKeyDer: SPKI prefix 30820a32300b060960864801650304031303820a2100 (the same as the first group of the Wycheproof file) + publicKey
+  test keys: ['comment', 'msg', 'sig', 'result', 'flags']
+  notes: none (every flag is already defined by Wycheproof)

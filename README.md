@@ -51,6 +51,7 @@ The notes and tests of the earlier parts are in
 | [`schemas/`](schemas/) | The JSON schemas of the families that Wycheproof has no schema for |
 | [`measurements/`](measurements/) | What the public vectors exercise, the defects that have existed, and the injected-fault measurements |
 | [`cross-checks/`](cross-checks/) | The adapters and scripts that run the vectors against other implementations, with the logs of our runs |
+| [`wycheproof/`](wycheproof/) | What is needed to rebuild, from this repository, the vectors proposed to [C2SP/wycheproof](https://github.com/C2SP/wycheproof) |
 | [`regenerate.sh`](regenerate.sh), [`selftest.sh`](selftest.sh) | Regenerate every file and compare it with `SHA256SUMS`; run the self-tests of the reference implementations ([`selftest.log`](selftest.log) is our run) |
 
 ## Format
