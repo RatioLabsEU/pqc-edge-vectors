@@ -1,0 +1,120 @@
+{
+  "type": "object",
+  "properties": {
+    "algorithm": {
+      "enum": [
+        "X-Wing"
+      ]
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "additional documentation"
+    },
+    "notes": {
+      "$ref": "common.json#/definitions/Notes"
+    },
+    "numberOfTests": {
+      "type": "integer",
+      "description": "the number of test vectors in this test"
+    },
+    "schema": {
+      "enum": [
+        "xwing_decaps_test_schema.json"
+      ]
+    },
+    "testGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/XWingDecapsTestGroup"
+      }
+    }
+  },
+  "required": [
+    "algorithm",
+    "numberOfTests",
+    "schema",
+    "testGroups"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "XWingDecapsTestGroup": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "XWingDecapsTest"
+          ]
+        },
+        "source": {
+          "$ref": "common.json#/definitions/Source"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tcId": {
+                "type": "integer",
+                "description": "Identifier of the test case"
+              },
+              "comment": {
+                "type": "string",
+                "description": "A brief description of the test case"
+              },
+              "sk": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The 32-byte X-Wing decapsulation key"
+              },
+              "c": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The ciphertext"
+              },
+              "K": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The shared secret; empty when the operation must fail"
+              },
+              "result": {
+                "type": "string",
+                "description": "Test result",
+                "enum": [
+                  "valid",
+                  "invalid",
+                  "acceptable"
+                ]
+              },
+              "flags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A list of flags"
+              }
+            },
+            "required": [
+              "tcId",
+              "comment",
+              "result",
+              "flags",
+              "sk",
+              "c",
+              "K"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "tests"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

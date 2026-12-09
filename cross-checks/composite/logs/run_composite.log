@@ -1,0 +1,220 @@
+# E8 (composite ML-DSA signatures): reference bouncycastle openssl-provider
+# Machine: Linux x86_64, 10 cores
+# Vectors: 923; sha256 of the text e7a997ef175ea3dc
+
+== reference (lamps-wg/draft-composite-sigs)
+   commit 7b2bf64dc4a7; Python 3.12.3; cryptography 51.0.0,dilithium-py 1.5.1,pyasn1 0.6.5,pyasn1_alt_modules 0.4.10
+   923 results
+
+== Bouncy Castle
+   bcprov-jdk18on-1.87.jar from Maven Central: sha256 12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa (pinned); sha1 matches the published .sha1; openjdk version "21.0.13.1" 2026-11-17
+   exit code 0, 923 results
+
+== OpenSSL composite provider
+   OpenSSL 3.6.0 1 Oct 2025 (Library: OpenSSL 3.6.0 1 Oct 2025), commit 7b371d80d959; composite-provider 746f205e951a
+   exit code 0, 923 results
+
+== Working-group reference in Python (lamps-wg 7b2bf64dc4)
+  MLDSA44-ECDSA-P256-SHA256                acceptable: key not loaded=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> key not loaded: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA44-Ed25519-SHA512                   pass=45
+  MLDSA44-RSA2048-PKCS15-SHA256            acceptable: accepts=2; acceptable: rejects=1; pass=49
+      acceptable tcId 45 -> rejects: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 3072 bits
+  MLDSA44-RSA2048-PSS-SHA256               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 3072 bits
+  MLDSA65-ECDSA-P256-SHA512                acceptable: key not loaded=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> key not loaded: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-ECDSA-P384-SHA512                acceptable: key not loaded=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> key not loaded: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-ECDSA-brainpoolP256r1-SHA512     acceptable: key not loaded=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> key not loaded: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-Ed25519-SHA512                   pass=45
+  MLDSA65-RSA3072-PKCS15-SHA512            acceptable: accepts=2; acceptable: rejects=1; pass=49
+      acceptable tcId 45 -> rejects: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA3072-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA4096-PKCS15-SHA512            acceptable: accepts=2; acceptable: rejects=1; pass=49
+      acceptable tcId 45 -> rejects: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA4096-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA87-ECDSA-P384-SHA512                acceptable: key not loaded=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> key not loaded: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-ECDSA-P521-SHA512                acceptable: key not loaded=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> key not loaded: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-ECDSA-brainpoolP384r1-SHA512     acceptable: key not loaded=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> key not loaded: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-Ed448-SHAKE256                   pass=48
+  MLDSA87-RSA3072-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA87-RSA4096-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  TOTAL acceptable: accepts=16; acceptable: key not loaded=7; acceptable: rejects=24; pass=876
+== Bouncy Castle bcprov-jdk18on-1.87.jar
+  MLDSA44-ECDSA-P256-SHA256                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA44-Ed25519-SHA512                   pass=45
+  MLDSA44-RSA2048-PKCS15-SHA256            acceptable: accepts=3; pass=49
+      acceptable tcId 45 -> accepts: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 3072 bits
+  MLDSA44-RSA2048-PSS-SHA256               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 3072 bits
+  MLDSA65-ECDSA-P256-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-ECDSA-P384-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-ECDSA-brainpoolP256r1-SHA512     acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-Ed25519-SHA512                   pass=45
+  MLDSA65-RSA3072-PKCS15-SHA512            acceptable: accepts=3; pass=49
+      acceptable tcId 45 -> accepts: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA3072-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA4096-PKCS15-SHA512            acceptable: accepts=3; pass=49
+      acceptable tcId 45 -> accepts: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA4096-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA87-ECDSA-P384-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-ECDSA-P521-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-ECDSA-brainpoolP384r1-SHA512     acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-Ed448-SHAKE256                   pass=48
+  MLDSA87-RSA3072-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA87-RSA4096-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  TOTAL acceptable: accepts=26; acceptable: rejects=21; pass=876
+== OpenSSL composite provider (CompositeCrypto 746f205) on OpenSSL 3.6.0
+  MLDSA44-ECDSA-P256-SHA256                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA44-Ed25519-SHA512                   pass=45
+  MLDSA44-RSA2048-PKCS15-SHA256            acceptable: accepts=2; acceptable: rejects=1; pass=49
+      acceptable tcId 45 -> rejects: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 3072 bits
+  MLDSA44-RSA2048-PSS-SHA256               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 3072 bits
+  MLDSA65-ECDSA-P256-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-ECDSA-P384-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-ECDSA-brainpoolP256r1-SHA512     acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA65-Ed25519-SHA512                   pass=45
+  MLDSA65-RSA3072-PKCS15-SHA512            acceptable: accepts=2; acceptable: rejects=1; pass=49
+      acceptable tcId 45 -> rejects: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA3072-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA4096-PKCS15-SHA512            acceptable: accepts=2; acceptable: rejects=1; pass=49
+      acceptable tcId 45 -> rejects: LenientEncoding RSASSA-PKCS1-v1_5 half whose DigestInfo has no NULL parameters
+      acceptable tcId 51 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 52 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA65-RSA4096-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA87-ECDSA-P384-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-ECDSA-P521-SHA512                acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-ECDSA-brainpoolP384r1-SHA512     acceptable: accepts=1; acceptable: rejects=3; pass=48
+      acceptable tcId 49 -> rejects: LenientEncoding ECDSA half with the SEQUENCE length in long form (BER, not DER)
+      acceptable tcId 50 -> rejects: LenientEncoding ECDSA half with a leading zero byte added to r (BER, not DER)
+      acceptable tcId 51 -> rejects: LenientEncoding ECDSA half followed by one zero byte
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature; the ECDSA public key is given as a compressed point (Sect
+  MLDSA87-Ed448-SHAKE256                   pass=48
+  MLDSA87-RSA3072-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  MLDSA87-RSA4096-PSS-SHA512               acceptable: accepts=2; pass=51
+      acceptable tcId 52 -> accepts: LenientEncoding valid signature by an RSA key of public exponent 3
+      acceptable tcId 53 -> accepts: WrongKeySize valid signature by an RSA key of 2048 bits
+  TOTAL acceptable: accepts=23; acceptable: rejects=24; pass=876
+== Vectors with a fixed result: 876. Implementations that agree with the expected result: 876 vectors with 3
+
+# total time 643 s

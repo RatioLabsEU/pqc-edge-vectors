@@ -1,0 +1,23 @@
+# E1 (SLH-DSA) and E7 (HashSLH-DSA) through the published harness: node
+# Machine: Linux x86_64, 10 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Harness: RatioLabsEU/pqc-field-notes 5b0fb83a779f, tests/slh-dsa (unchanged)
+# Vectors: vectors/e1 and vectors/e7, sha256 of the files and converters (sorted): 1bee2a7b836f0081
+# Converted: E1 680 lines, HashSLH-DSA 792 valid or invalid and 216 acceptable, HashML-DSA 159 (e-acceptable 108 e-sign-f 138 e-sign-s 138 e-verify 1196 )
+
+################ E1 verification through node:crypto (a quick first pass)
+# node v26.14.0, OpenSSL 3.5.9
+slh_dsa_sha2_128f_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":35,"discrepancies":0}
+slh_dsa_sha2_128s_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":35,"discrepancies":0}
+slh_dsa_sha2_192f_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+slh_dsa_sha2_192s_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+slh_dsa_sha2_256f_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+slh_dsa_sha2_256s_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+slh_dsa_shake_128f_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":35,"discrepancies":0}
+slh_dsa_shake_128s_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":35,"discrepancies":0}
+slh_dsa_shake_192f_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+slh_dsa_shake_192s_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+slh_dsa_shake_256f_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+slh_dsa_shake_256s_verify_test.json openssl 3.5.9 {"valid_accepted":10,"invalid_rejected":36,"discrepancies":0}
+# part node: 2 s
+
+# total time 3 s

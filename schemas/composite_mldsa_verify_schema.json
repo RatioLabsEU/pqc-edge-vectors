@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Composite ML-DSA (RFC 10073) signature verification",
+  "type": "object",
+  "required": [
+    "algorithm",
+    "header",
+    "notes",
+    "numberOfTests",
+    "schema",
+    "testGroups"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "algorithm": {
+      "type": "string",
+      "pattern": "^Composite-MLDSA(44|65|87)-"
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "bugType",
+          "description"
+        ],
+        "properties": {
+          "bugType": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "numberOfTests": {
+      "type": "integer"
+    },
+    "schema": {
+      "const": "composite_mldsa_verify_schema.json"
+    },
+    "testGroups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "publicKey",
+          "source",
+          "tests"
+        ],
+        "properties": {
+          "type": {
+            "const": "CompositeMlDsaVerify"
+          },
+          "publicKey": {
+            "type": "string",
+            "pattern": "^([0-9a-f]{2})*$",
+            "description": "the composite public key of RFC 10073, Section 4.1: the ML-DSA public key followed by the traditional public key"
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "name",
+              "version"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "tcId",
+                "comment",
+                "msg",
+                "ctx",
+                "sig",
+                "result",
+                "flags"
+              ],
+              "properties": {
+                "tcId": {
+                  "type": "integer"
+                },
+                "comment": {
+                  "type": "string"
+                },
+                "msg": {
+                  "type": "string",
+                  "pattern": "^([0-9a-f]{2})*$"
+                },
+                "ctx": {
+                  "type": "string",
+                  "pattern": "^([0-9a-f]{2})*$"
+                },
+                "sig": {
+                  "type": "string",
+                  "pattern": "^([0-9a-f]{2})*$"
+                },
+                "result": {
+                  "enum": [
+                    "valid",
+                    "invalid",
+                    "acceptable"
+                  ]
+                },
+                "flags": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

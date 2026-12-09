@@ -1,0 +1,219 @@
+# E1 (SLH-DSA) and E7 (HashSLH-DSA) through the published harness: languages
+# Machine: Linux x86_64, 2 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Harness: RatioLabsEU/pqc-field-notes 5b0fb83a779f, tests/slh-dsa (unchanged)
+# Vectors: vectors/e1 and vectors/e7, sha256 of the files and converters (sorted): 1bee2a7b836f0081
+# Converted: E1 680 lines, HashSLH-DSA 792 valid or invalid and 216 acceptable, HashML-DSA 159 (e-acceptable 108 e-sign-f 138 e-sign-s 138 e-verify 1196 )
+
+################ Other languages
+   SLH-DSA-keyGen-FIPS205/internalProjection.json: git blob bd99c97086a6f4fc4f5dfb88df70de62befb7dae
+   SLH-DSA-sigGen-FIPS205/internalProjection.json: git blob 5ff182bc29ae00b02a219cf68fff370d9963a12c
+   SLH-DSA-sigVer-FIPS205/internalProjection.json: git blob 0805107118f6d2c171f15b005e0b2bb0ec1ddcc1
+keygen    SLH-DSA-SHA2-128f    10	own       SLH-DSA-SHA2-128f    11	sign      SLH-DSA-SHA2-128f    52	verify    SLH-DSA-SHA2-128f    42
+keygen    SLH-DSA-SHA2-128s    10	own       SLH-DSA-SHA2-128s    11	sign      SLH-DSA-SHA2-128s    52	verify    SLH-DSA-SHA2-128s    42
+keygen    SLH-DSA-SHA2-192f    10	own       SLH-DSA-SHA2-192f    11	sign      SLH-DSA-SHA2-192f    52	verify    SLH-DSA-SHA2-192f    42
+keygen    SLH-DSA-SHA2-192s    10	own       SLH-DSA-SHA2-192s    11	sign      SLH-DSA-SHA2-192s    52	verify    SLH-DSA-SHA2-192s    42
+keygen    SLH-DSA-SHA2-256f    10	own       SLH-DSA-SHA2-256f    11	sign      SLH-DSA-SHA2-256f    52	verify    SLH-DSA-SHA2-256f    42
+keygen    SLH-DSA-SHA2-256s    10	own       SLH-DSA-SHA2-256s    11	sign      SLH-DSA-SHA2-256s    52	verify    SLH-DSA-SHA2-256s    42
+keygen    SLH-DSA-SHAKE-128f   10	own       SLH-DSA-SHAKE-128f   11	sign      SLH-DSA-SHAKE-128f   52	verify    SLH-DSA-SHAKE-128f   42
+keygen    SLH-DSA-SHAKE-128s   10	own       SLH-DSA-SHAKE-128s   11	sign      SLH-DSA-SHAKE-128s   52	verify    SLH-DSA-SHAKE-128s   42
+keygen    SLH-DSA-SHAKE-192f   10	own       SLH-DSA-SHAKE-192f   11	sign      SLH-DSA-SHAKE-192f   52	verify    SLH-DSA-SHAKE-192f   42
+keygen    SLH-DSA-SHAKE-192s   10	own       SLH-DSA-SHAKE-192s   11	sign      SLH-DSA-SHAKE-192s   52	verify    SLH-DSA-SHAKE-192s   42
+keygen    SLH-DSA-SHAKE-256f   10	own       SLH-DSA-SHAKE-256f   11	sign      SLH-DSA-SHAKE-256f   52	verify    SLH-DSA-SHAKE-256f   42
+keygen    SLH-DSA-SHAKE-256s   10	own       SLH-DSA-SHAKE-256s   11	sign      SLH-DSA-SHAKE-256s   52	verify    SLH-DSA-SHAKE-256s   42
+
+################ csharp-bc
+#### control: the NIST ACVP sigVer vectors (harness part "verify")
+#### 08-12-2026 15:48 UTC, x86_64, 2 cores, load: 0.40 1.48 2.24
+#### dotnet 10.0.403
+   nuget.org BouncyCastle.Cryptography 2.7.0 sha512(base64)=Lys+dJthpD8quONaAkRV9ke8DgET0CwBW91NeJjMVHZGvRRNO8DkdReYFfCBOCcvMpzJeC3DuLrpRuntYnq9Iw==
+## csharp-bc · verify  (08-12-2026 15:49 UTC)
+   (exit code 0, 2 s)
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-128f: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.3 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-128s: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-192f: 42 vectors | pass 16 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 26 | 0.2 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-192s: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.1 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-256f: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.1 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-256s: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-128f: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.3 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-128s: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.1 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-192f: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.2 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-192s: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-256f: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.1 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-256s: 42 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 27 | 0.0 s
+    168   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] internal (VerifyInternal is not public)
+     16   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-384
+     16   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-224
+     15   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-256
+     14   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHAKE-128
+     13   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-512
+     13   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-224
+     13   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-512/256
+     13   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-512/224
+     12   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-384
+     11   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-256
+     10   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHAKE-256
+      9   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-512
+#### our file e-verify: E1 and HashSLH-DSA sigVer, valid and invalid (1196 lines)
+#### 08-12-2026 15:49 UTC, x86_64, 2 cores, load: 1.60 1.68 2.30
+#### dotnet 10.0.403
+   nuget.org BouncyCastle.Cryptography 2.7.0 sha512(base64)=Lys+dJthpD8quONaAkRV9ke8DgET0CwBW91NeJjMVHZGvRRNO8DkdReYFfCBOCcvMpzJeC3DuLrpRuntYnq9Iw==
+## csharp-bc · own  (08-12-2026 15:49 UTC)
+   (exit code 0, 5 s)
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-128f: 105 vectors | pass 65 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 40 | 0.9 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-128s: 105 vectors | pass 65 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 40 | 0.1 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-192f: 98 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 40 | 0.5 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-192s: 98 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 40 | 0.2 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-256f: 96 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 0.6 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-256s: 96 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 0.3 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-128f: 105 vectors | pass 56 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 49 | 0.8 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-128s: 105 vectors | pass 56 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 49 | 0.1 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-192f: 98 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 40 | 0.5 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-192s: 98 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 40 | 0.2 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-256f: 96 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 0.5 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-256s: 96 vectors | pass 58 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 38 | 0.2 s
+    168   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-256
+     96   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHAKE-256
+     96   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-512
+     94   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHAKE-128
+     12   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-512
+      8   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-384
+      8   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-384
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-256
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-512/256
+#### our file e-acceptable: HashSLH-DSA sigVer, acceptable, written as valid (108 lines); a rejection here is NOT a discrepancy
+#### 08-12-2026 15:49 UTC, x86_64, 2 cores, load: 1.75 1.71 2.30
+#### dotnet 10.0.403
+   nuget.org BouncyCastle.Cryptography 2.7.0 sha512(base64)=Lys+dJthpD8quONaAkRV9ke8DgET0CwBW91NeJjMVHZGvRRNO8DkdReYFfCBOCcvMpzJeC3DuLrpRuntYnq9Iw==
+## csharp-bc · own  (08-12-2026 15:49 UTC)
+   (exit code 0, 0 s)
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-128f: 3 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 3 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-128s: 3 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 3 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-192f: 11 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 11 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-192s: 11 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 11 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-256f: 13 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 13 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHA2-256s: 13 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 13 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-128f: 3 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 3 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-128s: 3 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 3 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-192f: 11 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 11 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-192s: 11 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 11 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-256f: 13 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 13 | 0.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigVer · SLH-DSA-SHAKE-256s: 13 vectors | pass 0 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 13 | 0.0 s
+     32   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-256
+     16   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHAKE-128
+     12   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-224
+     12   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-512/224
+     12   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-224
+      8   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-256
+      8   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-512/256
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA3-384
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigVer] pre-hash SHA2-384
+#### our file e-sign-f: E1 and HashSLH-DSA sigGen, "f" sets (138 lines)
+#### 08-12-2026 15:49 UTC, x86_64, 2 cores, load: 1.75 1.71 2.30
+#### dotnet 10.0.403
+   nuget.org BouncyCastle.Cryptography 2.7.0 sha512(base64)=Lys+dJthpD8quONaAkRV9ke8DgET0CwBW91NeJjMVHZGvRRNO8DkdReYFfCBOCcvMpzJeC3DuLrpRuntYnq9Iw==
+## csharp-bc · own  (08-12-2026 15:49 UTC)
+   (exit code 0, 9 s)
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHA2-128f: 29 vectors | pass 16 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 13 | 1.3 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHA2-192f: 21 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 6 | 1.5 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHA2-256f: 19 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 4 | 2.7 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHAKE-128f: 29 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 16 | 1.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHAKE-192f: 21 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 8 | 1.0 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHAKE-256f: 19 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 6 | 1.8 s
+     16   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-512
+      9   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-256
+      8   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHAKE-256
+      6   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA3-512
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA3-384
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-384
+      2   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHAKE-128
+      2   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA3-256
+      2   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-512/256
+#### our file e-sign-s: E1 and HashSLH-DSA sigGen, "s" sets (138 lines)
+#### 08-12-2026 15:49 UTC, x86_64, 2 cores, load: 2.02 1.77 2.31
+#### dotnet 10.0.403
+   nuget.org BouncyCastle.Cryptography 2.7.0 sha512(base64)=Lys+dJthpD8quONaAkRV9ke8DgET0CwBW91NeJjMVHZGvRRNO8DkdReYFfCBOCcvMpzJeC3DuLrpRuntYnq9Iw==
+## csharp-bc · own  (08-12-2026 15:49 UTC)
+   (exit code 0, 98 s)
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHA2-128s: 29 vectors | pass 16 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 13 | 12.7 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHA2-192s: 21 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 6 | 18.9 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHA2-256s: 19 vectors | pass 15 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 4 | 16.7 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHAKE-128s: 29 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 16 | 12.1 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHAKE-192s: 21 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 8 | 20.6 s
+Bouncy Castle C# 2.7.0+4007498b13 · sigGen · SLH-DSA-SHAKE-256s: 19 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 6 | 17.5 s
+     16   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-512
+      9   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-256
+      8   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHAKE-256
+      6   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA3-512
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA3-384
+      4   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-384
+      2   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHAKE-128
+      2   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA3-256
+      2   no interface [Bouncy Castle C# 2.7.0+4007498b13 · sigGen] pre-hash SHA2-512/256
+
+################ swift-sphincs
+#### our file e-verify: E1 and HashSLH-DSA sigVer, valid and invalid (1196 lines)
+#### 08-12-2026 15:51 UTC, x86_64, 2 cores, load: 2.14 1.84 2.28
+#### Swift version 6.4.2 (swift-6.4.2-RELEASE)
+   signature of swift-6.4.2-RELEASE-ubuntu24.04.tar.gz: gpg: Good signature from "Swift 6.x Release Signing Key <swift-infrastructure@forums.swift.org>" [unknown]
+   BigInt: 1.24.0 7c7b1be2f6714ce03833879b0aab4b20293c0207, changes: ?? Sources/BigInt/SecRandomLinux.swift 
+   SwiftSPHINCS: 3.5.0 a58e1ef8715ac13793e172cefd294244715c16fb, changes: ?? Sources/SwiftSPHINCS/SecRandomLinux.swift 
+   Package.resolved: asn1 2.7.0 e38d1b8b43d8b53ffadde9836f34289176bb7a0c
+   Package.resolved: digest 1.13.0 95ba89b494aaff5f3cd2933c03b9a890323dbf2c
+   Package.resolved: swiftsphincs 3.5.0 a58e1ef8715ac13793e172cefd294244715c16fb
+## swift-sphincs · own  (08-12-2026 15:53 UTC)
+   (exit code 0, 34 s)
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-128f: 105 vectors | pass 105 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.5 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-128s: 105 vectors | pass 105 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.5 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-192f: 98 vectors | pass 98 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.2 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-192s: 98 vectors | pass 98 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.8 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-256f: 96 vectors | pass 96 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.3 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-256s: 96 vectors | pass 96 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.2 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-128f: 105 vectors | pass 105 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 4.8 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-128s: 105 vectors | pass 105 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.6 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-192f: 98 vectors | pass 98 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 6.5 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-192s: 98 vectors | pass 98 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 2.3 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-256f: 96 vectors | pass 96 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 6.6 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-256s: 96 vectors | pass 96 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 3.5 s
+#### our file e-acceptable: HashSLH-DSA sigVer, acceptable, written as valid (108 lines); a rejection here is NOT a discrepancy
+#### 08-12-2026 15:54 UTC, x86_64, 2 cores, load: 1.78 2.03 2.29
+#### Swift version 6.4.2 (swift-6.4.2-RELEASE)
+   signature of swift-6.4.2-RELEASE-ubuntu24.04.tar.gz: gpg: Good signature from "Swift 6.x Release Signing Key <swift-infrastructure@forums.swift.org>" [unknown]
+   BigInt: 1.24.0 7c7b1be2f6714ce03833879b0aab4b20293c0207, changes: ?? Sources/BigInt/SecRandomLinux.swift 
+   SwiftSPHINCS: 3.5.0 a58e1ef8715ac13793e172cefd294244715c16fb, changes: ?? Sources/SwiftSPHINCS/SecRandomLinux.swift 
+   Package.resolved: asn1 2.7.0 e38d1b8b43d8b53ffadde9836f34289176bb7a0c
+   Package.resolved: digest 1.13.0 95ba89b494aaff5f3cd2933c03b9a890323dbf2c
+## swift-sphincs · own  (08-12-2026 15:54 UTC)
+   (exit code 0, 4 s)
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-128f: 3 vectors | pass 3 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-128s: 3 vectors | pass 3 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-256f: 13 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHA2-256s: 13 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.2 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-128f: 3 vectors | pass 3 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.1 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-128s: 3 vectors | pass 3 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.0 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-192f: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.8 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-192s: 11 vectors | pass 11 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.3 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-256f: 13 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 1.0 s
+SwiftSPHINCS 3.5.0 · sigVer · SLH-DSA-SHAKE-256s: 13 vectors | pass 13 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 0.5 s
+#### our file e-sign-f: E1 and HashSLH-DSA sigGen, "f" sets (138 lines)
+#### 08-12-2026 15:54 UTC, x86_64, 2 cores, load: 1.59 1.96 2.26
+#### Swift version 6.4.2 (swift-6.4.2-RELEASE)
+   signature of swift-6.4.2-RELEASE-ubuntu24.04.tar.gz: gpg: Good signature from "Swift 6.x Release Signing Key <swift-infrastructure@forums.swift.org>" [unknown]
+   BigInt: 1.24.0 7c7b1be2f6714ce03833879b0aab4b20293c0207, changes: ?? Sources/BigInt/SecRandomLinux.swift 
+   SwiftSPHINCS: 3.5.0 a58e1ef8715ac13793e172cefd294244715c16fb, changes: ?? Sources/SwiftSPHINCS/SecRandomLinux.swift 
+   Package.resolved: asn1 2.7.0 e38d1b8b43d8b53ffadde9836f34289176bb7a0c
+   Package.resolved: digest 1.13.0 95ba89b494aaff5f3cd2933c03b9a890323dbf2c
+## swift-sphincs · own  (08-12-2026 15:54 UTC)
+   (exit code 0, 93 s)
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-128f: 29 vectors | pass 29 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 5.1 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-192f: 21 vectors | pass 21 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 5.4 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHA2-256f: 19 vectors | pass 19 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 9.4 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-128f: 29 vectors | pass 29 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 18.4 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-192f: 21 vectors | pass 21 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 19.9 s
+SwiftSPHINCS 3.5.0 · sigGen · SLH-DSA-SHAKE-256f: 19 vectors | pass 19 | valid rejected 0 | INVALID ACCEPTED 0 | different 0 | signatures not verifying 0 | no interface 0 | 34.7 s
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen] E1-s7 OWN E1 additional randomness equal to PK.seed: same signature as the baseline ValidSignature,Randomized — library's own randomness: cannot be compared with the vector'
+      6   only verified [SwiftSPHINCS 3.5.0 · sigGen] E1-s6 OWN E1 additional randomness given ValidSignature,Randomized — library's own randomness: cannot be compared with the vector's
+# part languages: 453 s
+
+# total time 454 s

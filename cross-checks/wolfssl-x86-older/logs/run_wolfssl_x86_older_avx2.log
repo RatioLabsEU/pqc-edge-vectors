@@ -1,0 +1,289 @@
+# E11 and E12 against released versions of wolfSSL on x86_64 (--enable-intelasm) · 08-12-2026 14:29 UTC · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · AMD Ryzen 5 5500U with Radeon Graphics · gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# CPU flags: avx2=1 bmi2=1 avx512f=0
+# vectors: 81 of E11 and 45 of E12. They are "acceptable": "different result" shows the rounding defect; refusing the key ("error") is not a failure.
+
+== wolfSSL v5.8.0-stable  commit b077c81eb635 of 24-04-2025
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLKEM WOLFSSL_X86_64_BUILD ; mlkem_*_avx2 symbols in the test program: 31
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=19 (different result)  E11 w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=20 (different result)  E11 w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=9
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every va
+   [e12]   valid fails       [expanded dk] tcId=15 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value
+   [e12] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=2
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=8 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+
+== wolfSSL v5.8.2-stable  commit decea12e2238 of 17-07-2025
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLKEM WOLFSSL_X86_64_BUILD ; mlkem_*_avx2 symbols in the test program: 31
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=19 (different result)  E11 w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=20 (different result)  E11 w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=9
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every va
+   [e12]   valid fails       [expanded dk] tcId=15 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value
+   [e12] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=2
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=8 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+
+== wolfSSL v5.8.4-stable  commit 59f4fa568615 of 20-11-2025
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLKEM WOLFSSL_X86_64_BUILD ; mlkem_*_avx2 symbols in the test program: 29
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=19 (different result)  E11 w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=20 (different result)  E11 w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=9
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every va
+   [e12]   valid fails       [expanded dk] tcId=15 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value
+   [e12] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=2
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=8 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+
+== wolfSSL v5.9.0-stable  commit 922d04b3568c of 18-03-2026
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLKEM WOLFSSL_X86_64_BUILD ; mlkem_*_avx2 symbols in the test program: 29
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=19 (different result)  E11 w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=20 (different result)  E11 w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=9
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every va
+   [e12]   valid fails       [expanded dk] tcId=15 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value
+   [e12] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=2
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=8 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+
+== wolfSSL v5.9.1-stable  commit 1d363f3adceb of 08-04-2026
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLKEM WOLFSSL_X86_64_BUILD ; mlkem_*_avx2 symbols in the test program: 29
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=19 (different result)  E11 w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=20 (different result)  E11 w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=9
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every va
+   [e12]   valid fails       [expanded dk] tcId=15 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value
+   [e12] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=2
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=8 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+
+== wolfSSL v5.9.2-stable  commit ac01707f552c of 24-06-2026
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLKEM WOLFSSL_X86_64_BUILD ; mlkem_*_avx2 symbols in the test program: 29
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e11]   valid fails       [expanded dk] tcId=2 (different result)  E11 w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=3 (different result)  E11 w = 833 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=4 (different result)  E11 w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=5 (different result)  E11 w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=14 (different result)  E11 w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=15 (different result)  E11 w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=16 (different result)  E11 w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=17 (different result)  E11 w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=26 (different result)  E11 every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+   [e11]   valid fails       [expanded dk] tcId=27 (different result)  E11 every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+   [e11] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=10
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every va
+   [e12]   valid fails       [expanded dk] tcId=15 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value
+   [e12] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=3
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=2
+   [e12]   valid fails       [expanded dk] tcId=2 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from
+   [e12]   valid fails       [expanded dk] tcId=14 (different result)  E12 every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every val
+   [e12] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=2
+
+== wolfSSL v5.9.4-stable  commit 3c5eead44904 of 25-09-2026
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLKEM WOLFSSL_X86_64_BUILD ; mlkem_*_avx2 symbols in the test program: 30
+   [e11] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+   [e11] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+   [e11] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+   [e12] wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+   [e12] wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+   [e12] wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+END 14:34 UTC

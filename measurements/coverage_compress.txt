@@ -1,0 +1,22 @@
+ML-KEM-512 · executed: encapsulation 133, from seed 160, expanded key 3
+   Compress_1    input values seen: 2442 of 3329  · missing, e.g.: 226 241 244 257 260 263 265 270 272 282
+   Compress_10   input values seen: 3329 of 3329
+   Compress_4    input values seen: 3329 of 3329
+   Decompress_10 input values seen: 1024 of 1024
+   Decompress_4  input values seen:   16 of 16
+ML-KEM-768 · executed: encapsulation 133, from seed 161, expanded key 3
+   Compress_1    input values seen: 2409 of 3329  · missing, e.g.: 213 228 235 236 239 240 245 246 247 249
+   Compress_10   input values seen: 3329 of 3329
+   Compress_4    input values seen: 3329 of 3329
+   Decompress_10 input values seen: 1024 of 1024
+   Decompress_4  input values seen:   16 of 16
+ML-KEM-1024 · executed: encapsulation 133, from seed 162, expanded key 3
+   Compress_1    input values seen: 2386 of 3329  · missing, e.g.: 165 182 187 192 202 214 219 221 224 226
+   Compress_11   input values seen: 3329 of 3329
+   Compress_5    input values seen: 3329 of 3329
+   Decompress_11 input values seen: 2048 of 2048
+   Decompress_5  input values seen:   32 of 32
+
+ML-KEM-512 · accepted decapsulations: 132 · values of w seen in them: 918 of 3329 · boundaries 832/833/2496/2497 seen: none · farthest from 0 or from q/2: 266 (the boundary is at 832)
+ML-KEM-768 · accepted decapsulations: 132 · values of w seen in them: 880 of 3329 · boundaries 832/833/2496/2497 seen: none · farthest from 0 or from q/2: 277 (the boundary is at 832)
+ML-KEM-1024 · accepted decapsulations: 132 · values of w seen in them: 747 of 3329 · boundaries 832/833/2496/2497 seen: none · farthest from 0 or from q/2: 234 (the boundary is at 832)

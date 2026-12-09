@@ -1,0 +1,225 @@
+# Self-tests of the reference implementations · 08-12-2026 14:36 UTC · Python 3.12.3
+
+== composite
+   rfc10073.txt  sha256 f3c1a1e2499eec60c54a6334281b3341307214c41938230a65dbb711dafb43c0
+   rfc8032.txt  sha256 ed63657ff389301282b169b0abde9b5dd2c7e4d524fdfa5da6ff3094fc93c4c3
+   ok    order of the base point of P-256
+   ok    order of the base point of P-384
+   ok    order of the base point of P-521
+   ok    order of the base point of brainpoolP256r1
+   ok    order of the base point of brainpoolP384r1
+   ok    order of the base point of Ed25519
+   ok    order of the base point of Ed448
+   ok    RFC 8032 Ed25519: 3 test vectors parsed
+   ok    RFC 8032 Ed25519 vector 1: public key and signature byte for byte
+   ok    RFC 8032 Ed25519 vector 2: public key and signature byte for byte
+   ok    RFC 8032 Ed25519 vector 3: public key and signature byte for byte
+   ok    RFC 8032 Ed448: 2 test vectors parsed
+   ok    RFC 8032 Ed448 vector 1: public key and signature byte for byte
+   ok    RFC 8032 Ed448 vector 2: public key and signature byte for byte
+   rfc10073.txt sha256 f3c1a1e2499eec60c54a6334281b3341307214c41938230a65dbb711dafb43c0
+         (not composite: id-ML-DSA-44)
+         (not composite: id-ML-DSA-65)
+         (not composite: id-ML-DSA-87)
+   ok    RFC 10073 Appendix E MLDSA44-RSA2048-PSS-SHA256: s and sWithContext verify; five changes fail (0.1 s)
+   ok    RFC 10073 Appendix E MLDSA44-RSA2048-PKCS15-SHA256: s and sWithContext verify; five changes fail (0.1 s)
+   ok    RFC 10073 Appendix E MLDSA44-Ed25519-SHA512: s and sWithContext verify; five changes fail (0.2 s)
+   ok    RFC 10073 Appendix E MLDSA44-ECDSA-P256-SHA256: s and sWithContext verify; five changes fail (0.2 s)
+   ok    RFC 10073 Appendix E MLDSA65-RSA3072-PSS-SHA512: s and sWithContext verify; five changes fail (0.1 s)
+   ok    RFC 10073 Appendix E MLDSA65-RSA3072-PKCS15-SHA512: s and sWithContext verify; five changes fail (0.1 s)
+   ok    RFC 10073 Appendix E MLDSA65-RSA4096-PSS-SHA512: s and sWithContext verify; five changes fail (0.1 s)
+   ok    RFC 10073 Appendix E MLDSA65-RSA4096-PKCS15-SHA512: s and sWithContext verify; five changes fail (0.1 s)
+   ok    RFC 10073 Appendix E MLDSA65-ECDSA-P256-SHA512: s and sWithContext verify; five changes fail (0.2 s)
+   ok    RFC 10073 Appendix E MLDSA65-ECDSA-P384-SHA512: s and sWithContext verify; five changes fail (0.4 s)
+   ok    RFC 10073 Appendix E MLDSA65-ECDSA-brainpoolP256r1-SHA512: s and sWithContext verify; five changes fail (0.2 s)
+   ok    RFC 10073 Appendix E MLDSA65-Ed25519-SHA512: s and sWithContext verify; five changes fail (0.3 s)
+   ok    RFC 10073 Appendix E MLDSA87-ECDSA-P384-SHA512: s and sWithContext verify; five changes fail (0.4 s)
+   ok    RFC 10073 Appendix E MLDSA87-ECDSA-brainpoolP384r1-SHA512: s and sWithContext verify; five changes fail (0.4 s)
+   ok    RFC 10073 Appendix E MLDSA87-Ed448-SHAKE256: s and sWithContext verify; five changes fail (0.9 s)
+   ok    RFC 10073 Appendix E MLDSA87-RSA3072-PSS-SHA512: s and sWithContext verify; five changes fail (0.2 s)
+   ok    RFC 10073 Appendix E MLDSA87-RSA4096-PSS-SHA512: s and sWithContext verify; five changes fail (0.2 s)
+   ok    RFC 10073 Appendix E MLDSA87-ECDSA-P521-SHA512: s and sWithContext verify; five changes fail (0.6 s)
+   ok    RFC 10073 Appendix E: 18 of 18 composite algorithms present
+   ok    round trip MLDSA44-RSA2048-PSS-SHA256 (0.7 s)
+   ok    round trip MLDSA44-RSA2048-PKCS15-SHA256 (0.5 s)
+   ok    round trip MLDSA44-Ed25519-SHA512 (0.2 s)
+   ok    round trip MLDSA44-ECDSA-P256-SHA256 (0.2 s)
+   ok    round trip MLDSA65-RSA3072-PSS-SHA512 (2.1 s)
+   ok    round trip MLDSA65-RSA3072-PKCS15-SHA512 (2.1 s)
+   ok    round trip MLDSA65-RSA4096-PSS-SHA512 (5.5 s)
+   ok    round trip MLDSA65-RSA4096-PKCS15-SHA512 (8.8 s)
+   ok    round trip MLDSA65-ECDSA-P256-SHA512 (0.2 s)
+   ok    round trip MLDSA65-ECDSA-P384-SHA512 (0.2 s)
+   ok    round trip MLDSA65-ECDSA-brainpoolP256r1-SHA512 (0.3 s)
+   ok    round trip MLDSA65-Ed25519-SHA512 (0.3 s)
+   ok    round trip MLDSA87-ECDSA-P384-SHA512 (0.2 s)
+   ok    round trip MLDSA87-ECDSA-brainpoolP384r1-SHA512 (0.2 s)
+   ok    round trip MLDSA87-Ed448-SHAKE256 (0.8 s)
+   ok    round trip MLDSA87-RSA3072-PSS-SHA512 (4.4 s)
+   ok    round trip MLDSA87-RSA4096-PSS-SHA512 (12.3 s)
+   ok    round trip MLDSA87-ECDSA-P521-SHA512 (0.4 s)
+   
+   SELFTEST PASSED: 0 failure(s)
+   -> composite: exit status 0 (47 s)
+
+== lms
+   rfc8554.txt  sha256 d5bfdbd457dfe7bc5f67cc1f62482999c2f55bf8033f2af56da323f2ffc2c055
+   rfc9858.txt  sha256 87562eee1657467b218c448c608e4605aa1149583e4f2fbf6f3fedfbd000360d
+   RFC 8554 text: rfc8554.txt, 135954 bytes, SHA-256 d5bfdbd457dfe7bc5f67cc1f62482999c2f55bf8033f2af56da323f2ffc2c055
+   Sections found: 1 Message, 1 Public Key, 1 Signature, 2 Message, 2 Private Key, 2 Public Key, 2 Signature
+   Test Case 1: public key 60 bytes, message 162 bytes, signature 2644 bytes
+   ok    TC1: HSS signature verifies (Section 6.3)
+   ok    TC1: Nspk = 1, L = 2, nothing after the last LMS signature
+   ok    TC1: sig[0] verifies pub[1] under pub[0] (Algorithm 6)
+   ok    TC1: sig[1] verifies the message under pub[1] (Algorithm 6)
+   ok    TC1: one bit flipped in the last byte of the signature -> INVALID
+   ok    TC1: one bit flipped in the message -> INVALID
+   ok    TC1: one bit flipped in T[1] of the public key -> INVALID
+   Test Case 2: public key 60 bytes, message 131 bytes, signature 3860 bytes
+   ok    TC2: HSS signature verifies (Section 6.3)
+   ok    TC2: Nspk = 1, L = 2, nothing after the last LMS signature
+   ok    TC2: sig[0] verifies pub[1] under pub[0] (Algorithm 6)
+   ok    TC2: sig[1] verifies the message under pub[1] (Algorithm 6)
+   ok    TC2: one bit flipped in the last byte of the signature -> INVALID
+   ok    TC2: one bit flipped in the message -> INVALID
+   ok    TC2: one bit flipped in T[1] of the public key -> INVALID
+   ok    TC2: private data has SEED, I, SEED, I
+   TC2: top LMS_SHA256_M32_H10/LMOTS_SHA256_N32_W4, second LMS_SHA256_M32_H5/LMOTS_SHA256_N32_W8
+   ok    TC2: top-level public key recomputed from SEED and I equals the RFC public key (1.4 s)
+   ok    TC2: second-level public key recomputed equals pub[1] in the RFC signature
+   ok    TC2: sig[0] (top level) recomputed with q = 3 and the RFC's C is equal byte for byte
+   info  TC2: sig[0] (top level): C equals the hash-sigs derivation H(I||q||FFFD||FF||SEED)
+   ok    TC2: sig[1] (message) recomputed with q = 4 and the RFC's C is equal byte for byte
+   info  TC2: sig[1] (message): C equals the hash-sigs derivation H(I||q||FFFD||FF||SEED)
+   RFC 9858 text: rfc9858.txt, 52530 bytes, SHA-256 87562eee1657467b218c448c608e4605aa1149583e4f2fbf6f3fedfbd000360d
+   Cases found: A.1 (Test Case 1 - SHA-256/192), A.2 (Test Vector for SHAKE256/192), A.3 (Test Vector for SHA-256/256), A.4 (Test Vector for SHA-256/192, W=4)
+   ok    RFC 9858: four test cases found
+   ok    A.1: private key fields are SEED and I
+   A.1 (Test Case 1 - SHA-256/192): LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W8, SEED 24 bytes; public key 52 bytes, message 28 bytes, signature 784 bytes
+   ok    A.1: HSS signature verifies (RFC 8554 6.3 with RFC 9858 Section 5)
+   ok    A.1: one bit flipped in the last byte of the signature -> INVALID
+   ok    A.1: one bit flipped in the message -> INVALID
+   ok    A.1: I in the public key equals the I of the private data
+   ok    A.1: public key recomputed from SEED and I equals the RFC public key
+   ok    A.1: LMS signature recomputed with q = 5 and the RFC's C is equal byte for byte
+   info  A.1: C equals the hash-sigs derivation H(I||q||FFFD||FF||SEED)
+   ok    A.2: private key fields are SEED and I
+   A.2 (Test Vector for SHAKE256/192): LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W8, SEED 24 bytes; public key 52 bytes, message 30 bytes, signature 784 bytes
+   ok    A.2: HSS signature verifies (RFC 8554 6.3 with RFC 9858 Section 5)
+   ok    A.2: one bit flipped in the last byte of the signature -> INVALID
+   ok    A.2: one bit flipped in the message -> INVALID
+   ok    A.2: I in the public key equals the I of the private data
+   ok    A.2: public key recomputed from SEED and I equals the RFC public key
+   ok    A.2: LMS signature recomputed with q = 6 and the RFC's C is equal byte for byte
+   info  A.2: C equals the hash-sigs derivation H(I||q||FFFD||FF||SEED)
+   ok    A.3: private key fields are SEED and I
+   A.3 (Test Vector for SHA-256/256): LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W8, SEED 32 bytes; public key 60 bytes, message 29 bytes, signature 1296 bytes
+   info  A.3: the title says 'Test Vector for SHA-256/256' but the typecodes are LMS_SHAKE_M32_H5 (SHAKE256/256)
+   ok    A.3: HSS signature verifies (RFC 8554 6.3 with RFC 9858 Section 5)
+   ok    A.3: one bit flipped in the last byte of the signature -> INVALID
+   ok    A.3: one bit flipped in the message -> INVALID
+   ok    A.3: I in the public key equals the I of the private data
+   ok    A.3: public key recomputed from SEED and I equals the RFC public key
+   ok    A.3: LMS signature recomputed with q = 7 and the RFC's C is equal byte for byte
+   info  A.3: C equals the hash-sigs derivation H(I||q||FFFD||FF||SEED)
+   ok    A.4: private key fields are SEED and I
+   A.4 (Test Vector for SHA-256/192, W=4): LMS_SHA256_M24_H20 / LMOTS_SHA256_N24_W4, SEED 24 bytes; public key 52 bytes, message 31 bytes, signature 1744 bytes
+   ok    A.4: HSS signature verifies (RFC 8554 6.3 with RFC 9858 Section 5)
+   ok    A.4: one bit flipped in the last byte of the signature -> INVALID
+   ok    A.4: one bit flipped in the message -> INVALID
+   ok    A.4: I in the public key equals the I of the private data
+   ok    A.4: LM-OTS signature (q = 100) recomputed with the RFC's C is equal byte for byte
+   ok    A.4: one-time public key of leaf 100 recomputed from SEED, climbed with the RFC's path, gives T[1] (the full H20 tree is not recomputed)
+   info  A.4: C equals the hash-sigs derivation H(I||q||FFFD||FF||SEED)
+   ok    round trip LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W1, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M32_H10 / LMOTS_SHA256_N32_W1, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W2, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M32_H10 / LMOTS_SHA256_N32_W2, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W4, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M32_H10 / LMOTS_SHA256_N32_W4, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W8, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W1, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W2, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W4, q = 0 and 2^h - 1
+   ok    round trip LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W8, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W1, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W2, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W4, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W8, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W1, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W2, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W4, q = 0 and 2^h - 1
+   ok    round trip LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W8, q = 0 and 2^h - 1
+   ok    round trip HSS L = 1 (empty message)
+   ok    round trip HSS L = 2 (empty message)
+   ok    round trip HSS L = 3 (empty message)
+   
+   SELFTEST PASSED: 0 failure(s)
+   -> lms: exit status 0 (9 s)
+
+== mlkem
+   Wycheproof c0cfeee06548
+   ML-KEM-512 {'keygen': 100, 'encaps_valid': 133, 'encaps_invalid': 128, 'decaps': 160, 'decaps_checks': 9}
+   ML-KEM-768 {'keygen': 100, 'encaps_valid': 133, 'encaps_invalid': 132, 'decaps': 161, 'decaps_checks': 9}
+   ML-KEM-1024 {'keygen': 100, 'encaps_valid': 133, 'encaps_invalid': 136, 'decaps': 162, 'decaps_checks': 9}
+   MISMATCHES: 0
+   -> mlkem: exit status 0 (27 s)
+
+== mldsa
+   Wycheproof c0cfeee06548
+   ML-DSA-44 sign_seed: 108 checks, 0 mismatches
+   ML-DSA-44 verify: 180 vectors, 0 mismatches
+   ML-DSA-65 sign_seed: 141 checks, 0 mismatches
+   ML-DSA-65 verify: 210 vectors, 0 mismatches
+   ML-DSA-87 sign_seed: 132 checks, 0 mismatches
+   ML-DSA-87 verify: 241 vectors, 0 mismatches
+   total mismatches: 0
+   -> mldsa: exit status 0 (85 s)
+
+== slhdsa
+   OpenSSL 3.6.0 1 Oct 2025 (Library: OpenSSL 3.6.0 1 Oct 2025)
+   SLH-DSA-SHA2-128s    key True  signature True  openssl verifies ours True  own verify True  (7 s)
+   SLH-DSA-SHAKE-128s   key True  signature True  openssl verifies ours True  own verify True  (9 s)
+   SLH-DSA-SHA2-128f    key True  signature True  openssl verifies ours True  own verify True  (0 s)
+   SLH-DSA-SHAKE-128f   key True  signature True  openssl verifies ours True  own verify True  (0 s)
+   SLH-DSA-SHA2-192s    key True  signature True  openssl verifies ours True  own verify True  (12 s)
+   SLH-DSA-SHAKE-192s   key True  signature True  openssl verifies ours True  own verify True  (8 s)
+   SLH-DSA-SHA2-192f    key True  signature True  openssl verifies ours True  own verify True  (0 s)
+   SLH-DSA-SHAKE-192f   key True  signature True  openssl verifies ours True  own verify True  (0 s)
+   SLH-DSA-SHA2-256s    key True  signature True  openssl verifies ours True  own verify True  (6 s)
+   SLH-DSA-SHAKE-256s   key True  signature True  openssl verifies ours True  own verify True  (5 s)
+   SLH-DSA-SHA2-256f    key True  signature True  openssl verifies ours True  own verify True  (1 s)
+   SLH-DSA-SHAKE-256f   key True  signature True  openssl verifies ours True  own verify True  (1 s)
+   MISMATCHES: 0
+   -> slhdsa: exit status 0 (58 s)
+
+== xmss
+   xmss_verify.vec  sha256 511f78f0fa0faf6b8c908ddacfd2ac7427dbf9e14f040765c18bbf540d57ceff
+   xmss_invalid.vec  sha256 60e22f66ccc2d264754fa1bdaf2396e184390ae92d4d2f75bff9eb512a590d8c
+   valid signatures accepted: 63, rejected: 0
+   invalid signatures rejected: 336, accepted: 0
+       36  Added N byte random prefix to signature.
+       36  Added N byte random suffix to signature.
+       36  Leaf index out of bounds
+       24  Message replaced with empty message.
+       36  Random AuthPath byte swap.
+       36  Random byte swap in OTS signature.
+       36  Removed first byte from signature.
+       36  Removed last byte from signature
+       36  Single random byte swap in signature randomness.
+       24  Truncated last message byte.
+   SELF-TEST OK
+   -> xmss: exit status 0 (1 s)
+
+== xwing
+   draft-connolly-cfrg-xwing-kem-11.txt  sha256 1353f61f0d706199d86b6802eab83cabbb5195b2d99fb35bca20f5e4f83db786
+   RFC 7748, Section 5.2 (the second vector has the high bit of u set): ok
+      the same second vector decoded as in Appendix B.2 of the draft (no mask): different result
+   draft vector 1: key, ciphertext, shared secret and decapsulation ok
+   draft vector 2: key, ciphertext, shared secret and decapsulation ok
+   draft vector 3: key, ciphertext, shared secret and decapsulation ok
+   vectors: 3 | differences: 0
+   -> xwing: exit status 0 (1 s)
+
+FAILED: none
+END 14:40 UTC

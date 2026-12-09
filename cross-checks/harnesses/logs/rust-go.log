@@ -1,0 +1,555 @@
+# pqc-edge-vectors through tests/rust-go of pqc-field-notes 5b0fb83a779f · 08-12-2026 11:53 UTC · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · AMD Ryzen 5 5500U with Radeon Graphics
+ML-KEM-512: encapsulation 129, decapsulation with expanded key 88
+ML-KEM-768: encapsulation 181, decapsulation with expanded key 88
+ML-KEM-1024: encapsulation 233, decapsulation with expanded key 88
+ML-DSA-44: verification 416
+ML-DSA-65: verification 302
+ML-DSA-87: verification 303
+#### Wycheproof 65ca494727a5, x86_64, 10 cores, CPU: avx2 
+#### Rust 1.100.1, test crate rust/cryptoxide
+## profile release
+== cryptoxide 0.6.7 (crates.io), x86_64
+cryptoxide ML-KEM-512              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+cryptoxide ML-KEM-768              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+cryptoxide ML-KEM-1024             | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+cryptoxide ML-DSA-44               vectors=416   INVALID ACCEPTED=0   valid rejected=0
+cryptoxide ML-DSA-65               vectors=302   INVALID ACCEPTED=0   valid rejected=0
+cryptoxide ML-DSA-87               vectors=303   INVALID ACCEPTED=0   valid rejected=0
+## profile debug
+== cryptoxide 0.6.7 (crates.io), x86_64
+cryptoxide ML-KEM-512              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+cryptoxide ML-KEM-768              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+cryptoxide ML-KEM-1024             | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+cryptoxide ML-DSA-44               vectors=416   INVALID ACCEPTED=0   valid rejected=0
+cryptoxide ML-DSA-65               vectors=302   INVALID ACCEPTED=0   valid rejected=0
+cryptoxide ML-DSA-87               vectors=303   INVALID ACCEPTED=0   valid rejected=0
+wycheproof-cryptoxide v0.1.0 (rust/cryptoxide)
+└── cryptoxide v0.6.7
+   "cryptoxide" version = "0.6.7" checksum = "19f700a42beeaab09edbc57140591aaa0b889283c806e88fd81be2d37742014d"
+#### Rust 1.100.1, test crate rust/purecrypto
+## profile release
+== purecrypto 0.10.6 (crates.io), x86_64
+purecrypto ML-KEM-512              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+purecrypto ML-KEM-768              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+purecrypto ML-KEM-1024             | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+-- program control: non-validating from_bytes (invalid keys are expected to be accepted)
+CONTROL purecrypto ML-KEM-768      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=180, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+-- end of control
+purecrypto ML-DSA-44               vectors=416   INVALID ACCEPTED=0   valid rejected=0
+purecrypto ML-DSA-65               vectors=302   INVALID ACCEPTED=0   valid rejected=0
+purecrypto ML-DSA-87               vectors=303   INVALID ACCEPTED=0   valid rejected=0
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidD
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Every coefficient is q (the vector t reduces to zero) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Every coefficient is 4095 (all the bytes of t are 0xff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Every coefficient below 4096 - q is its value in the base key plus q (164 coefficients); the key reduces to the base key Modu
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 96 of polynomial 2 is q (block 6 of 16, lane 0 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 95 of polynomial 2 is q (block 5 of 16, lane 15 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 90 of polynomial 1 is q (block 5 of 16, lane 10 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 85 of polynomial 0 is q (block 5 of 16, lane 5 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 78 of polynomial 2 is q (block 4 of 16, lane 14 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 73 of polynomial 1 is q (block 4 of 16, lane 9 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 68 of polynomial 0 is q (block 4 of 16, lane 4 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 61 of polynomial 2 is q (block 3 of 16, lane 13 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 56 of polynomial 1 is q (block 3 of 16, lane 8 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 51 of polynomial 0 is q (block 3 of 16, lane 3 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 5 of polynomial 1 is q (block 0 of 16, lane 5 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 44 of polynomial 2 is q (block 2 of 16, lane 12 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 39 of polynomial 1 is q (block 2 of 16, lane 7 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 34 of polynomial 0 is q (block 2 of 16, lane 2 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 27 of polynomial 2 is q (block 1 of 16, lane 11 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 255 of polynomial 0 is q (block 15 of 16, lane 15 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 249 of polynomial 2 is q (block 15 of 16, lane 9 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 244 of polynomial 1 is q (block 15 of 16, lane 4 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 238 of polynomial 0 is q (block 14 of 16, lane 14 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 232 of polynomial 2 is q (block 14 of 16, lane 8 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 227 of polynomial 1 is q (block 14 of 16, lane 3 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 221 of polynomial 0 is q (block 13 of 16, lane 13 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 22 of polynomial 1 is q (block 1 of 16, lane 6 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 215 of polynomial 2 is q (block 13 of 16, lane 7 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 210 of polynomial 1 is q (block 13 of 16, lane 2 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 204 of polynomial 0 is q (block 12 of 16, lane 12 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 198 of polynomial 2 is q (block 12 of 16, lane 6 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 193 of polynomial 1 is q (block 12 of 16, lane 1 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 187 of polynomial 0 is q (block 11 of 16, lane 11 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 181 of polynomial 2 is q (block 11 of 16, lane 5 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 176 of polynomial 1 is q (block 11 of 16, lane 0 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 175 of polynomial 1 is q (block 10 of 16, lane 15 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 170 of polynomial 0 is q (block 10 of 16, lane 10 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 17 of polynomial 0 is q (block 1 of 16, lane 1 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 164 of polynomial 2 is q (block 10 of 16, lane 4 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 158 of polynomial 1 is q (block 9 of 16, lane 14 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 153 of polynomial 0 is q (block 9 of 16, lane 9 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 147 of polynomial 2 is q (block 9 of 16, lane 3 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 141 of polynomial 1 is q (block 8 of 16, lane 13 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 136 of polynomial 0 is q (block 8 of 16, lane 8 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 130 of polynomial 2 is q (block 8 of 16, lane 2 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 124 of polynomial 1 is q (block 7 of 16, lane 12 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 119 of polynomial 0 is q (block 7 of 16, lane 7 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 113 of polynomial 2 is q (block 7 of 16, lane 1 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 107 of polynomial 1 is q (block 6 of 16, lane 11 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 102 of polynomial 0 is q (block 6 of 16, lane 6 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 10 of polynomial 2 is q (block 0 of 16, lane 10 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 0 of polynomial 0 is q (block 0 of 16, lane 0 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 2 and 3 of polynomial 0 are q (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3329 and 3328 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3329 and 0 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3328 and 3329 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 0 and 3329 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 8 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 8 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 8 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 7 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 7 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 7 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 65 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 65 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 65 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 64 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 64 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 64 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 63 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 63 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 63 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 6 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 33 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 33 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 33 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 32 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 32 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 32 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 31 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 31 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 31 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 3 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 3 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 3 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 255 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 255 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 255 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 251 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 251 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 251 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 248 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 248 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 248 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 247 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 247 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 247 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 240 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 240 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 240 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 239 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 239 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 239 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 224 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 224 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 224 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 223 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 223 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 223 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 2 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 2 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 2 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 192 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 192 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 192 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 191 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 191 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 191 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 17 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 17 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 17 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 16 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 16 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 16 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 157 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 15 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 15 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 15 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 129 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 129 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 129 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 127 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 127 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 127 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 123 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 108 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 100 of every polynomial is q ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 0 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 0 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 0 of polynomial 0 is q (3329) ModulusOverflow
+## profile debug
+== purecrypto 0.10.6 (crates.io), x86_64
+purecrypto ML-KEM-512              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+purecrypto ML-KEM-768              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+purecrypto ML-KEM-1024             | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+-- program control: non-validating from_bytes (invalid keys are expected to be accepted)
+CONTROL purecrypto ML-KEM-768      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=180, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+-- end of control
+purecrypto ML-DSA-44               vectors=416   INVALID ACCEPTED=0   valid rejected=0
+purecrypto ML-DSA-65               vectors=302   INVALID ACCEPTED=0   valid rejected=0
+purecrypto ML-DSA-87               vectors=303   INVALID ACCEPTED=0   valid rejected=0
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidD
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Every coefficient is q (the vector t reduces to zero) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Every coefficient is 4095 (all the bytes of t are 0xff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Every coefficient below 4096 - q is its value in the base key plus q (164 coefficients); the key reduces to the base key Modu
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 96 of polynomial 2 is q (block 6 of 16, lane 0 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 95 of polynomial 2 is q (block 5 of 16, lane 15 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 90 of polynomial 1 is q (block 5 of 16, lane 10 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 85 of polynomial 0 is q (block 5 of 16, lane 5 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 78 of polynomial 2 is q (block 4 of 16, lane 14 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 73 of polynomial 1 is q (block 4 of 16, lane 9 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 68 of polynomial 0 is q (block 4 of 16, lane 4 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 61 of polynomial 2 is q (block 3 of 16, lane 13 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 56 of polynomial 1 is q (block 3 of 16, lane 8 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 51 of polynomial 0 is q (block 3 of 16, lane 3 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 5 of polynomial 1 is q (block 0 of 16, lane 5 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 44 of polynomial 2 is q (block 2 of 16, lane 12 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 39 of polynomial 1 is q (block 2 of 16, lane 7 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 34 of polynomial 0 is q (block 2 of 16, lane 2 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 27 of polynomial 2 is q (block 1 of 16, lane 11 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 255 of polynomial 0 is q (block 15 of 16, lane 15 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 249 of polynomial 2 is q (block 15 of 16, lane 9 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 244 of polynomial 1 is q (block 15 of 16, lane 4 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 238 of polynomial 0 is q (block 14 of 16, lane 14 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 232 of polynomial 2 is q (block 14 of 16, lane 8 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 227 of polynomial 1 is q (block 14 of 16, lane 3 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 221 of polynomial 0 is q (block 13 of 16, lane 13 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 22 of polynomial 1 is q (block 1 of 16, lane 6 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 215 of polynomial 2 is q (block 13 of 16, lane 7 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 210 of polynomial 1 is q (block 13 of 16, lane 2 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 204 of polynomial 0 is q (block 12 of 16, lane 12 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 198 of polynomial 2 is q (block 12 of 16, lane 6 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 193 of polynomial 1 is q (block 12 of 16, lane 1 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 187 of polynomial 0 is q (block 11 of 16, lane 11 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 181 of polynomial 2 is q (block 11 of 16, lane 5 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 176 of polynomial 1 is q (block 11 of 16, lane 0 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 175 of polynomial 1 is q (block 10 of 16, lane 15 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 170 of polynomial 0 is q (block 10 of 16, lane 10 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 17 of polynomial 0 is q (block 1 of 16, lane 1 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 164 of polynomial 2 is q (block 10 of 16, lane 4 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 158 of polynomial 1 is q (block 9 of 16, lane 14 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 153 of polynomial 0 is q (block 9 of 16, lane 9 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 147 of polynomial 2 is q (block 9 of 16, lane 3 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 141 of polynomial 1 is q (block 8 of 16, lane 13 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 136 of polynomial 0 is q (block 8 of 16, lane 8 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 130 of polynomial 2 is q (block 8 of 16, lane 2 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 124 of polynomial 1 is q (block 7 of 16, lane 12 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 119 of polynomial 0 is q (block 7 of 16, lane 7 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 113 of polynomial 2 is q (block 7 of 16, lane 1 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 107 of polynomial 1 is q (block 6 of 16, lane 11 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 102 of polynomial 0 is q (block 6 of 16, lane 6 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 10 of polynomial 2 is q (block 0 of 16, lane 10 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Diagonal: coefficient 0 of polynomial 0 is q (block 0 of 16, lane 0 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 2 and 3 of polynomial 0 are q (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3329 and 3328 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3329 and 0 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3328 and 3329 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 0 and 3329 (they share one byte of the encoding) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 9 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 8 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 8 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 8 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 7 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 7 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 7 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 65 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 65 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 65 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 64 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 64 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 64 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 63 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 63 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 63 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 6 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 4 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 33 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 33 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 33 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 32 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 32 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 32 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 31 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 31 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 31 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 3 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 3 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 3 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 255 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 255 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 255 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 2 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 254 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 253 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 252 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 251 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 251 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 251 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 248 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 248 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 248 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 247 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 247 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 247 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 240 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 240 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 240 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 239 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 239 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 239 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 224 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 224 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 224 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 223 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 223 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 223 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 2 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 2 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 2 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 192 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 192 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 192 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 191 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 191 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 191 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 17 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 17 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 17 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 16 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 16 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 16 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 157 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 15 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 15 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 15 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 129 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 129 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 129 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 1 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 128 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 127 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 127 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 127 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 123 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 108 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 100 of every polynomial is q ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 1 of polynomial 0 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 0 of polynomial 2 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 0 of polynomial 1 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [CONTROL purecrypto ML-KEM-768 · encaps]   E3 Coefficient 0 of polynomial 0 is q (3329) ModulusOverflow
+wycheproof-purecrypto v0.1.0 (rust/purecrypto)
+└── purecrypto v0.10.6
+   "purecrypto" version = "0.10.6" checksum = "36f943243cf00add6222fc0decfc3a17f37942bd82e8465a9d354eeb13822263"
+#### Rust 1.100.1, test crate rust/macula
+## profile release
+== macula-mlkem 0.3.0 and macula-mldsa 0.3.0 (crates.io), x86_64
+macula ML-KEM-512 (internal)       | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-512 (public only)    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-768 (internal)       | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-768 (public only)    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-1024 (internal)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-1024 (public only)   | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-DSA-44                   vectors=416   INVALID ACCEPTED=0   valid rejected=0
+macula ML-DSA-65                   vectors=302   INVALID ACCEPTED=0   valid rejected=0
+macula ML-DSA-87                   vectors=303   INVALID ACCEPTED=0   valid rejected=0
+## profile debug
+== macula-mlkem 0.3.0 and macula-mldsa 0.3.0 (crates.io), x86_64
+macula ML-KEM-512 (internal)       | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-512 (public only)    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-768 (internal)       | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-768 (public only)    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-1024 (internal)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-KEM-1024 (public only)   | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+macula ML-DSA-44                   vectors=416   INVALID ACCEPTED=0   valid rejected=0
+macula ML-DSA-65                   vectors=302   INVALID ACCEPTED=0   valid rejected=0
+macula ML-DSA-87                   vectors=303   INVALID ACCEPTED=0   valid rejected=0
+wycheproof-macula v0.1.0 (rust/macula)
+├── macula-mldsa v0.3.0
+└── macula-mlkem v0.3.0
+   "macula-mldsa" version = "0.3.0" checksum = "e846a49c6be27e4e9abf33a88ac1edcfc4e0c3308e2bdb92f12e101c05856ebb"
+   "macula-mlkem" version = "0.3.0" checksum = "9d1dde77fd0a48f76533836a342cd4c2cf844f63e2d534330b182a52b85b3471"
+#### go version go1.27.4 linux/amd64
+https://proxy.golang.org,direct
+github.com/emmansun/gmsm v0.45.4 h1:8JGSr/aos2cnU75keyXgKV9Vri633y0522jlvR4Qa78=
+github.com/emmansun/gmsm v0.45.4/go.mod h1:1wuVNp9NKEbJxv9bwHFgQdhv62ztAnUIiDqR8uvMau4=
+github.com/symbolicsoft/kyber-k2so v1.1.1 h1:+v31SzZ+xOYyYwiei3pGgT9NULe2bq9YEQo9BxPwbOo=
+github.com/symbolicsoft/kyber-k2so v1.1.1/go.mod h1:SQsJCrIa8wMFN+AnyIJPpAHP+FskAU4fJHzYI1E7neE=
+github.com/tink-crypto/tink-go/v2 v2.9.0 h1:uvjgS1IYDB4zhDK0Zow8ZFB73IjzMAoSqW0JkFnvkrc=
+github.com/tink-crypto/tink-go/v2 v2.9.0/go.mod h1:aNXZeyxjQU9iqAeARRNmbESXUW6Mao1HRCCTY8B1TFM=
+== gmsm v0.45.4, Go go1.27.4 amd64, variant=assembly
+gmsm ML-KEM-512 (assembly)         | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+gmsm ML-KEM-768 (assembly)         | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+gmsm ML-KEM-1024 (assembly)        | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+gmsm ML-DSA-44 (assembly)          vectors=416   INVALID ACCEPTED=0   valid rejected=1
+gmsm ML-DSA-65 (assembly)          vectors=302   INVALID ACCEPTED=0   valid rejected=1
+gmsm ML-DSA-87 (assembly)          vectors=303   INVALID ACCEPTED=0   valid rejected=1
+      1   valid rejected    [gmsm ML-DSA-87 (assembly)]   E10 empty message, empty context ValidSignature
+      1   valid rejected    [gmsm ML-DSA-65 (assembly)]   E10 empty message, empty context ValidSignature
+      1   valid rejected    [gmsm ML-DSA-44 (assembly)]   E10 empty message, empty context ValidSignature
+== gmsm v0.45.4, Go go1.27.4 amd64, variant=purego
+gmsm ML-KEM-512 (purego)           | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+gmsm ML-KEM-768 (purego)           | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+gmsm ML-KEM-1024 (purego)          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+gmsm ML-DSA-44 (purego)            vectors=416   INVALID ACCEPTED=0   valid rejected=1
+gmsm ML-DSA-65 (purego)            vectors=302   INVALID ACCEPTED=0   valid rejected=1
+gmsm ML-DSA-87 (purego)            vectors=303   INVALID ACCEPTED=0   valid rejected=1
+      1   valid rejected    [gmsm ML-DSA-87 (purego)]   E10 empty message, empty context ValidSignature
+      1   valid rejected    [gmsm ML-DSA-65 (purego)]   E10 empty message, empty context ValidSignature
+      1   valid rejected    [gmsm ML-DSA-44 (purego)]   E10 empty message, empty context ValidSignature
+== kyber-k2so v1.1.1, Go go1.27.4 amd64
+kyber-k2so ML-KEM-512              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+kyber-k2so ML-KEM-768              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+kyber-k2so ML-KEM-1024             | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+== tink-go v2.9.0 signature/mldsa, Go go1.27.4 amd64
+tink-go ML-DSA-44                  vectors=410   INVALID ACCEPTED=0   valid rejected=0   no interface=6
+tink-go ML-DSA-65                  vectors=296   INVALID ACCEPTED=0   valid rejected=0   no interface=6
+tink-go ML-DSA-87                  vectors=297   INVALID ACCEPTED=0   valid rejected=0   no interface=6
+END_rust-go 08-12-2026 11:58 UTC

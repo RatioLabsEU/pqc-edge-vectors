@@ -1,0 +1,736 @@
+# E1 (SLH-DSA) and E7 (HashSLH-DSA, valid and invalid) through the published harness, earlier library versions
+# Machine: Linux x86_64, 10 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Harness: RatioLabsEU/pqc-field-notes 5b0fb83a779f, tests/slh-dsa (unchanged)
+# Vectors: vectors/e1 and vectors/e7, sha256 of the files and converters (sorted): 1bee2a7b836f0081
+# Converted: E1 680 lines, HashSLH-DSA 792 valid or invalid and 216 acceptable, HashML-DSA 159 (e-acceptable 108 e-sign-f 138 e-sign-s 138 e-verify 1196 )
+# Private copy of the harness, with only these lines changed (diff against the published run.sh):
+#   C_OPENSSL_COMMIT=636dfadc70ce26f2473870570bfd9ec352806b1d
+#   C_WOLFSSL_COMMIT=1d363f3adceba9d1478230ede476a37b0dcdef24
+#   C_LIBOQS_COMMIT=97f6b86b1b6d109cfd43cf276ae39c2e776aed80
+#   C_BOTAN_COMMIT=76a8996c624624f5bb68fe224554cb58ad860371
+#   C_LEANCRYPTO=1.7.0
+# Our vectors in the place of the harness's own cases: 1472 lines in 12 parameter sets
+
+# Building what is needed; the output goes to $WORK/slhdsa/harness-older/slh-dsa/c/build.log
+# SLH-DSA (FIPS 205) in C and C++ libraries. Log written on 08-12-2026 14:47 UTC.
+# Machine: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; 10 cores; load: 0.99 2.20 2.33
+# CPU: AMD Ryzen 5 5500U with Radeon Graphics; avx2 sha_ni 
+# Vectors: usnistgov/ACVP-Server 975de31eb83d87039ec88934fdc47d8c312b892d (2026-08-12), gen-val/json-files/SLH-DSA-{keyGen,sigGen,sigVer}-FIPS205/internalProjection.json
+# sigGen is run only with: SLH-DSA-SHA2-128f SLH-DSA-SHAKE-128f SLH-DSA-SHA2-192f SLH-DSA-SHAKE-192f SLH-DSA-SHA2-256f SLH-DSA-SHAKE-256f SLH-DSA-SHA2-128s SLH-DSA-SHAKE-128s
+# Discrepancies: "INVALID ACCEPTED" (accepts what it should reject), "valid rejected", "SIGNATURE DIFFERS" (gives a
+# different result), "KEY DIFFERS", "SIGNING ERROR", "SIGNED WHAT IT SHOULD REFUSE", "RANDOM SIGNATURE DOES NOT VERIFY".
+# The "OWN" vectors are edge cases of our own (c/own_cases.c), not NIST's.
+
+########## Vectors
+   SLH-DSA-SHA2-128f    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-128s    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-192f    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-192s    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-256f    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHA2-256s    keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-128f   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-128s   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-192f   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-192s   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-256f   keyGen=10 sigGen=52 sigVer=42
+   SLH-DSA-SHAKE-256s   keyGen=10 sigGen=52 sigVer=42
+   own cases: 1472 lines in 12 parameter sets
+
+########## sphincsplus (reference code, branch bas/fips205 ef36d20 2026-05-13, ref/, baseline)
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.8 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  4.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  7.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  4.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  4.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  7.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  4.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  3.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  1.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128s  sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  9.9 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.5 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  7.9 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  13.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  8.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  8.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  15.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  7.9 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  5.9 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  2.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128s sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  18.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  0.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  0.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-128f  sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  0.5 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  1.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.7 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.8 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  1.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-128f sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  1.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192s  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192s  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192s  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192s  sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  2.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192s sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192s sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192s sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-192f  sigGen external/preHash det OWN      vectors=10   pass=10  DIFFERENT=0 errors=0  0.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  1.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  1.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.5 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-192f sigGen external/preHash det OWN      vectors=10   pass=10  DIFFERENT=0 errors=0  1.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.8 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256s  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256s  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256s  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256s  sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256s sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256s sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256s sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.8 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  2.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  1.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  1.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  2.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  1.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.8 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.3 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHA2-256f  sigGen external/preHash det OWN      vectors=8    pass=8   DIFFERENT=0 errors=0  1.0 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  2.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  3.8 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  2.2 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  2.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  3.7 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  2.4 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  1.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.6 s
+sphincsplus bas/fips205 ref    SLH-DSA-SHAKE-256f sigGen external/preHash det OWN      vectors=8    pass=8   DIFFERENT=0 errors=0  1.3 s
+
+########## OpenSSL 636dfadc70ce (build options of ../major-libraries/run.sh: no-shared no-tests no-docs)
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.4 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigVer external/pure OWN             vectors=45   pass=45  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  2.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  2.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  2.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  2.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  1.5 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.6 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128s  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigVer external/pure OWN             vectors=45   pass=45  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  5.9 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  6.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  6.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  6.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  4.3 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  1.6 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128s sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigVer external/pure OWN             vectors=45   pass=45  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-128f  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigVer external/pure OWN             vectors=45   pass=45  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.4 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-128f sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.9 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192s  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192s  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192s  sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192s  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.8 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192s sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192s sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192s sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-192f  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=10  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.3 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-192f sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=10  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.4 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256s  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256s  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256s  sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256s  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256s sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256s sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256s sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.7 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.6 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.4 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHA2-256f  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=8  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.2 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  2.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  1.5 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  1.9 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  1.9 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  1.1 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.5 s
+OpenSSL 3.5.0                  SLH-DSA-SHAKE-256f sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=8  0.0 s
+   (total time: 68 s)
+
+########## wolfSSL 1d363f3 2026-04-08 (--enable-intelasm --enable-slhdsa=yes,sha2)
+   test program does not build:
+     $WORK/slhdsa/harness-older-code/slh-dsa/c/slhdsa_wolfssl.c:29:10: fatal error: wolfssl/options.h: No such file or directory
+
+########## liboqs 0.15.0 (97f6b86 2025-11-14, OQS_DIST_BUILD, SLH-DSA only)
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  5.8 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  6.5 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  3.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  5.6 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  2.3 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.9 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128s  sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  8.8 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.9 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  6.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  9.9 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  5.7 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  16.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  4.6 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  1.6 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128s sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  15.6 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-128f  sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  0.4 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigVer external/pure OWN             vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigVer external/preHash OWN          vectors=60   pass=60  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.2 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-128f sigGen external/preHash det OWN      vectors=18   pass=18  DIFFERENT=0 errors=0  0.6 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.9 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192s  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192s  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192s  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192s  sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  2.4 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192s sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192s sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192s sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192s sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  0.4 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.2 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-192f  sigGen external/preHash det OWN      vectors=10   pass=10  DIFFERENT=0 errors=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigVer external/preHash OWN          vectors=52   pass=52  INVALID ACCEPTED=0 valid rejected=0  0.2 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  0.8 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  0.8 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-192f sigGen external/preHash det OWN      vectors=10   pass=10  DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.6 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256s  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256s  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256s  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256s  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256s  sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256s sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256s sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256s sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256s sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  0.9 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  0.9 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.4 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHA2-256f  sigGen external/preHash det OWN      vectors=8    pass=8   DIFFERENT=0 errors=0  0.5 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigVer external/preHash NIST         vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigVer external/pure OWN             vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.2 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigVer external/preHash OWN          vectors=50   pass=50  INVALID ACCEPTED=0 valid rejected=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  1.6 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen external/preHash det NIST     vectors=12   pass=12  DIFFERENT=0 errors=0  2.9 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  1.1 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen external/preHash rand NIST    vectors=12   pass=12  DIFFERENT=0 errors=0  1.6 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen external/pure det OWN         vectors=7    pass=7   DIFFERENT=0 errors=0 no interface=2  0.7 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.3 s
+liboqs 0.15.0                  SLH-DSA-SHAKE-256f sigGen external/preHash det OWN      vectors=8    pass=8   DIFFERENT=0 errors=0  0.8 s
+   (total time: 130 s)
+
+########## Botan 76a8996 2024-10-21 (--minimized-build, modules slh_dsa_sha2 slh_dsa_shake system_rng)
+Botan 3.6.0                    SLH-DSA-SHA2-128s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.4 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigVer external/pure OWN             vectors=38   pass=38  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  1.6 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  1.6 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  2.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  2.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128s  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigVer external/pure OWN             vectors=38   pass=38  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.9 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.8 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  1.6 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  1.6 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128s sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigVer external/pure OWN             vectors=38   pass=38  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-128f  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigVer external/pure OWN             vectors=38   pass=38  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=60  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-128f sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=18  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  2.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192s  sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192s  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192s  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192s  sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-192s  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  1.9 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192s sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192s sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192s sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192s sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192s sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.2 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  0.4 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.4 s
+Botan 3.6.0                    SLH-DSA-SHA2-192f  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=10  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.2 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=52  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  0.2 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.2 s
+Botan 3.6.0                    SLH-DSA-SHAKE-192f sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=10  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  2.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-256s  sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256s  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256s  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256s  sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-256s  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  2.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256s sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256s sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256s sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256s sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256s sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.1 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.2 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.2 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.3 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  0.5 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.5 s
+Botan 3.6.0                    SLH-DSA-SHA2-256f  sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=8  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.1 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigVer external/pure NIST            vectors=1    pass=1   INVALID ACCEPTED=0 valid rejected=0 no interface=13  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigVer external/pure OWN             vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=7  0.2 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigVer external/preHash OWN          vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=50  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen external/pure det NIST        vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.3 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen external/pure rand NIST       vectors=1    pass=1   DIFFERENT=0 errors=0 no interface=6  0.2 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen external/pure det OWN         vectors=4    pass=4   DIFFERENT=0 errors=0 no interface=5  0.5 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.4 s
+Botan 3.6.0                    SLH-DSA-SHAKE-256f sigGen external/preHash det OWN      vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=8  0.0 s
+    24   (Botan: exception while verifying SLH-DSA (or SPHINCS+) Public Key doesn't have the expected length)   [tcId: E1-v40: E1-v41: E1-v40: E1-v41: E1-v40: E1-v41: E1-v40: E1-v41: E1-v40: E1-v41: E1-v40: E1-v41: ...]
+    16   (Botan: exception while signing Sphincs Private Key doesn't have the expected length)   [tcId: E1-s10: E1-s11: E1-s10: E1-s11: E1-s10: E1-s11: E1-s10: E1-s11: E1-s10: E1-s11: E1-s10: E1-s11: ...]
+   (total time: 32 s)
+
+########## leancrypto 1.7.0 (tag v1.7.0, meson with default options, static)
+   (the default build, debug=true, writes "Error -NN at file:function:line" on every rejection; they are counted at the end)
+leancrypto 1.9.1               SLH-DSA-SHA2-128s  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-128s  the parameter set is not in the library (105 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-128s  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-128s  the parameter set is not in the library (29 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.8 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigVer external/preHash NIST         vectors=9    pass=9   INVALID ACCEPTED=0 valid rejected=0 no interface=4 refused by policy=1  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigVer external/pure OWN             vectors=45   pass=45  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigVer external/preHash OWN          vectors=59   pass=59  INVALID ACCEPTED=0 valid rejected=0 no interface=1  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  4.4 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen external/preHash det NIST     vectors=8    pass=8   DIFFERENT=0 errors=0 no interface=3 refused by policy=1  2.7 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  2.3 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  2.3 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen external/preHash rand NIST    vectors=8    pass=8   DIFFERENT=0 errors=0 no interface=3 refused by policy=1  2.6 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  2.3 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  2.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.8 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128s sigGen external/preHash det OWN      vectors=17   pass=17  DIFFERENT=0 errors=0 no interface=1  5.5 s
+leancrypto 1.9.1               SLH-DSA-SHA2-128f  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-128f  the parameter set is not in the library (105 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-128f  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-128f  the parameter set is not in the library (29 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigVer external/preHash NIST         vectors=10   pass=10  INVALID ACCEPTED=0 valid rejected=0 no interface=4  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigVer external/pure OWN             vectors=45   pass=45  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigVer external/preHash OWN          vectors=59   pass=59  INVALID ACCEPTED=0 valid rejected=0 no interface=1  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen external/preHash det NIST     vectors=8    pass=8   DIFFERENT=0 errors=0 no interface=3 refused by policy=1  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen external/preHash rand NIST    vectors=8    pass=8   DIFFERENT=0 errors=0 no interface=3 refused by policy=1  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-128f sigGen external/preHash det OWN      vectors=17   pass=17  DIFFERENT=0 errors=0 no interface=1  0.2 s
+leancrypto 1.9.1               SLH-DSA-SHA2-192s  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-192s  the parameter set is not in the library (98 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHAKE-192s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.7 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192s sigVer external/preHash NIST         vectors=7    pass=7   INVALID ACCEPTED=0 valid rejected=0 no interface=3 refused by policy=4  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192s sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192s sigVer external/preHash OWN          vectors=29   pass=29  INVALID ACCEPTED=0 valid rejected=0 refused by policy=23  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHA2-192f  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-192f  the parameter set is not in the library (98 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-192f  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-192f  the parameter set is not in the library (21 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigVer external/preHash NIST         vectors=8    pass=8   INVALID ACCEPTED=0 valid rejected=0 no interface=3 refused by policy=3  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigVer external/preHash OWN          vectors=29   pass=29  INVALID ACCEPTED=0 valid rejected=0 refused by policy=23  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen external/preHash det NIST     vectors=5    pass=5   DIFFERENT=0 errors=0 no interface=3 refused by policy=4  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen external/preHash rand NIST    vectors=5    pass=5   DIFFERENT=0 errors=0 no interface=3 refused by policy=4  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.2 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-192f sigGen external/preHash det OWN      vectors=10   pass=10  DIFFERENT=0 errors=0  0.2 s
+leancrypto 1.9.1               SLH-DSA-SHA2-256s  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-256s  the parameter set is not in the library (96 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHAKE-256s keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.4 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256s sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256s sigVer external/preHash NIST         vectors=7    pass=7   INVALID ACCEPTED=0 valid rejected=0 no interface=3 refused by policy=4  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256s sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256s sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256s sigVer external/preHash OWN          vectors=27   pass=27  INVALID ACCEPTED=0 valid rejected=0 refused by policy=23  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHA2-256f  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-256f  the parameter set is not in the library (96 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-256f  the parameter set is not in the library (52 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHA2-256f  the parameter set is not in the library (19 vectors not tested)
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigVer external/pure NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigVer external/preHash NIST         vectors=3    pass=3   INVALID ACCEPTED=0 valid rejected=0 no interface=4 refused by policy=7  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigVer internal/none NIST            vectors=14   pass=14  INVALID ACCEPTED=0 valid rejected=0  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigVer external/pure OWN             vectors=46   pass=46  INVALID ACCEPTED=0 valid rejected=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigVer external/preHash OWN          vectors=27   pass=27  INVALID ACCEPTED=0 valid rejected=0 refused by policy=23  0.0 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.4 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen external/preHash det NIST     vectors=3    pass=3   DIFFERENT=0 errors=0 no interface=3 refused by policy=6  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen internal/none det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.3 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen external/preHash rand NIST    vectors=3    pass=3   DIFFERENT=0 errors=0 no interface=3 refused by policy=6  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen internal/none rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0  0.5 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen external/pure det OWN         vectors=9    pass=9   DIFFERENT=0 errors=0  0.5 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen external/pure rand OWN        vectors=2    pass=2   DIFFERENT=0 errors=0  0.1 s
+leancrypto 1.9.1               SLH-DSA-SHAKE-256f sigGen external/preHash det OWN      vectors=8    pass=8   DIFFERENT=0 errors=0  0.4 s
+   (total time: 34 s)
+   rejection traces from the library by source file:
+          40 Error -22 at slh-dsa/src/sphincs_hash_shake.c
+          40 Error -22 at slh-dsa/src/sphincs_sign.c
+         270 Error -95 at internal/src/signature_domain_separation.c
+         135 Error -95 at slh-dsa/src/sphincs_hash_shake.c
+         135 Error -95 at slh-dsa/src/sphincs_sign.c
+
+# end: 08-12-2026 14:55 UTC
+
+# total time 514 s

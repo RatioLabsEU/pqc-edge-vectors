@@ -1,0 +1,103 @@
+# pqc-edge-vectors through tests/zig-std of pqc-field-notes 5b0fb83a779f · 08-12-2026 11:34 UTC · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · AMD Ryzen 5 5500U with Radeon Graphics
+ML-KEM-512: encapsulation 129, decapsulation with expanded key 88
+ML-KEM-768: encapsulation 181, decapsulation with expanded key 88
+ML-KEM-1024: encapsulation 233, decapsulation with expanded key 88
+ML-DSA-44: verification 416
+ML-DSA-65: verification 302
+ML-DSA-87: verification 303
+Wycheproof 65ca494727a5
+== Zig 0.17.1 (ziglang.org tarball, sha256 3581863e3cbcfd0fce0efc682ce7e9e93da96668a977791d356a26d2a7e9b17a, checked against index.json)
+#### Zig 0.17.1, ReleaseSafe, cpu=native
+== Zig 0.17.1, x86_64, mode safe
+Zig std ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=38 failed=0
+Zig std ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=38 failed=0
+Zig std ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=38 failed=0
+Zig std ML-DSA-44    vectors=416   INVALID ACCEPTED=0   valid rejected=0
+Zig std ML-DSA-65    vectors=302   INVALID ACCEPTED=0   valid rejected=0
+Zig std ML-DSA-87    vectors=303   INVALID ACCEPTED=0   valid rejected=0
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidDeca
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+== Zig 0.16.0 (ziglang.org tarball, sha256 70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00, checked against index.json)
+#### Zig 0.16.0, ReleaseSafe, cpu=native
+== Zig 0.16.0, x86_64, mode ReleaseSafe
+Zig std ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=38 failed=0
+Zig std ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=38 failed=0
+Zig std ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=38 failed=0
+Zig std ML-DSA-44    vectors=416   INVALID ACCEPTED=0   valid rejected=0
+Zig std ML-DSA-65    vectors=302   INVALID ACCEPTED=0   valid rejected=0
+Zig std ML-DSA-87    vectors=303   INVALID ACCEPTED=0   valid rejected=0
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidDeca
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+END_zig-std 08-12-2026 11:37 UTC

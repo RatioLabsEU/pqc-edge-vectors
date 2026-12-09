@@ -1,0 +1,105 @@
+# pqc-edge-vectors through tests/openjdk of pqc-field-notes 5b0fb83a779f · 08-12-2026 14:58 UTC · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · AMD Ryzen 5 5500U with Radeon Graphics
+ML-KEM-512: encapsulation 129, decapsulation with expanded key 88
+ML-KEM-768: encapsulation 181, decapsulation with expanded key 88
+ML-KEM-1024: encapsulation 233, decapsulation with expanded key 88
+ML-DSA-44: verification 416
+ML-DSA-65: verification 302
+ML-DSA-87: verification 303
+Wycheproof 65ca494727a5
+#### Java 24, default flags, 40 rounds so that the JIT compiler kicks in  ()
+== OpenJDK 24.0.2+12 (OpenJDK 64-Bit Server VM, amd64), rounds=40
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 24, interpreter only (no accelerated paths)  (-Xint)
+== OpenJDK 24.0.2+12 (OpenJDK 64-Bit Server VM, amd64), rounds=1
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 24, everything compiled from the start  (-Xcomp)
+== OpenJDK 24.0.2+12 (OpenJDK 64-Bit Server VM, amd64), rounds=2
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 25, default flags, 40 rounds so that the JIT compiler kicks in  ()
+== OpenJDK 25.0.5.1+2-LTS (OpenJDK 64-Bit Server VM, amd64), rounds=40
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 25, interpreter only (no accelerated paths)  (-Xint)
+== OpenJDK 25.0.5.1+2-LTS (OpenJDK 64-Bit Server VM, amd64), rounds=1
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 25, everything compiled from the start  (-Xcomp)
+== OpenJDK 25.0.5.1+2-LTS (OpenJDK 64-Bit Server VM, amd64), rounds=2
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 26, default flags, 40 rounds so that the JIT compiler kicks in  ()
+== OpenJDK 26.0.2.1+1 (OpenJDK 64-Bit Server VM, amd64), rounds=40
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 26, interpreter only (no accelerated paths)  (-Xint)
+== OpenJDK 26.0.2.1+1 (OpenJDK 64-Bit Server VM, amd64), rounds=1
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 26, everything compiled from the start  (-Xcomp)
+== OpenJDK 26.0.2.1+1 (OpenJDK 64-Bit Server VM, amd64), rounds=2
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 27, default flags, 40 rounds so that the JIT compiler kicks in  ()
+== OpenJDK 27.0.1.1+4 (OpenJDK 64-Bit Server VM, amd64), rounds=40
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 27, interpreter only (no accelerated paths)  (-Xint)
+== OpenJDK 27.0.1.1+4 (OpenJDK 64-Bit Server VM, amd64), rounds=1
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+#### Java 27, everything compiled from the start  (-Xcomp)
+== OpenJDK 27.0.1.1+4 (OpenJDK 64-Bit Server VM, amd64), rounds=2
+OpenJDK ML-KEM-512   | seed: 0 accepted=0 failed=0 | encaps: 129 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-768   | seed: 0 accepted=0 failed=0 | encaps: 181 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-KEM-1024  | seed: 0 accepted=0 failed=0 | encaps: 233 accepted=0 failed=0 | expanded dk: 88 accepted=0 failed=0
+OpenJDK ML-DSA-44    vectors=410 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-65    vectors=296 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+OpenJDK ML-DSA-87    vectors=297 (not applicable 6)   INVALID ACCEPTED=0   valid rejected=0
+END_openjdk 08-12-2026 15:03 UTC

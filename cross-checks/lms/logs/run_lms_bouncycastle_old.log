@@ -1,0 +1,147 @@
+# E9 (LMS/HSS verification) against Bouncy Castle Java 1.79 to 1.87
+# Machine: Linux x86_64, 10 cores; openjdk version "21.0.13.1" 2026-11-17
+lms/results-bc-old/vectors_lms.txt 1356 vectors
+== downloads (Maven Central)
+   bcprov-jdk18on-1.79.jar sha256 0d81ecc3124536b539bce9aa3fe9621b7f84c9cee371b635a5b31c78b79ab1da (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.80.jar sha256 e8ad209f8c58d291a37ca9750e9e9fac60596956c983e49dd8282381dd8b3249 (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.81.jar sha256 249f396412b0c0ce67f25c8197da757b241b8be3ec4199386c00704a2457459b (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.82.jar sha256 14cde2fdfaa8890480a8e5b67aceef0c90f96682c1e23c133bafdc9e0b3255ce (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.83.jar sha256 82cf3a2af766c3bc874f6d36b9f20a8b99a8f09762dc776e8a227a45d8daaafb (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.84.jar sha256 64d6c5a6121fcd927152dd182cbed39afe0fda641a970d9bcc0c9cb1858b2731 (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.85.jar sha256 20af26bf6060bb8005cc2389916812c1e0e998dc48d2ced7131b89461b54cff7 (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.86.jar sha256 2af190b300cbb0b35e248ccf5f4a06b6072030aeb3da7a98ec73abe5b4cb371f (pinned); sha1 matches the published .sha1
+   bcprov-jdk18on-1.87.jar sha256 12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa (pinned); sha1 matches the published .sha1
+== runs
+   1.79: adapter LmsBcOld, exit code 0, 1356 lines
+   1.80: adapter LmsBcOld, exit code 0, 1356 lines
+   1.81: adapter LmsBcOld, exit code 0, 1356 lines
+   1.82: adapter LmsBcOld, exit code 0, 1356 lines
+   1.83: adapter LmsBcOld, exit code 0, 1356 lines
+   1.84: adapter LmsBcOld, exit code 0, 1356 lines
+   1.85: adapter LmsBcOld, exit code 0, 1356 lines
+   1.86: adapter LmsBc, exit code 0, 1356 lines
+   1.87: adapter LmsBc, exit code 0, 1356 lines
+   1.86-old-package: adapter LmsBcOld, exit code 0, 1356 lines
+   1.87-old-package: the package org.bouncycastle.pqc.crypto.lms does not exist (package org.bouncycastle.pqc.crypto.lms does not exist)
+
+== results (each version against the expected results, and the number of vectors whose status differs from 1.87)
+== Bouncy Castle 1.79: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1057, ACCEPTED 68 | acceptable: accepted 35, rejected 0 | not applicable 0 | no result 0
+   INVALID ACCEPTED (68):
+      16 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#47 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#47 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#47 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#46 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#45 w1#50 w1#51 w1#64 w2#45 w2#50 w2#51 w2#64 w4#45 w4#50 w4#51 w4#64 w8#44 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#47 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#47 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#47 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#46 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#47 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#47 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#47 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#46 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'invalid:exc:IllegalStateException': 194, 'invalid:exc:NullPointerException': 172, 'invalid:exc:IllegalArgumentException': 84, 'keyreject:NullPointerException': 66, 'keyreject:EOFException': 28, 'invalid:exc:NegativeArraySizeException': 4}
+   vectors with a different status from 1.87: 158
+== Bouncy Castle 1.80: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1057, ACCEPTED 68 | acceptable: accepted 35, rejected 0 | not applicable 0 | no result 0
+   INVALID ACCEPTED (68):
+      16 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#47 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#47 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#47 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#46 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#45 w1#50 w1#51 w1#64 w2#45 w2#50 w2#51 w2#64 w4#45 w4#50 w4#51 w4#64 w8#44 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#47 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#47 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#47 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#46 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#47 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#47 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#47 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#46 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'invalid:exc:IllegalStateException': 194, 'invalid:exc:NullPointerException': 172, 'invalid:exc:IllegalArgumentException': 84, 'keyreject:NullPointerException': 66, 'keyreject:EOFException': 28, 'invalid:exc:NegativeArraySizeException': 4}
+   vectors with a different status from 1.87: 158
+== Bouncy Castle 1.81: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1057, ACCEPTED 68 | acceptable: accepted 35, rejected 0 | not applicable 0 | no result 0
+   INVALID ACCEPTED (68):
+      16 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#47 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#47 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#47 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#46 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#45 w1#50 w1#51 w1#64 w2#45 w2#50 w2#51 w2#64 w4#45 w4#50 w4#51 w4#64 w8#44 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#47 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#47 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#47 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#46 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#47 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#47 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#47 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#46 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'invalid:exc:IllegalStateException': 194, 'invalid:exc:NullPointerException': 172, 'invalid:exc:IllegalArgumentException': 84, 'keyreject:NullPointerException': 66, 'keyreject:EOFException': 28, 'invalid:exc:NegativeArraySizeException': 4}
+   vectors with a different status from 1.87: 158
+== Bouncy Castle 1.82: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1057, ACCEPTED 68 | acceptable: accepted 35, rejected 0 | not applicable 0 | no result 0
+   INVALID ACCEPTED (68):
+      16 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#47 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#47 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#47 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#46 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#45 w1#50 w1#51 w1#64 w2#45 w2#50 w2#51 w2#64 w4#45 w4#50 w4#51 w4#64 w8#44 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#47 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#47 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#47 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#46 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#47 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#47 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#47 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#46 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'invalid:exc:IllegalStateException': 194, 'invalid:exc:NullPointerException': 172, 'invalid:exc:IllegalArgumentException': 84, 'keyreject:NullPointerException': 66, 'keyreject:EOFException': 28, 'invalid:exc:NegativeArraySizeException': 4}
+   vectors with a different status from 1.87: 158
+== Bouncy Castle 1.83: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1057, ACCEPTED 68 | acceptable: accepted 35, rejected 0 | not applicable 0 | no result 0
+   INVALID ACCEPTED (68):
+      16 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#47 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#47 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#47 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#46 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#45 w1#50 w1#51 w1#64 w2#45 w2#50 w2#51 w2#64 w4#45 w4#50 w4#51 w4#64 w8#44 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#47 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#47 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#47 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#46 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#47 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#47 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#47 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#46 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'invalid:exc:IllegalStateException': 194, 'invalid:exc:NullPointerException': 172, 'invalid:exc:IllegalArgumentException': 84, 'keyreject:NullPointerException': 66, 'keyreject:EOFException': 28, 'invalid:exc:NegativeArraySizeException': 4}
+   vectors with a different status from 1.87: 158
+== Bouncy Castle 1.84: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1057, ACCEPTED 68 | acceptable: accepted 35, rejected 0 | not applicable 0 | no result 0
+   INVALID ACCEPTED (68):
+      16 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#47 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#47 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#47 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#46 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#45 w1#50 w1#51 w1#64 w2#45 w2#50 w2#51 w2#64 w4#45 w4#50 w4#51 w4#64 w8#44 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#47 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#47 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#47 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#46 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#47 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#47 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#47 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#46 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'invalid:exc:IllegalStateException': 194, 'invalid:exc:NullPointerException': 172, 'invalid:exc:IllegalArgumentException': 84, 'keyreject:NullPointerException': 66, 'keyreject:EOFException': 28, 'invalid:exc:NegativeArraySizeException': 4}
+   vectors with a different status from 1.87: 158
+== Bouncy Castle 1.85: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1073, ACCEPTED 52 | acceptable: accepted 7, rejected 28 | not applicable 0 | no result 0
+   INVALID ACCEPTED (52):
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#50 w1#51 w1#64 w2#50 w2#51 w2#64 w4#50 w4#51 w4#64 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'keyreject:IOException': 152, 'keyreject:EOFException': 24}
+   vectors with a different status from 1.87: 52
+== Bouncy Castle 1.86: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1125, ACCEPTED 0 | acceptable: accepted 7, rejected 28 | not applicable 0 | no result 0
+   details: {'keyreject:IOException': 152, 'keyreject:EOFException': 24, 'invalid:exc:IllegalArgumentException': 4}
+   vectors with a different status from 1.87: 0
+== Bouncy Castle 1.86-old-package: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1073, ACCEPTED 52 | acceptable: accepted 7, rejected 28 | not applicable 0 | no result 0
+   INVALID ACCEPTED (52):
+      16 [LmsTypeMismatch] LMS typecode of the key = LMS_x (the key length does not change: m = N); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+      16 [LmsTypeMismatch,TypeConfusion] the key says LMS_x but its T[N] is the root of an HN tree; the signature is a genuine HN signature of leaf N (Algorithm Na step Ng)
+      12 [LmsTypeMismatch,OtherHashFunction] LMS typecode of the key = Nx.., LMS_x (same lengths, another hash function); signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       4 [LmsTypeMismatch,SameSizeType] LMS typecode of the key = Nx.., RFC N LMS_x; signature: HN (Algorithm N step Nc, Na step Ng; Section N)
+       2 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHAKEN/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step N
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng)
+       1 [LmsTypeMismatch,TypeConfusion,OtherHashFunction] the key says LMS_x but its tree (and T[N]) was computed with SHA-N/N; the signature is a genuine LMS_x signature (RFC N Algorithm Na step Ng
+     vectors: hss_lms_mixed_families#9 hss_lms_mixed_families#10 hss_lms_mixed_families#11 hss_lms_mixed_families#12 hss_lms_sha256_m24_h5_w1#52 hss_lms_sha256_m24_h5_w1#53 hss_lms_sha256_m24_h5_w1#69 hss_lms_sha256_m24_h5_w2#52 hss_lms_sha256_m24_h5_w2#53 hss_lms_sha256_m24_h5_w2#69 hss_lms_sha256_m24_h5_w4#52 hss_lms_sha256_m24_h5_w4#53 hss_lms_sha256_m24_h5_w4#69 hss_lms_sha256_m24_h5_w8#51 hss_lms_sha256_m24_h5_w8#52 hss_lms_sha256_m24_h5_w8#68 w1#50 w1#51 w1#64 w2#50 w2#51 w2#64 w4#50 w4#51 w4#64 w8#49 w8#50 w8#63 hss_lms_shake_m24_h5_w1#52 hss_lms_shake_m24_h5_w1#53 hss_lms_shake_m24_h5_w1#69 hss_lms_shake_m24_h5_w2#52 hss_lms_shake_m24_h5_w2#53 hss_lms_shake_m24_h5_w2#69 hss_lms_shake_m24_h5_w4#52 hss_lms_shake_m24_h5_w4#53 hss_lms_shake_m24_h5_w4#69 hss_lms_shake_m24_h5_w8#51 hss_lms_shake_m24_h5_w8#52 hss_lms_shake_m24_h5_w8#68 hss_lms_shake_m32_h5_w1#52 hss_lms_shake_m32_h5_w1#53 hss_lms_shake_m32_h5_w1#69 hss_lms_shake_m32_h5_w2#52 hss_lms_shake_m32_h5_w2#53 hss_lms_shake_m32_h5_w2#69 hss_lms_shake_m32_h5_w4#52 hss_lms_shake_m32_h5_w4#53 hss_lms_shake_m32_h5_w4#69 hss_lms_shake_m32_h5_w8#51 hss_lms_shake_m32_h5_w8#52 hss_lms_shake_m32_h5_w8#68
+   details: {'keyreject:IOException': 152, 'keyreject:EOFException': 24}
+   vectors with a different status from 1.87: 52
+== Bouncy Castle 1.87: 1356 results
+   valid: accepted 196, rejected 0 | invalid: rejected 1125, ACCEPTED 0 | acceptable: accepted 7, rejected 28 | not applicable 0 | no result 0
+   details: {'keyreject:IOException': 152, 'keyreject:EOFException': 24, 'invalid:exc:IllegalArgumentException': 4}
+   vectors with a different status from 1.87: 0
+
+# per-vector results: $WORK/lms/results-bc-old/res_bc-<version>.txt; total time 159 s

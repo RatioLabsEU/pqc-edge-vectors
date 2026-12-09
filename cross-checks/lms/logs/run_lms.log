@@ -1,0 +1,221 @@
+# E9 (LMS/HSS verification) against hash-sigs, Bouncy Castle, Botan, OpenSSL and pyhsslms
+# Machine: Linux x86_64, 10 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; openjdk version "21.0.13.1" 2026-11-17; Python 3.12.3
+# Vectors: vectors/e9, sha256 of the 21 files (sorted): 9ddf047794d40d62
+== sources
+   hash-sigs master 77688282cbfc, hash-sigs 192 d711fa7c8a7a, Botan 3a5a820fa54e, OpenSSL 354f1cf64842
+== builds
+   Botan: Configuring to build Botan 3.14.1 (revision git:3a5a820fa54e259bb5f7656cbe9604fad8fa4bbd)
+   OpenSSL 4.2.0-dev, configured with: enable-lms no-shared no-tests no-docs no-module 
+   libraries built or found in 0 s
+== downloads
+   bcprov-jdk18on-1.87.jar from Maven Central: sha256 12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa (pinned); sha1 matches the published .sha1
+   pyhsslms-2.0.0-py2.py3-none-any.whl from PyPI: sha256 1d9718213b2e7b91649bc81ee0ec5c23c9c30d7a4494c0223935ca1fd275c083 (pinned)
+   pyhsslms-2.0.1-py3-none-any.whl from PyPI: sha256 78e596b09f7c034788d99951595ff8f5c2f88e5a76a5904af7b837ef71f56219 (pinned)
+== adapters
+   built: lms_hashsigs (master, -DONLY_RFC8554), lms_hashsigs192, lms_botan, lms_openssl, LmsBc
+== cross-check
+versions: hash-sigs master 77688282cbfc, hash-sigs 192 d711fa7c8a7a, botan 3a5a820fa54e, openssl 354f1cf64842, bcprov 1.87, pyhsslms 2.0.0 and 2.0.1 (PyPI wheels)
+lms/results/vectors_lms.txt 1356 vectors
+ran hash-sigs-master
+ran hash-sigs-192
+ran BouncyCastle-1.87
+ran Botan
+ran OpenSSL-master
+ran pyhsslms-2.0.0
+ran pyhsslms-2.0.1
+## Per implementation
+
+| Implementation | valid: accepts / rejects | invalid: rejects / ACCEPTS | acceptable: accepts / rejects | not run (na / unsupported) | crash or hang | exceptions on reject |
+|---|---|---|---|---|---|---|
+| hash-sigs-master | 49 / 0 | 243 / 0 | 0 / 8 | 1056 | 0 | 0 |
+| hash-sigs-192 | 196 / 0 | 1075 / 0 | 7 / 28 | 50 | 0 | 0 |
+| BouncyCastle-1.87 | 196 / 0 | 1125 / 0 | 7 / 28 | 0 | 0 | 4 |
+| Botan | 196 / 0 | 1041 / 0 | 0 / 35 | 84 | 0 | 0 |
+| OpenSSL-master | 168 / 0 | 885 / 0 | 0 / 20 | 283 | 0 | 0 |
+| pyhsslms-2.0.0 | 196 / 0 | 1061 / 64 | 32 / 3 | 0 | 0 | 459 |
+| pyhsslms-2.0.1 | 196 / 0 | 1125 / 0 | 4 / 31 | 0 | 0 | 471 |
+
+## Per file; each cell: agree / disagree / not run (valid and invalid vectors)
+
+| File | Vectors | hash-sigs-master | hash-sigs-192 | BouncyCastle-1.87 | Botan | OpenSSL-master | pyhsslms-2.0.0 | pyhsslms-2.0.1 |
+|---|---|---|---|---|---|---|---|---|
+| hss_lms_mixed_families | 29 | 4 / 0 / 25 | 29 / 0 / 0 | 29 / 0 / 0 | 21 / 0 / 8 | 17 / 0 / 12 | 25 / **4** / 0 | 29 / 0 / 0 |
+| hss_lms_sha256_m24_h5_w1 | 70 | 0 / 0 / 70 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_sha256_m24_h5_w2 | 70 | 0 / 0 / 70 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_sha256_m24_h5_w4 | 70 | 0 / 0 / 70 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_sha256_m24_h5_w8 | 69 | 0 / 0 / 69 | 66 / 0 / 3 | 69 / 0 / 0 | 64 / 0 / 5 | 64 / 0 / 5 | 65 / **4** / 0 | 69 / 0 / 0 |
+| hss_lms_sha256_m24_multilevel | 49 | 0 / 0 / 49 | 47 / 0 / 2 | 49 / 0 / 0 | 49 / 0 / 0 | 4 / 0 / 45 | 49 / 0 / 0 | 49 / 0 / 0 |
+| hss_lms_shake_m24_h5_w1 | 70 | 0 / 0 / 70 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_shake_m24_h5_w2 | 70 | 0 / 0 / 70 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_shake_m24_h5_w4 | 70 | 0 / 0 / 70 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_shake_m24_h5_w8 | 69 | 0 / 0 / 69 | 66 / 0 / 3 | 69 / 0 / 0 | 64 / 0 / 5 | 64 / 0 / 5 | 65 / **4** / 0 | 69 / 0 / 0 |
+| hss_lms_shake_m24_multilevel | 49 | 0 / 0 / 49 | 47 / 0 / 2 | 49 / 0 / 0 | 49 / 0 / 0 | 4 / 0 / 45 | 49 / 0 / 0 | 49 / 0 / 0 |
+| hss_lms_shake_m32_h5_w1 | 70 | 1 / 0 / 69 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_shake_m32_h5_w2 | 70 | 1 / 0 / 69 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_shake_m32_h5_w4 | 70 | 1 / 0 / 69 | 67 / 0 / 3 | 70 / 0 / 0 | 65 / 0 / 5 | 65 / 0 / 5 | 66 / **4** / 0 | 70 / 0 / 0 |
+| hss_lms_shake_m32_h5_w8 | 69 | 1 / 0 / 68 | 66 / 0 / 3 | 69 / 0 / 0 | 64 / 0 / 5 | 64 / 0 / 5 | 65 / **4** / 0 | 69 / 0 / 0 |
+| hss_lms_shake_m32_multilevel | 49 | 0 / 0 / 49 | 47 / 0 / 2 | 49 / 0 / 0 | 49 / 0 / 0 | 4 / 0 / 45 | 49 / 0 / 0 | 49 / 0 / 0 |
+| multi | 49 | 49 / 0 / 0 | 49 / 0 / 0 | 49 / 0 / 0 | 49 / 0 / 0 | 4 / 0 / 45 | 49 / 0 / 0 | 49 / 0 / 0 |
+| w1 | 65 | 59 / 0 / 6 | 63 / 0 / 2 | 65 / 0 / 0 | 61 / 0 / 4 | 61 / 0 / 4 | 62 / **3** / 0 | 65 / 0 / 0 |
+| w2 | 65 | 59 / 0 / 6 | 63 / 0 / 2 | 65 / 0 / 0 | 61 / 0 / 4 | 61 / 0 / 4 | 62 / **3** / 0 | 65 / 0 / 0 |
+| w4 | 65 | 59 / 0 / 6 | 63 / 0 / 2 | 65 / 0 / 0 | 61 / 0 / 4 | 61 / 0 / 4 | 62 / **3** / 0 | 65 / 0 / 0 |
+| w8 | 64 | 58 / 0 / 6 | 62 / 0 / 2 | 64 / 0 / 0 | 60 / 0 / 4 | 60 / 0 / 4 | 61 / **3** / 0 | 64 / 0 / 0 |
+
+## Per class (flag); each cell: agree / disagree / not run
+
+| Flag | Vectors | hash-sigs-master | hash-sigs-192 | BouncyCastle-1.87 | Botan | OpenSSL-master | pyhsslms-2.0.0 | pyhsslms-2.0.1 |
+|---|---|---|---|---|---|---|---|---|
+| ChainBoundary | 32 | 8 / 0 / 24 | 32 / 0 / 0 | 32 / 0 / 0 | 32 / 0 / 0 | 32 / 0 / 0 | 32 / 0 / 0 | 32 / 0 / 0 |
+| Checksum | 60 | 15 / 0 / 45 | 60 / 0 / 0 | 60 / 0 / 0 | 60 / 0 / 0 | 60 / 0 / 0 | 60 / 0 / 0 | 60 / 0 / 0 |
+| DroppedLevel | 16 | 4 / 0 / 12 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 4 / 0 / 12 | 16 / 0 / 0 | 16 / 0 / 0 |
+| EmptyMessage | 20 | 5 / 0 / 15 | 20 / 0 / 0 | 20 / 0 / 0 | 20 / 0 / 0 | 16 / 0 / 4 | 20 / 0 / 0 | 20 / 0 / 0 |
+| FormatConfusion | 12 | 3 / 0 / 9 | 6 / 0 / 6 | 12 / 0 / 0 | 12 / 0 / 0 | 4 / 0 / 8 | 12 / 0 / 0 | 12 / 0 / 0 |
+| IncorrectPublicKeyLength | 32 | 0 / 0 / 32 | 0 / 0 / 32 | 32 / 0 / 0 | 32 / 0 / 0 | 32 / 0 / 0 | 16 / **16** / 0 | 32 / 0 / 0 |
+| IncorrectSignatureLength | 40 | 10 / 0 / 30 | 40 / 0 / 0 | 40 / 0 / 0 | 40 / 0 / 0 | 32 / 0 / 8 | 40 / 0 / 0 | 40 / 0 / 0 |
+| InvalidLeafIndex | 68 | 17 / 0 / 51 | 68 / 0 / 0 | 68 / 0 / 0 | 68 / 0 / 0 | 64 / 0 / 4 | 68 / 0 / 0 | 68 / 0 / 0 |
+| InvalidLevels | 8 | 2 / 0 / 6 | 8 / 0 / 0 | 8 / 0 / 0 | 8 / 0 / 0 | 0 / 0 / 8 | 8 / 0 / 0 | 8 / 0 / 0 |
+| LeafBoundary | 56 | 14 / 0 / 42 | 56 / 0 / 0 | 56 / 0 / 0 | 56 / 0 / 0 | 48 / 0 / 8 | 56 / 0 / 0 | 56 / 0 / 0 |
+| LeafIndexAlias | 68 | 17 / 0 / 51 | 68 / 0 / 0 | 68 / 0 / 0 | 68 / 0 / 0 | 64 / 0 / 4 | 68 / 0 / 0 | 68 / 0 / 0 |
+| LevelMismatch | 40 | 10 / 0 / 30 | 40 / 0 / 0 | 40 / 0 / 0 | 40 / 0 / 0 | 0 / 0 / 40 | 40 / 0 / 0 | 40 / 0 / 0 |
+| LmsTypeMismatch | 156 | 28 / 0 / 128 | 144 / 0 / 12 | 156 / 0 / 0 | 136 / 0 / 20 | 136 / 0 / 20 | 156 / 0 / 0 | 156 / 0 / 0 |
+| LongMessage | 16 | 4 / 0 / 12 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 |
+| MaxLevels | 4 | 1 / 0 / 3 | 4 / 0 / 0 | 4 / 0 / 0 | 4 / 0 / 0 | 0 / 0 / 4 | 4 / 0 / 0 | 4 / 0 / 0 |
+| MessagePaddingBoundary | 48 | 12 / 0 / 36 | 48 / 0 / 0 | 48 / 0 / 0 | 48 / 0 / 0 | 48 / 0 / 0 | 48 / 0 / 0 | 48 / 0 / 0 |
+| MixedHashFunctions | 8 | 2 / 0 / 6 | 8 / 0 / 0 | 8 / 0 / 0 | 4 / 0 / 4 | 0 / 0 / 8 | 8 / 0 / 0 | 8 / 0 / 0 |
+| MixedParameterSets | 8 | 2 / 0 / 6 | 8 / 0 / 0 | 8 / 0 / 0 | 8 / 0 / 0 | 0 / 0 / 8 | 8 / 0 / 0 | 8 / 0 / 0 |
+| ModifiedIntermediateKey | 16 | 4 / 0 / 12 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 0 / 0 / 16 | 16 / 0 / 0 | 16 / 0 / 0 |
+| ModifiedIntermediateSignature | 30 | 8 / 0 / 22 | 30 / 0 / 0 | 30 / 0 / 0 | 30 / 0 / 0 | 0 / 0 / 30 | 30 / 0 / 0 | 30 / 0 / 0 |
+| ModifiedLeafIndex | 16 | 4 / 0 / 12 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 |
+| ModifiedMessage | 22 | 6 / 0 / 16 | 22 / 0 / 0 | 22 / 0 / 0 | 22 / 0 / 0 | 16 / 0 / 6 | 22 / 0 / 0 | 22 / 0 / 0 |
+| ModifiedPublicKey | 64 | 16 / 0 / 48 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 |
+| ModifiedSignature | 116 | 28 / 0 / 88 | 116 / 0 / 0 | 116 / 0 / 0 | 112 / 0 / 4 | 112 / 0 / 4 | 116 / 0 / 0 | 116 / 0 / 0 |
+| OtherHashFunction | 92 | 5 / 0 / 87 | 92 / 0 / 0 | 92 / 0 / 0 | 40 / 0 / 52 | 40 / 0 / 52 | 92 / 0 / 0 | 92 / 0 / 0 |
+| OtherOutputLength | 52 | 1 / 0 / 51 | 40 / 0 / 12 | 52 / 0 / 0 | 40 / 0 / 12 | 40 / 0 / 12 | 36 / **16** / 0 | 52 / 0 / 0 |
+| OtsTypeMismatch | 176 | 34 / 0 / 142 | 176 / 0 / 0 | 176 / 0 / 0 | 148 / 0 / 28 | 148 / 0 / 28 | 128 / **48** / 0 | 176 / 0 / 0 |
+| SameSizeType | 24 | 8 / 0 / 16 | 24 / 0 / 0 | 24 / 0 / 0 | 8 / 0 / 16 | 8 / 0 / 16 | 24 / 0 / 0 | 24 / 0 / 0 |
+| ShortSignature | 64 | 16 / 0 / 48 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 | 64 / 0 / 0 |
+| SwappedLevels | 8 | 2 / 0 / 6 | 8 / 0 / 0 | 8 / 0 / 0 | 8 / 0 / 0 | 0 / 0 / 8 | 8 / 0 / 0 | 8 / 0 / 0 |
+| TruncatedSignature | 12 | 3 / 0 / 9 | 12 / 0 / 0 | 12 / 0 / 0 | 12 / 0 / 0 | 0 / 0 / 12 | 12 / 0 / 0 | 12 / 0 / 0 |
+| TypeConfusion | 44 | 10 / 0 / 34 | 44 / 0 / 0 | 44 / 0 / 0 | 40 / 0 / 4 | 40 / 0 / 4 | 24 / **20** / 0 | 44 / 0 / 0 |
+| TypecodeAlias | 132 | 33 / 0 / 99 | 132 / 0 / 0 | 132 / 0 / 0 | 132 / 0 / 0 | 128 / 0 / 4 | 132 / 0 / 0 | 132 / 0 / 0 |
+| UnknownType | 220 | 53 / 0 / 167 | 220 / 0 / 0 | 220 / 0 / 0 | 212 / 0 / 8 | 208 / 0 / 12 | 220 / 0 / 0 | 220 / 0 / 0 |
+| UntruncatedDigest | 4 | 0 / 0 / 4 | 4 / 0 / 0 | 4 / 0 / 0 | 4 / 0 / 0 | 4 / 0 / 0 | 4 / 0 / 0 | 4 / 0 / 0 |
+| ValidSignature | 196 | 49 / 0 / 147 | 196 / 0 / 0 | 196 / 0 / 0 | 196 / 0 / 0 | 168 / 0 / 28 | 196 / 0 / 0 | 196 / 0 / 0 |
+| WrongBottomKey | 12 | 3 / 0 / 9 | 12 / 0 / 0 | 12 / 0 / 0 | 12 / 0 / 0 | 0 / 0 / 12 | 12 / 0 / 0 | 12 / 0 / 0 |
+| WrongHashImplementation | 5 | 0 / 0 / 5 | 5 / 0 / 0 | 5 / 0 / 0 | 5 / 0 / 0 | 5 / 0 / 0 | 5 / 0 / 0 | 5 / 0 / 0 |
+| WrongKey | 16 | 4 / 0 / 12 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 | 16 / 0 / 0 |
+
+## Acceptable vectors
+
+| Vector | Comment | hash-sigs-master | hash-sigs-192 | BouncyCastle-1.87 | Botan | OpenSSL-master | pyhsslms-2.0.0 | pyhsslms-2.0.1 |
+|---|---|---|---|---|---|---|---|---|
+| hss_lms_mixed_families#22 | HSS L = 2, H5/W8 at every level, levels using SHA-256, SHAKE256/192 (RFC 8554 Section 6 allows other parameter sets per level; NIST SP 800-208 Section 4 forbids other hash functions when generating; the verifier is not told) | invalid | valid | valid | invalid | na:hss | valid | valid |
+| hss_lms_mixed_families#25 | HSS L = 2, H5/W8 at every level, levels using SHAKE256/256, SHA-256/192 (RFC 8554 Section 6 allows other parameter sets per level; NIST SP 800-208 Section 4 forbids other hash functions when generating; the verifier is not told) | na:params | valid | valid | invalid | na:hss | valid | valid |
+| hss_lms_mixed_families#28 | HSS L = 3, H5/W8 at every level, levels using SHA-256/192, SHA-256, SHAKE256/256 (RFC 8554 Section 6 allows other parameter sets per level; NIST SP 800-208 Section 4 forbids other hash functions when generating; the verifier is not told) | na:params | valid | valid | invalid | na:hss | valid | valid |
+| hss_lms_mixed_families#29 | L = 1, LMS_SHA256_M32_H5 tree with LMOTS_SHAKE_N32_W8 one-time keys (n = 32, m = 32; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating) | na:params | valid | valid | keyreject | keyreject | invalid:exc:ValueError | invalid:exc:ValueError |
+| hss_lms_mixed_families#31 | L = 1, LMS_SHAKE_M24_H5 tree with LMOTS_SHA256_N24_W8 one-time keys (n = 24, m = 24; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating) | na:params | valid | valid | keyreject | keyreject | invalid:exc:ValueError | invalid:exc:ValueError |
+| hss_lms_mixed_families#33 | L = 1, LMS_SHA256_M32_H5 tree with LMOTS_SHA256_N24_W8 one-time keys (n = 24, m = 32; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating) | na:params | valid | valid | keyreject | keyreject | valid | valid |
+| hss_lms_mixed_families#35 | L = 1, LMS_SHA256_M24_H5 tree with LMOTS_SHAKE_N32_W8 one-time keys (n = 32, m = 24; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating) | na:params | valid | valid | keyreject | keyreject | invalid:exc:ValueError | invalid:exc:ValueError |
+| hss_lms_sha256_m24_h5_w1#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_sha256_m24_h5_w2#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_sha256_m24_h5_w4#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_sha256_m24_h5_w8#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_sha256_m24_multilevel#4 | one zero byte after the last LMS signature (Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_sha256_m24_multilevel#5 | a second copy of the last LMS signature after it (Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_sha256_m24_multilevel#52 | L = 9: well-formed nine-level key and signature (Section 6 limits L to 1..8; Section 6.3 does not check it) | na:params | invalid | keyreject:IOException | keyreject | na:hss | valid | invalid:exc:ValueError |
+| w1#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | invalid | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| w2#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | invalid | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| w4#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | invalid | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| w8#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | invalid | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| multi#4 | one zero byte after the last LMS signature (Section 6.3 does not examine it) | invalid | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| multi#5 | a second copy of the last LMS signature after it (Section 6.3 does not examine it) | invalid | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| multi#52 | L = 9: well-formed nine-level key and signature (Section 6 limits L to 1..8; Section 6.3 does not check it) | invalid | invalid | keyreject:IOException | keyreject | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_shake_m24_h5_w1#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m24_h5_w2#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m24_h5_w4#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m24_h5_w8#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m24_multilevel#4 | one zero byte after the last LMS signature (Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_shake_m24_multilevel#5 | a second copy of the last LMS signature after it (Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_shake_m24_multilevel#52 | L = 9: well-formed nine-level key and signature (Section 6 limits L to 1..8; Section 6.3 does not check it) | na:params | invalid | keyreject:IOException | keyreject | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_shake_m32_h5_w1#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m32_h5_w2#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m32_h5_w4#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m32_h5_w8#10 | one zero byte after the LMS signature (HSS signature one byte long; Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | invalid | valid | invalid:exc:ValueError |
+| hss_lms_shake_m32_multilevel#4 | one zero byte after the last LMS signature (Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_shake_m32_multilevel#5 | a second copy of the last LMS signature after it (Section 6.3 does not examine it) | na:params | invalid | invalid | invalid | na:hss | valid | invalid:exc:ValueError |
+| hss_lms_shake_m32_multilevel#52 | L = 9: well-formed nine-level key and signature (Section 6 limits L to 1..8; Section 6.3 does not check it) | na:params | invalid | keyreject:IOException | keyreject | na:hss | valid | invalid:exc:ValueError |
+
+## Disagreements (valid or invalid vectors), crashes and hangs
+
+- pyhsslms-2.0.0, hss_lms_mixed_families#5 (expected invalid): got valid. key LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W8; the signature is a genuine LMOTS_SHA256_N24_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_mixed_families#6 (expected invalid): got valid. key LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W8; the signature is a genuine LMOTS_SHA256_N32_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_mixed_families#7 (expected invalid): got valid. key LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W8; the signature is a genuine LMOTS_SHAKE_N24_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_mixed_families#8 (expected invalid): got valid. key LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W8; the signature is a genuine LMOTS_SHAKE_N32_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w1#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w1#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N24_W2; signature: LMOTS_SHA256_N24_W1 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w1#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x00000001, LMOTS_SHA256_N32_W1 (the other output length); signature: LMOTS_SHA256_N24_W1 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w1#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N24_W2 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N24_W2; the key says LMOTS_SHA256_N24_W1 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w2#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w2#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N24_W4; signature: LMOTS_SHA256_N24_W2 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w2#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x00000002, LMOTS_SHA256_N32_W2 (the other output length); signature: LMOTS_SHA256_N24_W2 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w2#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N24_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N24_W4; the key says LMOTS_SHA256_N24_W2 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w4#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w4#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N24_W8; signature: LMOTS_SHA256_N24_W4 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w4#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x00000003, LMOTS_SHA256_N32_W4 (the other output length); signature: LMOTS_SHA256_N24_W4 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w4#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N24_W8 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N24_W8; the key says LMOTS_SHA256_N24_W4 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w8#46 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w8#56 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N24_W4; signature: LMOTS_SHA256_N24_W8 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w8#58 (expected invalid): got valid. LM-OTS typecode of the key = 0x00000004, LMOTS_SHA256_N32_W8 (the other output length); signature: LMOTS_SHA256_N24_W8 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_sha256_m24_h5_w8#67 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N24_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N24_W4; the key says LMOTS_SHA256_N24_W8 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, w1#45 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, w1#54 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N32_W2; signature: LMOTS_SHA256_N32_W1 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, w1#63 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N32_W2 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N32_W2; the key says LMOTS_SHA256_N32_W1 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, w2#45 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, w2#54 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N32_W4; signature: LMOTS_SHA256_N32_W2 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, w2#63 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N32_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N32_W4; the key says LMOTS_SHA256_N32_W2 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, w4#45 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, w4#54 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N32_W8; signature: LMOTS_SHA256_N32_W4 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, w4#63 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N32_W8 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N32_W8; the key says LMOTS_SHA256_N32_W4 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, w8#44 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, w8#53 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHA256_N32_W4; signature: LMOTS_SHA256_N32_W8 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, w8#62 (expected invalid): got valid. the signature is a genuine LMOTS_SHA256_N32_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHA256_N32_W4; the key says LMOTS_SHA256_N32_W8 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w1#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w1#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N24_W2; signature: LMOTS_SHAKE_N24_W1 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w1#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x00000009, LMOTS_SHAKE_N32_W1 (the other output length); signature: LMOTS_SHAKE_N24_W1 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w1#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N24_W2 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N24_W2; the key says LMOTS_SHAKE_N24_W1 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w2#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w2#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N24_W4; signature: LMOTS_SHAKE_N24_W2 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w2#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x0000000A, LMOTS_SHAKE_N32_W2 (the other output length); signature: LMOTS_SHAKE_N24_W2 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w2#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N24_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N24_W4; the key says LMOTS_SHAKE_N24_W2 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w4#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w4#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N24_W8; signature: LMOTS_SHAKE_N24_W4 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w4#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x0000000B, LMOTS_SHAKE_N32_W4 (the other output length); signature: LMOTS_SHAKE_N24_W4 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w4#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N24_W8 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N24_W8; the key says LMOTS_SHAKE_N24_W4 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w8#46 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w8#56 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N24_W4; signature: LMOTS_SHAKE_N24_W8 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w8#58 (expected invalid): got valid. LM-OTS typecode of the key = 0x0000000C, LMOTS_SHAKE_N32_W8 (the other output length); signature: LMOTS_SHAKE_N24_W8 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m24_h5_w8#67 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N24_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N24_W4; the key says LMOTS_SHAKE_N24_W8 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w1#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w1#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N32_W2; signature: LMOTS_SHAKE_N32_W1 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w1#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x0000000D, LMOTS_SHAKE_N24_W1 (the other output length); signature: LMOTS_SHAKE_N32_W1 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w1#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N32_W2 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N32_W2; the key says LMOTS_SHAKE_N32_W1 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w2#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w2#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N32_W4; signature: LMOTS_SHAKE_N32_W2 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w2#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x0000000E, LMOTS_SHAKE_N24_W2 (the other output length); signature: LMOTS_SHAKE_N32_W2 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w2#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N32_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N32_W4; the key says LMOTS_SHAKE_N32_W2 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w4#47 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w4#57 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N32_W8; signature: LMOTS_SHAKE_N32_W4 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w4#59 (expected invalid): got valid. LM-OTS typecode of the key = 0x0000000F, LMOTS_SHAKE_N24_W4 (the other output length); signature: LMOTS_SHAKE_N32_W4 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w4#68 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N32_W8 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N32_W8; the key says LMOTS_SHAKE_N32_W4 (Algorithm 6a step 2c)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w8#46 (expected invalid): got valid. LMS public key one byte long (Algorithm 6 step 2d)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w8#56 (expected invalid): got valid. LM-OTS typecode of the key = LMOTS_SHAKE_N32_W4; signature: LMOTS_SHAKE_N32_W8 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w8#58 (expected invalid): got valid. LM-OTS typecode of the key = 0x00000010, LMOTS_SHAKE_N24_W8 (the other output length); signature: LMOTS_SHAKE_N32_W8 (Algorithm 6a step 2c; Section 9)
+- pyhsslms-2.0.0, hss_lms_shake_m32_h5_w8#67 (expected invalid): got valid. the signature is a genuine LMOTS_SHAKE_N32_W4 signature of leaf 0, whose one-time key in this tree really uses LMOTS_SHAKE_N32_W4; the key says LMOTS_SHAKE_N32_W8 (Algorithm 6a step 2c)
+
+## Vectors with fewer than three implementations in agreement
+
+None: every valid or invalid vector has at least three.
+
+Implementations in agreement per vector: 3: 12 vectors, 4: 94 vectors, 5: 186 vectors, 6: 793 vectors, 7: 236 vectors
+
+# per-vector results: $WORK/lms/results/res_<implementation>.txt; total time 14 s

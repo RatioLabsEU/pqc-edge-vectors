@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "properties": {
+    "algorithm": {
+      "enum": [
+        "X-Wing"
+      ]
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "additional documentation"
+    },
+    "notes": {
+      "$ref": "common.json#/definitions/Notes"
+    },
+    "numberOfTests": {
+      "type": "integer",
+      "description": "the number of test vectors in this test"
+    },
+    "schema": {
+      "enum": [
+        "xwing_encaps_test_schema.json"
+      ]
+    },
+    "testGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/XWingEncapsTestGroup"
+      }
+    }
+  },
+  "required": [
+    "algorithm",
+    "numberOfTests",
+    "schema",
+    "testGroups"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "XWingEncapsTestGroup": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "XWingEncapsTest"
+          ]
+        },
+        "source": {
+          "$ref": "common.json#/definitions/Source"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tcId": {
+                "type": "integer",
+                "description": "Identifier of the test case"
+              },
+              "comment": {
+                "type": "string",
+                "description": "A brief description of the test case"
+              },
+              "ek": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The encapsulation key"
+              },
+              "eseed": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The 64 bytes of EncapsulateDerand: the ML-KEM m and the X25519 private value"
+              },
+              "c": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The ciphertext; empty when the operation must fail"
+              },
+              "K": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The shared secret; empty when the operation must fail"
+              },
+              "result": {
+                "type": "string",
+                "description": "Test result",
+                "enum": [
+                  "valid",
+                  "invalid",
+                  "acceptable"
+                ]
+              },
+              "flags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A list of flags"
+              }
+            },
+            "required": [
+              "tcId",
+              "comment",
+              "result",
+              "flags",
+              "ek",
+              "eseed",
+              "c",
+              "K"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "tests"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

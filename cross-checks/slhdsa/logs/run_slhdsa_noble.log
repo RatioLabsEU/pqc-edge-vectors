@@ -1,0 +1,35 @@
+# E1 (SLH-DSA) and E7 (HashSLH-DSA) through the published harness: noble
+# Machine: Linux x86_64, 10 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Harness: RatioLabsEU/pqc-field-notes 5b0fb83a779f, tests/slh-dsa (unchanged)
+# Vectors: vectors/e1 and vectors/e7, sha256 of the files and converters (sorted): 1bee2a7b836f0081
+# Converted: E1 680 lines, HashSLH-DSA 792 valid or invalid and 216 acceptable, HashML-DSA 159 (e-acceptable 108 e-sign-f 138 e-sign-s 138 e-verify 1196 )
+
+################ HashSLH-DSA with @noble/post-quantum (verification, and deterministic signing compared byte for byte)
+# node v26.14.0; @noble/ciphers 2.4.0 @noble/curves 2.4.0 @noble/hashes 2.4.0 @noble/post-quantum 0.7.1 
+noble 0.7.1 SLH-DSA-SHA2-128f signing: pass=18 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHA2-128f verification: pass=60 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHA2-128s signing: pass=18 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHA2-128s verification: pass=60 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHA2-192f signing: pass=10 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHA2-192f verification: pass=52 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHA2-192s signing: pass=10 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHA2-192s verification: pass=52 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHA2-256f signing: pass=8 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+noble 0.7.1 SLH-DSA-SHA2-256f verification: pass=50 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+noble 0.7.1 SLH-DSA-SHA2-256s signing: pass=8 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+noble 0.7.1 SLH-DSA-SHA2-256s verification: pass=50 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+noble 0.7.1 SLH-DSA-SHAKE-128f signing: pass=18 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHAKE-128f verification: pass=60 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHAKE-128s signing: pass=18 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHAKE-128s verification: pass=60 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=3
+noble 0.7.1 SLH-DSA-SHAKE-192f signing: pass=10 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHAKE-192f verification: pass=52 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHAKE-192s signing: pass=10 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHAKE-192s verification: pass=52 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=11
+noble 0.7.1 SLH-DSA-SHAKE-256f signing: pass=8 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+noble 0.7.1 SLH-DSA-SHAKE-256f verification: pass=50 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+noble 0.7.1 SLH-DSA-SHAKE-256s signing: pass=8 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+noble 0.7.1 SLH-DSA-SHAKE-256s verification: pass=50 DISCREPANCIES=0 | acceptable: accepts=0 rejects=0 refuses=13
+# part noble: 1806 s
+
+# total time 1809 s

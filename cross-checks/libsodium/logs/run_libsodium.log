@@ -1,0 +1,60 @@
+# libsodium · 08-12-2026 14:43 UTC · gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# test programs: RatioLabsEU/pqc-field-notes 5b0fb83a779f
+
+########## ML-KEM-768 (E3, E2c, E11, E12): 269 vectors
+== libsodium master  commit 49110d93e038 of 07-12-2026
+   code: 293:            t = (((t << 1) + MLKEM768_Q / 2) * 161271) >> 29;
+libsodium 1.0.23               ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+== libsodium stable  commit 1da488cd0f92 of 06-12-2026
+   code: 293:            t = (((t << 1) + MLKEM768_Q / 2) * 161271) >> 29;
+libsodium 1.0.22               ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+== libsodium 1.0.22-RELEASE  commit 77e1ce5d6dee of 09-04-2026
+   code: 292:            t = (((t << 1) + MLKEM768_Q / 2) * 80635) >> 28;
+  valid fails       [expanded dk] tcId=30022 (different result)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (different result)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (different result)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (different result)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (different result)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60008 (different result)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1613 on (the last is 1742); where it is 0, from 756 on (the last is 2545). Vec
+libsodium 1.0.22               ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=6
+
+########## X-Wing (E14): 48 vectors
+== libsodium 1.0.22-RELEASE (77e1ce5d6dee)
+   decapsulation: acceptable refuses: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:size: 5
+   encapsulation: acceptable refuses: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:fail: 3; invalid ERR:size: 3
+== libsodium stable (1da488cd0f92)
+   decapsulation: acceptable refuses: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:size: 5
+   encapsulation: acceptable refuses: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:fail: 3; invalid ERR:size: 3
+== libsodium master (49110d93e038)
+   decapsulation: acceptable refuses: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:size: 5
+   encapsulation: acceptable refuses: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:fail: 3; invalid ERR:size: 3
+
+########## ML-DSA-44, main branch 49110d93e038
+-- public Wycheproof (c0cfeee06548), 180 lines
+libsodium 1.0.23 [Wycheproof]      ML-DSA-44  vectors=173   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 7)
+-- this repository (E4, E10 and E13), 416 lines
+libsodium 1.0.23 [E4 E10 E13]      ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+
+########## SLH-DSA-SHA2-128s, main branch 49110d93e038
+-- NIST ACVP (975de31eb83d), 104 lines
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  keyGen NIST                          vectors=10   pass=10  DIFFERENT=0 errors=0  0.2 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0 (random, checked by verifying: 7, not verifying: 0)  0.9 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigGen external/preHash det NIST     vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigGen internal/none det NIST        vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigGen external/pure rand NIST       vectors=7    pass=7   DIFFERENT=0 errors=0 (random, checked by verifying: 7, not verifying: 0)  0.9 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigGen external/preHash rand NIST    vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=12  0.0 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigGen internal/none rand NIST       vectors=0    pass=0   DIFFERENT=0 errors=0 no interface=7  0.0 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigVer external/pure NIST            vectors=10   pass=10  INVALID ACCEPTED=0 valid rejected=0 no interface=4  0.0 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigVer external/preHash NIST         vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+libsodium 1.0.23 [ACVP]        SLH-DSA-SHA2-128s  sigVer internal/none NIST            vectors=0    pass=0   INVALID ACCEPTED=0 valid rejected=0 no interface=14  0.0 s
+-- this repository (E1), 56 lines
+libsodium 1.0.23 [E1]          SLH-DSA-SHA2-128s  sigVer external/pure NIST            vectors=39   pass=39  INVALID ACCEPTED=0 valid rejected=0 no interface=6  0.0 s
+libsodium 1.0.23 [E1]          SLH-DSA-SHA2-128s  sigGen external/pure det NIST        vectors=7    pass=7   DIFFERENT=0 errors=0 (random, checked by verifying: 5, not verifying: 0) no interface=2  0.6 s
+libsodium 1.0.23 [E1]          SLH-DSA-SHA2-128s  sigGen external/pure rand NIST       vectors=2    pass=2   DIFFERENT=0 errors=0 (random, checked by verifying: 2, not verifying: 0)  0.3 s
+END 14:43 UTC

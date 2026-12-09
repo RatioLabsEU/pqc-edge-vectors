@@ -1,0 +1,132 @@
+# E9 (LMS/HSS verification) against: wolfssl rustcrypto lms-go hbs-lms
+# Machine: Linux x86_64, 10 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+lms/results-more/vectors_lms.txt 1356 vectors
+
+########## wolfSSL v5.9.4-stable
+   commit 3c5eead44904 | enable-lms=yes,sha256-192,shake256
+   exit code 0 (1356 lines)
+== wolfSSL v5.9.4-stable: 1356 results
+   valid: accepted 173, rejected 23 | invalid: rejected 1125, ACCEPTED 0 | acceptable: accepted 0, rejected 35 | not applicable 0 | no result 0
+   valid rejected (23):
+       4 [ValidSignature,MixedParameterSets,LeafBoundary] L = N, LMS_x / LMOTS_x over HN / WN (as RFC N Test Case N), top leaf N
+       4 [ValidSignature,MixedParameterSets] L = N, LM-OTS WN, WN and WN at levels N, N and N
+       4 [ValidSignature,MaxLevels] L = N, the maximum number of levels
+       3 [ValidSignature] L = N, LMS_x and LMOTS_x at both levels
+       3 [ValidSignature,EmptyMessage] L = N, empty message
+       3 [ValidSignature,LeafBoundary] L = N, last leaf at both levels (q = N)
+       2 [ValidSignature] L = N, HN/WN at every level
+     vectors: hss_lms_sha256_m24_multilevel#1 hss_lms_sha256_m24_multilevel#2 hss_lms_sha256_m24_multilevel#3 hss_lms_sha256_m24_multilevel#47 hss_lms_sha256_m24_multilevel#48 hss_lms_sha256_m24_multilevel#49 multi#47 multi#48 multi#49 hss_lms_shake_m24_multilevel#1 hss_lms_shake_m24_multilevel#2 hss_lms_shake_m24_multilevel#3 hss_lms_shake_m24_multilevel#39 hss_lms_shake_m24_multilevel#47 hss_lms_shake_m24_multilevel#48 hss_lms_shake_m24_multilevel#49 hss_lms_shake_m32_multilevel#1 hss_lms_shake_m32_multilevel#2 hss_lms_shake_m32_multilevel#3 hss_lms_shake_m32_multilevel#39 hss_lms_shake_m32_multilevel#47 hss_lms_shake_m32_multilevel#48 hss_lms_shake_m32_multilevel#49
+   details: {'invalid:-229': 397, 'keyreject:-174': 355, 'invalid:-132': 210, 'invalid:-231': 188, 'keyreject:-132': 32, 'invalid:-134': 1}
+
+########## wolfSSL master
+   commit 31b69197430f | enable-lms=yes,sha256-192,shake256
+   exit code 0 (1356 lines)
+== wolfSSL master: 1356 results
+   valid: accepted 173, rejected 23 | invalid: rejected 1125, ACCEPTED 0 | acceptable: accepted 0, rejected 35 | not applicable 0 | no result 0
+   valid rejected (23):
+       4 [ValidSignature,MixedParameterSets,LeafBoundary] L = N, LMS_x / LMOTS_x over HN / WN (as RFC N Test Case N), top leaf N
+       4 [ValidSignature,MixedParameterSets] L = N, LM-OTS WN, WN and WN at levels N, N and N
+       4 [ValidSignature,MaxLevels] L = N, the maximum number of levels
+       3 [ValidSignature] L = N, LMS_x and LMOTS_x at both levels
+       3 [ValidSignature,EmptyMessage] L = N, empty message
+       3 [ValidSignature,LeafBoundary] L = N, last leaf at both levels (q = N)
+       2 [ValidSignature] L = N, HN/WN at every level
+     vectors: hss_lms_sha256_m24_multilevel#1 hss_lms_sha256_m24_multilevel#2 hss_lms_sha256_m24_multilevel#3 hss_lms_sha256_m24_multilevel#47 hss_lms_sha256_m24_multilevel#48 hss_lms_sha256_m24_multilevel#49 multi#47 multi#48 multi#49 hss_lms_shake_m24_multilevel#1 hss_lms_shake_m24_multilevel#2 hss_lms_shake_m24_multilevel#3 hss_lms_shake_m24_multilevel#39 hss_lms_shake_m24_multilevel#47 hss_lms_shake_m24_multilevel#48 hss_lms_shake_m24_multilevel#49 hss_lms_shake_m32_multilevel#1 hss_lms_shake_m32_multilevel#2 hss_lms_shake_m32_multilevel#3 hss_lms_shake_m32_multilevel#39 hss_lms_shake_m32_multilevel#47 hss_lms_shake_m32_multilevel#48 hss_lms_shake_m32_multilevel#49
+   details: {'invalid:-229': 397, 'keyreject:-174': 355, 'invalid:-132': 210, 'invalid:-231': 188, 'keyreject:-132': 32, 'invalid:-134': 1}
+
+########## RustCrypto lms-signature
+   rustc 1.100.1 (20ddd0171 2026-11-25)
+   crates.io digest version = "0.11.3" checksum = "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2"
+   crates.io lms-signature version = "0.1.0-rc.2" checksum = "5d7470de7b4f6d4c3f8c1d3860d0ea21c4f5b260c4791c507e95cef7f68be2f4"
+   crates.io sha2 version = "0.11.3" checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
+   crates.io signature version = "3.0.0-rc.10" checksum = "7f1880df446116126965eeec169136b2e0251dba37c6223bcc819569550edea3"
+   exit code 0
+== lms-signature 0.1.0-rc.2: 1356 results
+   valid: accepted 42, rejected 0 | invalid: rejected 183, ACCEPTED 0 | acceptable: accepted 0, rejected 4 | not applicable 1127 | no result 0
+   details: {'na:set': 928, 'na:hss': 199, 'invalid:parse': 103}
+
+########## lms-go (Trail of Bits)
+   go version go1.27.4 linux/amd64
+   go.sum: github.com/trailofbits/lms-go v0.0.0-20250218220503-d2f2806cebf9 h1:QGRBcofdAgNxsW8K/K87hOAdRoAXcWfEKNy91qROu38=
+   exit code 0
+== lms-go d2f2806cebf9: 1356 results
+   valid: accepted 84, rejected 84 | invalid: rejected 969, ACCEPTED 0 | acceptable: accepted 0, rejected 20 | not applicable 199 | no result 0
+   only the 686 vectors of the files without SHAKE256 (SHA-256 with m = 32 and m = 24, and the mixed file): valid: accepted 84, rejected 0 | invalid: rejected 487, ACCEPTED 0 | acceptable: accepted 0, rejected 12 | not applicable 103 | no result 0
+     details there (expected result and status): {'invalid invalid:parse': 164, 'invalid na:hss': 80, 'valid na:hss': 14, 'acceptable na:hss': 9, 'acceptable invalid:parse': 8, 'invalid invalid:panic': 8}
+   valid rejected (84):
+      24 [ValidSignature,MessagePaddingBoundary] message of N byte(s): the message hash input is N bytes
+       8 [ValidSignature,LeafBoundary] baseline, first leaf q = N
+       8 [ValidSignature,LeafBoundary] last leaf q = N^h - N = N
+       8 [ValidSignature,EmptyMessage] empty message
+       8 [ValidSignature,LongMessage] message of N bytes (N SHAKEN blocks with the N-byte prefix)
+       8 [ValidSignature,ChainBoundary] C chosen so that the hash part has coefficients N and N^w - N and the last checksum coefficient is N^w - N (a chain with no iteration)
+       8 [ValidSignature,ChainBoundary] C chosen so that the last checksum coefficient is N (a full chain)
+       8 [ValidSignature,LeafBoundary] LMS_x, last leaf q = N
+       2 [ValidSignature] control for the dropped-level vectors: the bottom key used alone as an L = N key, Nspk = N || sig[N]
+       2 [ValidSignature] L = N, valid
+     vectors: hss_lms_shake_m24_h5_w1#1 hss_lms_shake_m24_h5_w1#2 hss_lms_shake_m24_h5_w1#3 hss_lms_shake_m24_h5_w1#4 hss_lms_shake_m24_h5_w1#5 hss_lms_shake_m24_h5_w1#6 hss_lms_shake_m24_h5_w1#7 hss_lms_shake_m24_h5_w1#8 hss_lms_shake_m24_h5_w1#9 hss_lms_shake_m24_h5_w1#70 hss_lms_shake_m24_h5_w2#1 hss_lms_shake_m24_h5_w2#2 hss_lms_shake_m24_h5_w2#3 hss_lms_shake_m24_h5_w2#4 hss_lms_shake_m24_h5_w2#5 hss_lms_shake_m24_h5_w2#6 hss_lms_shake_m24_h5_w2#7 hss_lms_shake_m24_h5_w2#8 hss_lms_shake_m24_h5_w2#9 hss_lms_shake_m24_h5_w2#70 hss_lms_shake_m24_h5_w4#1 hss_lms_shake_m24_h5_w4#2 hss_lms_shake_m24_h5_w4#3 hss_lms_shake_m24_h5_w4#4 hss_lms_shake_m24_h5_w4#5 hss_lms_shake_m24_h5_w4#6 hss_lms_shake_m24_h5_w4#7 hss_lms_shake_m24_h5_w4#8 hss_lms_shake_m24_h5_w4#9 hss_lms_shake_m24_h5_w4#70 hss_lms_shake_m24_h5_w8#1 hss_lms_shake_m24_h5_w8#2 hss_lms_shake_m24_h5_w8#3 hss_lms_shake_m24_h5_w8#4 hss_lms_shake_m24_h5_w8#5 hss_lms_shake_m24_h5_w8#6 hss_lms_shake_m24_h5_w8#7 hss_lms_shake_m24_h5_w8#8 hss_lms_shake_m24_h5_w8#9 hss_lms_shake_m24_h5_w8#69 hss_lms_shake_m24_multilevel#32 hss_lms_shake_m24_multilevel#34 hss_lms_shake_m32_h5_w1#1 hss_lms_shake_m32_h5_w1#2 hss_lms_shake_m32_h5_w1#3 hss_lms_shake_m32_h5_w1#4 hss_lms_shake_m32_h5_w1#5 hss_lms_shake_m32_h5_w1#6 hss_lms_shake_m32_h5_w1#7 hss_lms_shake_m32_h5_w1#8 hss_lms_shake_m32_h5_w1#9 hss_lms_shake_m32_h5_w1#70 hss_lms_shake_m32_h5_w2#1 hss_lms_shake_m32_h5_w2#2 hss_lms_shake_m32_h5_w2#3 hss_lms_shake_m32_h5_w2#4 hss_lms_shake_m32_h5_w2#5 hss_lms_shake_m32_h5_w2#6 hss_lms_shake_m32_h5_w2#7 hss_lms_shake_m32_h5_w2#8 hss_lms_shake_m32_h5_w2#9 hss_lms_shake_m32_h5_w2#70 hss_lms_shake_m32_h5_w4#1 hss_lms_shake_m32_h5_w4#2 hss_lms_shake_m32_h5_w4#3 hss_lms_shake_m32_h5_w4#4 hss_lms_shake_m32_h5_w4#5 hss_lms_shake_m32_h5_w4#6 hss_lms_shake_m32_h5_w4#7 hss_lms_shake_m32_h5_w4#8 hss_lms_shake_m32_h5_w4#9 hss_lms_shake_m32_h5_w4#70 hss_lms_shake_m32_h5_w8#1 hss_lms_shake_m32_h5_w8#2 hss_lms_shake_m32_h5_w8#3 hss_lms_shake_m32_h5_w8#4 hss_lms_shake_m32_h5_w8#5 hss_lms_shake_m32_h5_w8#6 hss_lms_shake_m32_h5_w8#7 hss_lms_shake_m32_h5_w8#8 hss_lms_shake_m32_h5_w8#9 hss_lms_shake_m32_h5_w8#69 hss_lms_shake_m32_multilevel#32 hss_lms_shake_m32_multilevel#34
+   details: {'na:hss': 199, 'invalid:parse': 172, 'invalid:panic': 8}
+
+########## hbs-lms 0.1.1
+   rustc 1.100.1 (20ddd0171 2026-11-25)
+   crates.io digest version = "0.10.7" checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+   crates.io hbs-lms version = "0.1.1" checksum = "b4ce7c3ed7650d791a5403f21e5d6b5df4c9157cf173fd7d9a1a437b692aaf79"
+   crates.io sha2 version = "0.10.9" checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+   crates.io sha3 version = "0.10.9" checksum = "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
+   crates.io signature version = "1.6.4" checksum = "74233d3b3b2f6d4b006dc19dee745e73e2a6bfb6f93607cd3b02bd5b00797d7c"
+   exit code 0
+== hbs-lms 0.1.1: 1356 results
+   valid: accepted 49, rejected 147 | invalid: rejected 1121, ACCEPTED 4 | acceptable: accepted 6, rejected 29 | not applicable 0 | no result 0
+   only the 315 vectors of the RFC 8554 files (SHA-256, m = 32): valid: accepted 49, rejected 0 | invalid: rejected 255, ACCEPTED 4 | acceptable: accepted 6, rejected 1 | not applicable 0 | no result 0
+     details there (expected result and status): {'invalid invalid:panic': 111, 'acceptable invalid:panic': 1}
+   INVALID ACCEPTED (4):
+       4 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+     vectors: w1#45 w2#45 w4#45 w8#44
+   valid rejected (147):
+      36 [ValidSignature,MessagePaddingBoundary] message of N byte(s): the message hash input is N bytes
+      12 [ValidSignature,LeafBoundary] baseline, first leaf q = N
+      12 [ValidSignature,LeafBoundary] last leaf q = N^h - N = N
+      12 [ValidSignature,EmptyMessage] empty message
+      12 [ValidSignature,ChainBoundary] C chosen so that the hash part has coefficients N and N^w - N and the last checksum coefficient is N^w - N (a chain with no iteration)
+      12 [ValidSignature,ChainBoundary] C chosen so that the last checksum coefficient is N (a full chain)
+      12 [ValidSignature,LeafBoundary] LMS_x, last leaf q = N
+       8 [ValidSignature,LongMessage] message of N bytes (N SHAKEN blocks with the N-byte prefix)
+       4 [ValidSignature,LongMessage] message of N bytes (N SHA-N blocks with the N-byte prefix)
+       3 [ValidSignature] L = N, LMS_x and LMOTS_x at both levels
+       3 [ValidSignature,EmptyMessage] L = N, empty message
+       3 [ValidSignature,LeafBoundary] L = N, last leaf at both levels (q = N)
+     vectors: hss_lms_sha256_m24_h5_w1#1 hss_lms_sha256_m24_h5_w1#2 hss_lms_sha256_m24_h5_w1#3 hss_lms_sha256_m24_h5_w1#4 hss_lms_sha256_m24_h5_w1#5 hss_lms_sha256_m24_h5_w1#6 hss_lms_sha256_m24_h5_w1#7 hss_lms_sha256_m24_h5_w1#8 hss_lms_sha256_m24_h5_w1#9 hss_lms_sha256_m24_h5_w1#70 hss_lms_sha256_m24_h5_w2#1 hss_lms_sha256_m24_h5_w2#2 hss_lms_sha256_m24_h5_w2#3 hss_lms_sha256_m24_h5_w2#4 hss_lms_sha256_m24_h5_w2#5 hss_lms_sha256_m24_h5_w2#6 hss_lms_sha256_m24_h5_w2#7 hss_lms_sha256_m24_h5_w2#8 hss_lms_sha256_m24_h5_w2#9 hss_lms_sha256_m24_h5_w2#70 hss_lms_sha256_m24_h5_w4#1 hss_lms_sha256_m24_h5_w4#2 hss_lms_sha256_m24_h5_w4#3 hss_lms_sha256_m24_h5_w4#4 hss_lms_sha256_m24_h5_w4#5 hss_lms_sha256_m24_h5_w4#6 hss_lms_sha256_m24_h5_w4#7 hss_lms_sha256_m24_h5_w4#8 hss_lms_sha256_m24_h5_w4#9 hss_lms_sha256_m24_h5_w4#70 hss_lms_sha256_m24_h5_w8#1 hss_lms_sha256_m24_h5_w8#2 hss_lms_sha256_m24_h5_w8#3 hss_lms_sha256_m24_h5_w8#4 hss_lms_sha256_m24_h5_w8#5 hss_lms_sha256_m24_h5_w8#6 hss_lms_sha256_m24_h5_w8#7 hss_lms_sha256_m24_h5_w8#8 hss_lms_sha256_m24_h5_w8#9 hss_lms_sha256_m24_h5_w8#69 hss_lms_sha256_m24_multilevel#1 hss_lms_sha256_m24_multilevel#2 hss_lms_sha256_m24_multilevel#3 hss_lms_sha256_m24_multilevel#32 hss_lms_sha256_m24_multilevel#34 hss_lms_sha256_m24_multilevel#39 hss_lms_sha256_m24_multilevel#47 hss_lms_sha256_m24_multilevel#48 hss_lms_sha256_m24_multilevel#49 hss_lms_shake_m24_h5_w1#1 hss_lms_shake_m24_h5_w1#2 hss_lms_shake_m24_h5_w1#3 hss_lms_shake_m24_h5_w1#4 hss_lms_shake_m24_h5_w1#5 hss_lms_shake_m24_h5_w1#6 hss_lms_shake_m24_h5_w1#7 hss_lms_shake_m24_h5_w1#8 hss_lms_shake_m24_h5_w1#9 hss_lms_shake_m24_h5_w1#70 hss_lms_shake_m24_h5_w2#1 hss_lms_shake_m24_h5_w2#2 hss_lms_shake_m24_h5_w2#3 hss_lms_shake_m24_h5_w2#4 hss_lms_shake_m24_h5_w2#5 hss_lms_shake_m24_h5_w2#6 hss_lms_shake_m24_h5_w2#7 hss_lms_shake_m24_h5_w2#8 hss_lms_shake_m24_h5_w2#9 hss_lms_shake_m24_h5_w2#70 hss_lms_shake_m24_h5_w4#1 hss_lms_shake_m24_h5_w4#2 hss_lms_shake_m24_h5_w4#3 hss_lms_shake_m24_h5_w4#4 hss_lms_shake_m24_h5_w4#5 hss_lms_shake_m24_h5_w4#6 hss_lms_shake_m24_h5_w4#7 hss_lms_shake_m24_h5_w4#8 hss_lms_shake_m24_h5_w4#9 hss_lms_shake_m24_h5_w4#70 hss_lms_shake_m24_h5_w8#1 hss_lms_shake_m24_h5_w8#2 hss_lms_shake_m24_h5_w8#3 hss_lms_shake_m24_h5_w8#4 hss_lms_shake_m24_h5_w8#5 hss_lms_shake_m24_h5_w8#6 hss_lms_shake_m24_h5_w8#7 hss_lms_shake_m24_h5_w8#8 hss_lms_shake_m24_h5_w8#9 hss_lms_shake_m24_h5_w8#69 hss_lms_shake_m24_multilevel#1 hss_lms_shake_m24_multilevel#2 hss_lms_shake_m24_multilevel#3 hss_lms_shake_m24_multilevel#32 hss_lms_shake_m24_multilevel#34 hss_lms_shake_m24_multilevel#39 hss_lms_shake_m24_multilevel#47 hss_lms_shake_m24_multilevel#48 hss_lms_shake_m24_multilevel#49 hss_lms_shake_m32_h5_w1#1 hss_lms_shake_m32_h5_w1#2 hss_lms_shake_m32_h5_w1#3 hss_lms_shake_m32_h5_w1#4 hss_lms_shake_m32_h5_w1#5 hss_lms_shake_m32_h5_w1#6 hss_lms_shake_m32_h5_w1#7 hss_lms_shake_m32_h5_w1#8 hss_lms_shake_m32_h5_w1#9 hss_lms_shake_m32_h5_w1#70 hss_lms_shake_m32_h5_w2#1 hss_lms_shake_m32_h5_w2#2 hss_lms_shake_m32_h5_w2#3 hss_lms_shake_m32_h5_w2#4 hss_lms_shake_m32_h5_w2#5 hss_lms_shake_m32_h5_w2#6 hss_lms_shake_m32_h5_w2#7 hss_lms_shake_m32_h5_w2#8 hss_lms_shake_m32_h5_w2#9 hss_lms_shake_m32_h5_w2#70 hss_lms_shake_m32_h5_w4#1 hss_lms_shake_m32_h5_w4#2 hss_lms_shake_m32_h5_w4#3 hss_lms_shake_m32_h5_w4#4 hss_lms_shake_m32_h5_w4#5 hss_lms_shake_m32_h5_w4#6 hss_lms_shake_m32_h5_w4#7 hss_lms_shake_m32_h5_w4#8 hss_lms_shake_m32_h5_w4#9 hss_lms_shake_m32_h5_w4#70 hss_lms_shake_m32_h5_w8#1 hss_lms_shake_m32_h5_w8#2 hss_lms_shake_m32_h5_w8#3 hss_lms_shake_m32_h5_w8#4 hss_lms_shake_m32_h5_w8#5 hss_lms_shake_m32_h5_w8#6 hss_lms_shake_m32_h5_w8#7 hss_lms_shake_m32_h5_w8#8 hss_lms_shake_m32_h5_w8#9 hss_lms_shake_m32_h5_w8#69 hss_lms_shake_m32_multilevel#1 hss_lms_shake_m32_multilevel#2 hss_lms_shake_m32_multilevel#3 hss_lms_shake_m32_multilevel#32 hss_lms_shake_m32_multilevel#34 hss_lms_shake_m32_multilevel#39 hss_lms_shake_m32_multilevel#47 hss_lms_shake_m32_multilevel#48 hss_lms_shake_m32_multilevel#49
+   details: {'invalid:panic': 1145}
+
+########## hbs-lms 0.2.0-alpha.1
+   rustc 1.100.1 (20ddd0171 2026-11-25)
+   crates.io digest version = "0.10.7" checksum = "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292"
+   crates.io hbs-lms version = "0.2.0-alpha.1" checksum = "024739dc43a6da5138b8392d4d373af06b4273a7ff2e91002c1555d1b2c0905a"
+   crates.io sha2 version = "0.10.9" checksum = "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283"
+   crates.io sha3 version = "0.10.9" checksum = "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
+   crates.io signature version = "1.6.4" checksum = "74233d3b3b2f6d4b006dc19dee745e73e2a6bfb6f93607cd3b02bd5b00797d7c"
+   exit code 0
+== hbs-lms 0.2.0-alpha.1: 1356 results
+   valid: accepted 49, rejected 147 | invalid: rejected 1121, ACCEPTED 4 | acceptable: accepted 6, rejected 29 | not applicable 0 | no result 0
+   only the 315 vectors of the RFC 8554 files (SHA-256, m = 32): valid: accepted 49, rejected 0 | invalid: rejected 255, ACCEPTED 4 | acceptable: accepted 6, rejected 1 | not applicable 0 | no result 0
+     details there (expected result and status): {'invalid invalid:panic': 111, 'acceptable invalid:panic': 1}
+   INVALID ACCEPTED (4):
+       4 [IncorrectPublicKeyLength] LMS public key one byte long (Algorithm N step Nd)
+     vectors: w1#45 w2#45 w4#45 w8#44
+   valid rejected (147):
+      36 [ValidSignature,MessagePaddingBoundary] message of N byte(s): the message hash input is N bytes
+      12 [ValidSignature,LeafBoundary] baseline, first leaf q = N
+      12 [ValidSignature,LeafBoundary] last leaf q = N^h - N = N
+      12 [ValidSignature,EmptyMessage] empty message
+      12 [ValidSignature,ChainBoundary] C chosen so that the hash part has coefficients N and N^w - N and the last checksum coefficient is N^w - N (a chain with no iteration)
+      12 [ValidSignature,ChainBoundary] C chosen so that the last checksum coefficient is N (a full chain)
+      12 [ValidSignature,LeafBoundary] LMS_x, last leaf q = N
+       8 [ValidSignature,LongMessage] message of N bytes (N SHAKEN blocks with the N-byte prefix)
+       4 [ValidSignature,LongMessage] message of N bytes (N SHA-N blocks with the N-byte prefix)
+       3 [ValidSignature] L = N, LMS_x and LMOTS_x at both levels
+       3 [ValidSignature,EmptyMessage] L = N, empty message
+       3 [ValidSignature,LeafBoundary] L = N, last leaf at both levels (q = N)
+     vectors: hss_lms_sha256_m24_h5_w1#1 hss_lms_sha256_m24_h5_w1#2 hss_lms_sha256_m24_h5_w1#3 hss_lms_sha256_m24_h5_w1#4 hss_lms_sha256_m24_h5_w1#5 hss_lms_sha256_m24_h5_w1#6 hss_lms_sha256_m24_h5_w1#7 hss_lms_sha256_m24_h5_w1#8 hss_lms_sha256_m24_h5_w1#9 hss_lms_sha256_m24_h5_w1#70 hss_lms_sha256_m24_h5_w2#1 hss_lms_sha256_m24_h5_w2#2 hss_lms_sha256_m24_h5_w2#3 hss_lms_sha256_m24_h5_w2#4 hss_lms_sha256_m24_h5_w2#5 hss_lms_sha256_m24_h5_w2#6 hss_lms_sha256_m24_h5_w2#7 hss_lms_sha256_m24_h5_w2#8 hss_lms_sha256_m24_h5_w2#9 hss_lms_sha256_m24_h5_w2#70 hss_lms_sha256_m24_h5_w4#1 hss_lms_sha256_m24_h5_w4#2 hss_lms_sha256_m24_h5_w4#3 hss_lms_sha256_m24_h5_w4#4 hss_lms_sha256_m24_h5_w4#5 hss_lms_sha256_m24_h5_w4#6 hss_lms_sha256_m24_h5_w4#7 hss_lms_sha256_m24_h5_w4#8 hss_lms_sha256_m24_h5_w4#9 hss_lms_sha256_m24_h5_w4#70 hss_lms_sha256_m24_h5_w8#1 hss_lms_sha256_m24_h5_w8#2 hss_lms_sha256_m24_h5_w8#3 hss_lms_sha256_m24_h5_w8#4 hss_lms_sha256_m24_h5_w8#5 hss_lms_sha256_m24_h5_w8#6 hss_lms_sha256_m24_h5_w8#7 hss_lms_sha256_m24_h5_w8#8 hss_lms_sha256_m24_h5_w8#9 hss_lms_sha256_m24_h5_w8#69 hss_lms_sha256_m24_multilevel#1 hss_lms_sha256_m24_multilevel#2 hss_lms_sha256_m24_multilevel#3 hss_lms_sha256_m24_multilevel#32 hss_lms_sha256_m24_multilevel#34 hss_lms_sha256_m24_multilevel#39 hss_lms_sha256_m24_multilevel#47 hss_lms_sha256_m24_multilevel#48 hss_lms_sha256_m24_multilevel#49 hss_lms_shake_m24_h5_w1#1 hss_lms_shake_m24_h5_w1#2 hss_lms_shake_m24_h5_w1#3 hss_lms_shake_m24_h5_w1#4 hss_lms_shake_m24_h5_w1#5 hss_lms_shake_m24_h5_w1#6 hss_lms_shake_m24_h5_w1#7 hss_lms_shake_m24_h5_w1#8 hss_lms_shake_m24_h5_w1#9 hss_lms_shake_m24_h5_w1#70 hss_lms_shake_m24_h5_w2#1 hss_lms_shake_m24_h5_w2#2 hss_lms_shake_m24_h5_w2#3 hss_lms_shake_m24_h5_w2#4 hss_lms_shake_m24_h5_w2#5 hss_lms_shake_m24_h5_w2#6 hss_lms_shake_m24_h5_w2#7 hss_lms_shake_m24_h5_w2#8 hss_lms_shake_m24_h5_w2#9 hss_lms_shake_m24_h5_w2#70 hss_lms_shake_m24_h5_w4#1 hss_lms_shake_m24_h5_w4#2 hss_lms_shake_m24_h5_w4#3 hss_lms_shake_m24_h5_w4#4 hss_lms_shake_m24_h5_w4#5 hss_lms_shake_m24_h5_w4#6 hss_lms_shake_m24_h5_w4#7 hss_lms_shake_m24_h5_w4#8 hss_lms_shake_m24_h5_w4#9 hss_lms_shake_m24_h5_w4#70 hss_lms_shake_m24_h5_w8#1 hss_lms_shake_m24_h5_w8#2 hss_lms_shake_m24_h5_w8#3 hss_lms_shake_m24_h5_w8#4 hss_lms_shake_m24_h5_w8#5 hss_lms_shake_m24_h5_w8#6 hss_lms_shake_m24_h5_w8#7 hss_lms_shake_m24_h5_w8#8 hss_lms_shake_m24_h5_w8#9 hss_lms_shake_m24_h5_w8#69 hss_lms_shake_m24_multilevel#1 hss_lms_shake_m24_multilevel#2 hss_lms_shake_m24_multilevel#3 hss_lms_shake_m24_multilevel#32 hss_lms_shake_m24_multilevel#34 hss_lms_shake_m24_multilevel#39 hss_lms_shake_m24_multilevel#47 hss_lms_shake_m24_multilevel#48 hss_lms_shake_m24_multilevel#49 hss_lms_shake_m32_h5_w1#1 hss_lms_shake_m32_h5_w1#2 hss_lms_shake_m32_h5_w1#3 hss_lms_shake_m32_h5_w1#4 hss_lms_shake_m32_h5_w1#5 hss_lms_shake_m32_h5_w1#6 hss_lms_shake_m32_h5_w1#7 hss_lms_shake_m32_h5_w1#8 hss_lms_shake_m32_h5_w1#9 hss_lms_shake_m32_h5_w1#70 hss_lms_shake_m32_h5_w2#1 hss_lms_shake_m32_h5_w2#2 hss_lms_shake_m32_h5_w2#3 hss_lms_shake_m32_h5_w2#4 hss_lms_shake_m32_h5_w2#5 hss_lms_shake_m32_h5_w2#6 hss_lms_shake_m32_h5_w2#7 hss_lms_shake_m32_h5_w2#8 hss_lms_shake_m32_h5_w2#9 hss_lms_shake_m32_h5_w2#70 hss_lms_shake_m32_h5_w4#1 hss_lms_shake_m32_h5_w4#2 hss_lms_shake_m32_h5_w4#3 hss_lms_shake_m32_h5_w4#4 hss_lms_shake_m32_h5_w4#5 hss_lms_shake_m32_h5_w4#6 hss_lms_shake_m32_h5_w4#7 hss_lms_shake_m32_h5_w4#8 hss_lms_shake_m32_h5_w4#9 hss_lms_shake_m32_h5_w4#70 hss_lms_shake_m32_h5_w8#1 hss_lms_shake_m32_h5_w8#2 hss_lms_shake_m32_h5_w8#3 hss_lms_shake_m32_h5_w8#4 hss_lms_shake_m32_h5_w8#5 hss_lms_shake_m32_h5_w8#6 hss_lms_shake_m32_h5_w8#7 hss_lms_shake_m32_h5_w8#8 hss_lms_shake_m32_h5_w8#9 hss_lms_shake_m32_h5_w8#69 hss_lms_shake_m32_multilevel#1 hss_lms_shake_m32_multilevel#2 hss_lms_shake_m32_multilevel#3 hss_lms_shake_m32_multilevel#32 hss_lms_shake_m32_multilevel#34 hss_lms_shake_m32_multilevel#39 hss_lms_shake_m32_multilevel#47 hss_lms_shake_m32_multilevel#48 hss_lms_shake_m32_multilevel#49
+   details: {'invalid:panic': 1145}
+
+# per-vector results: $WORK/lms/results-more/res_<implementation>.txt; total time 47 s

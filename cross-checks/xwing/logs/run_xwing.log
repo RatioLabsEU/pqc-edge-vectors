@@ -1,0 +1,27 @@
+# E14 · 08-12-2026 14:34 UTC · 48 vectors
+== CIRCL v1.6.5 (Go go1.27.4)
+   decapsulation: acceptable returns K: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: invalid ERR:panic: 5
+   encapsulation: acceptable returns K: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: invalid ERR:error: 3; invalid ERR:panic: 3
+== @noble/post-quantum 0.7.1 (node v26.14.0)
+   decapsulation: acceptable refuses: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: acceptable ERR:invalid_private_or_public_key_received: 9; invalid ERR:"cipherText"_expected_Uint8Array_of_length_1120,_got_length=: 3; invalid ERR:expected_Uint8Array_of_length_32,_got_length=31: 1; invalid ERR:expected_Uint8Array_of_length_32,_got_length=33: 1
+   encapsulation: acceptable refuses: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: acceptable ERR:invalid_private_or_public_key_received: 9; invalid ERR:"publicKey"_expected_Uint8Array_of_length_1216,_got_length=1: 3; invalid ERR:ML-KEM.encapsulate:_wrong_publicKey_modulus: 3
+== BoringSSL 12cb59022ae9
+   decapsulation: acceptable refuses: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:key: 2; invalid ERR:size: 3
+   encapsulation: acceptable refuses: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: acceptable ERR:fail: 9; invalid ERR:fail: 3; invalid ERR:size: 3
+== RustCrypto x-wing 0.1.1 (accept)
+   decapsulation: acceptable returns K: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: invalid ERR:size: 5
+   encapsulation: acceptable returns K: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: invalid ERR:key: 3; invalid ERR:size: 3
+== RustCrypto x-wing 0.1.1 (reject)
+   decapsulation: acceptable refuses: 9; invalid ok: 5; valid ok: 12
+      reasons the adapter gives: acceptable ERR:noncontributory: 9; invalid ERR:size: 5
+   encapsulation: acceptable returns K: 9; invalid ok: 6; valid ok: 7
+      reasons the adapter gives: invalid ERR:key: 3; invalid ERR:size: 3
+END 14:34 UTC

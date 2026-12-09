@@ -1,0 +1,124 @@
+# pqc-edge-vectors through tests/small-packages of pqc-field-notes 5b0fb83a779f · 08-12-2026 14:57 UTC · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · AMD Ryzen 5 5500U with Radeon Graphics
+ML-KEM-512: encapsulation 129, decapsulation with expanded key 88
+ML-KEM-768: encapsulation 181, decapsulation with expanded key 88
+ML-KEM-1024: encapsulation 233, decapsulation with expanded key 88
+ML-DSA-44: verification 416
+ML-DSA-65: verification 302
+ML-DSA-87: verification 303
+#### Wycheproof 65ca494727a5, x86_64, 10 cores
+#### Dart SDK version: 3.14.1 (stable) (Tue Nov 17 00:01:24 2026 -0800) on "linux_x64"
+   dart-archive SDK, published sha256: 759bed01e0aeb50e1a0b0a19474ba5c80c6087ce1d37b3214e475c81a44430e8
+   pub.dev cipherlib: "04e6c25e2740610f24b6fb3ba57fc878ca5e2b87d09248f3a19856b6f7c71e17"
+          version: "0.7.2"
+   pub.dev pqcrypto: "1efc05e3a2c61d0f061e2b512207d1447b22bdad91f517ca91e6fac0df0f5136"
+          version: "0.4.4"
+pqcrypto (Dart) 0.4.4          ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+pqcrypto (Dart) 0.4.4          ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+pqcrypto (Dart) 0.4.4          ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+pqcrypto (Dart) 0.4.4              ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+pqcrypto (Dart) 0.4.4              ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+pqcrypto (Dart) 0.4.4              ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+cipherlib (Dart) 0.7.2         ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+cipherlib (Dart) 0.7.2         ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+cipherlib (Dart) 0.7.2         ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      3   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+run.sh: line 85: dotnet: command not found
+run.sh: line 85: dotnet: command not found
+#### dotnet , runtime 
+## DOES NOT BUILD
+#### node v26.14.0, npm 11.21.3
+   npm @theqrl/mldsa87 2.2.0 sha512-rujMGT6vdMTQbtVyMiOL1Q3e7VxLrNZqP/disR4m20+nen4e+bjR4wvt/av8M5e0qDNVjO7sjGctlzC81/qVgw==
+   npm @umbra-privacy/quick-mlkem768 0.1.1 sha512-1O7jAnYGQxQAF8vp3TJ//xkELc3wuSF7lhYfn1zvMg3G4d6MhUcIMxyUvtGzi96CQ/7/FWvuTC97y0RvfVXmrg==
+   npm noqtis 0.2.2 sha512-qWMv+YCXn91bCUYONXfeGeT8dzB6LZyvn5kl7OqcGUg1kXO4JVvx2JTx+6/amOFH0A8Tv9kqWdqXZQZD/0dd8g==
+@theqrl/mldsa87 2.2.0 ML-DSA-87     vectors=303   INVALID ACCEPTED=0   valid rejected=0
+noqtis 0.2.2 (lib 0.2.2) ML-KEM-512 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+noqtis 0.2.2 (lib 0.2.2) ML-KEM-768 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+noqtis 0.2.2 (lib 0.2.2) ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+noqtis 0.2.2 (lib 0.2.2) ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+noqtis 0.2.2 (lib 0.2.2) ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+noqtis 0.2.2 (lib 0.2.2) ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+quick-mlkem768 0.1.1 ML-KEM-768 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+#### $WORK/harnesses/work-small-packages/small-packages/swift/usr/bin/swift: error while loading shared libraries: libncurses.so.6: cannot open shared object file: No such file or directory
+   signature of swift-6.4.2-RELEASE-ubuntu24.04.tar.gz: gpg: Good signature from "Swift 6.x Release Signing Key <swift-infrastructure@forums.swift.org>" [unknown]
+## swift package resolve failed
+$WORK/harnesses/work-small-packages/small-packages/swift/usr/bin/swift: error while loading shared libraries: libncurses.so.6: cannot open shared object file: No such file or directory
+run.sh: line 142: php: command not found
+#### , 
+## composer install failed
+run.sh: line 143: composer: command not found
+END_small-packages 08-12-2026 14:58 UTC

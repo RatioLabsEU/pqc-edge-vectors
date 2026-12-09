@@ -1,0 +1,16 @@
+# vectorgen of C2SP/wycheproof c0cfeee06548 · 08-12-2026 17:29 UTC · go1.27.4
+# Wycheproof has 359 vector files and 62 schemas
+# copied: 124 vector files of this repository and 11 schemas
+
+== vectorgen fmt --check, on the 124 files of this repository
+vectorgen fmt: all 124 file(s) formatted, 0 skipped
+exit status 0
+
+== vectorgen lint, on every file (Wycheproof's and ours)
+reading schemas from embedded wycheproof.Schemas
+reading vectors from ["testvectors_v1"]
+linted 483 vector files
+valid: 483
+invalid: 0
+no schema: 0
+END 17:30 UTC

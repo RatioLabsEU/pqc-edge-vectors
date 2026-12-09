@@ -1,0 +1,28 @@
+# E7, HashML-DSA: wolfssl symcrypt noble
+# Machine: Linux x86_64, 10 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Harness: RatioLabsEU/pqc-field-notes 5b0fb83a779f, tests/slh-dsa (unchanged)
+# Vectors: vectors/e1 and vectors/e7, sha256 of the files and converters (sorted): 1bee2a7b836f0081
+# Converted: E1 680 lines, HashSLH-DSA 792 valid or invalid and 216 acceptable, HashML-DSA 159 (e-acceptable 108 e-sign-f 138 e-sign-s 138 e-verify 1196 )
+
+== wolfSSL
+   commit 511ea63482eb
+wolfSSL                HashML-DSA-44 verification: vectors=48 pass=48 INVALID ACCEPTED=0 valid rejected=0 | acceptable: accepts=2 rejects=0 refuses=3 | no interface=0
+wolfSSL                HashML-DSA-65 verification: vectors=40 pass=40 INVALID ACCEPTED=0 valid rejected=0 | acceptable: accepts=2 rejects=0 refuses=11 | no interface=0
+wolfSSL                HashML-DSA-87 verification: vectors=38 pass=38 INVALID ACCEPTED=0 valid rejected=0 | acceptable: accepts=2 rejects=0 refuses=13 | no interface=0
+
+== SymCrypt
+   commit 286762b7730e, RelWithDebInfo, non-FIPS
+SymCrypt               HashML-DSA-44 verification: vectors=48 pass=48 INVALID ACCEPTED=0 valid rejected=0 | acceptable: accepts=5 rejects=0 refuses=0 | no interface=0
+SymCrypt               HashML-DSA-65 verification: vectors=40 pass=40 INVALID ACCEPTED=0 valid rejected=0 | acceptable: accepts=13 rejects=0 refuses=0 | no interface=0
+SymCrypt               HashML-DSA-87 verification: vectors=38 pass=38 INVALID ACCEPTED=0 valid rejected=0 | acceptable: accepts=15 rejects=0 refuses=0 | no interface=0
+
+== @noble/post-quantum (verification, and deterministic signing compared byte for byte)
+   node v26.14.0; @noble/ciphers 2.4.0 @noble/curves 2.4.0 @noble/hashes 2.4.0 @noble/post-quantum 0.7.1 
+noble 0.7.1 ML-DSA-44 signing: pass=16 DISCREPANCIES=0 | acceptable: accepts=2 rejects=0 refuses=3
+noble 0.7.1 ML-DSA-44 verification: pass=48 DISCREPANCIES=0 | acceptable: accepts=2 rejects=0 refuses=3
+noble 0.7.1 ML-DSA-65 signing: pass=8 DISCREPANCIES=0 | acceptable: accepts=2 rejects=0 refuses=11
+noble 0.7.1 ML-DSA-65 verification: pass=40 DISCREPANCIES=0 | acceptable: accepts=2 rejects=0 refuses=11
+noble 0.7.1 ML-DSA-87 signing: pass=6 DISCREPANCIES=0 | acceptable: accepts=2 rejects=0 refuses=13
+noble 0.7.1 ML-DSA-87 verification: pass=38 DISCREPANCIES=0 | acceptable: accepts=2 rejects=0 refuses=13
+
+# total time 337 s

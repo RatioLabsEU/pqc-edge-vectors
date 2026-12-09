@@ -1,0 +1,10 @@
+# Copyright 2026 RatioLabs (https://www.ratiolabs.eu). Licensed under the Apache License, Version 2.0.
+[package]
+name = "xwing_rustcrypto"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+x-wing = { version = "=0.1.1", features = ["hazmat"] }
+kem = "0.3"
+hex = "0.4"

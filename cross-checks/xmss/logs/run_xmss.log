@@ -1,0 +1,208 @@
+# E15 · 08-12-2026 14:58 UTC · 396 vectors
+== Botan 3a5a820fa54e
+   parameter sets run: XMSS-SHA2_10_192 (47), XMSS-SHA2_10_256 (49), XMSS-SHAKE256_10_192 (46), XMSS-SHAKE256_10_256 (47)
+   acceptable rejects: 44; invalid ok: 113; valid ok: 32
+   acceptable, by flag: OidOtherHash rejects 6; OidOtherHeight rejects 8; OidOtherLength rejects 10; TrailingData rejects 8; UnknownOid rejects 12
+   not run: na:xmssmt 207
+== wolfSSL v5.9.4-stable (3c5eead44904)
+   parameter sets run: XMSS-SHA2_10_192 (47), XMSS-SHA2_10_256 (49), XMSS-SHAKE256_10_192 (46), XMSS-SHAKE256_10_256 (47), XMSSMT-SHA2_20/2_192 (51), XMSSMT-SHA2_20/2_256 (53), XMSSMT-SHAKE256_20/2_192 (51), XMSSMT-SHAKE256_20/2_256 (52)
+   acceptable accepts: 78; acceptable rejects: 20; invalid INVALID ACCEPTED: 4; invalid ok: 226; valid ok: 68
+   acceptable, by flag: LeafIndexAlias accepts 4/rejects 4; OidOtherHash accepts 12; OidOtherHeight accepts 20; OidOtherLength accepts 18; TrailingData rejects 16; UnknownOid accepts 24
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+== wolfSSL master (e124e612296c)
+   parameter sets run: XMSS-SHA2_10_192 (47), XMSS-SHA2_10_256 (49), XMSS-SHAKE256_10_192 (46), XMSS-SHAKE256_10_256 (47), XMSSMT-SHA2_20/2_192 (51), XMSSMT-SHA2_20/2_256 (53), XMSSMT-SHAKE256_20/2_192 (51), XMSSMT-SHAKE256_20/2_256 (52)
+   acceptable accepts: 78; acceptable rejects: 20; invalid INVALID ACCEPTED: 4; invalid ok: 226; valid ok: 68
+   acceptable, by flag: LeafIndexAlias accepts 4/rejects 4; OidOtherHash accepts 12; OidOtherHeight accepts 20; OidOtherLength accepts 18; TrailingData rejects 16; UnknownOid accepts 24
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+== liboqs 0.15.0 (97f6b86; 37 XMSS and XMSS^MT parameter sets enabled)
+   parameter sets run: XMSS-SHA2_10_192 (43), XMSS-SHA2_10_256 (45), XMSS-SHAKE256_10_192 (42), XMSS-SHAKE256_10_256 (43), XMSSMT-SHA2_20/2_256 (49)
+   acceptable accepts: 14; acceptable rejects: 39; invalid INVALID ACCEPTED: 9; invalid ok: 119; valid ok: 41
+   acceptable, by flag: LeafIndexAlias accepts 1/rejects 1; OidOtherHash accepts 8; OidOtherHeight rejects 11; OidOtherLength rejects 12; TrailingData accepts 5; UnknownOid rejects 15
+   not run: na:pklen 20; na:set 154
+   xmss_sha2_10_192#24 (invalid) INVALID ACCEPTED [valid] IncorrectSignatureLength  signature one byte short
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#24 (invalid) INVALID ACCEPTED [valid] IncorrectSignatureLength  signature one byte short
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#24 (invalid) INVALID ACCEPTED [valid] IncorrectSignatureLength  signature one byte short
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#24 (invalid) INVALID ACCEPTED [valid] IncorrectSignatureLength  signature one byte short
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmssmt_sha2_20_2_256#27 (invalid) INVALID ACCEPTED [valid] IncorrectSignatureLength  signature one byte short
+== liboqs 0.16.0 (5a1a854; 37 XMSS and XMSS^MT parameter sets enabled)
+   parameter sets run: XMSS-SHA2_10_192 (43), XMSS-SHA2_10_256 (45), XMSS-SHAKE256_10_192 (42), XMSS-SHAKE256_10_256 (43), XMSSMT-SHA2_20/2_256 (49)
+   acceptable accepts: 1; acceptable rejects: 52; invalid INVALID ACCEPTED: 4; invalid ok: 124; valid ok: 41
+   acceptable, by flag: LeafIndexAlias accepts 1/rejects 1; OidOtherHash rejects 8; OidOtherHeight rejects 11; OidOtherLength rejects 12; TrailingData rejects 5; UnknownOid rejects 15
+   not run: na:pklen 20; na:set 154
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+== liboqs 0.17.0-rc1 (7a3ace8; 37 XMSS and XMSS^MT parameter sets enabled)
+   parameter sets run: XMSS-SHA2_10_192 (43), XMSS-SHA2_10_256 (45), XMSS-SHAKE256_10_192 (42), XMSS-SHAKE256_10_256 (43), XMSSMT-SHA2_20/2_256 (49)
+   acceptable accepts: 1; acceptable rejects: 52; invalid INVALID ACCEPTED: 4; invalid ok: 124; valid ok: 41
+   acceptable, by flag: LeafIndexAlias accepts 1/rejects 1; OidOtherHash rejects 8; OidOtherHeight rejects 11; OidOtherLength rejects 12; TrailingData rejects 5; UnknownOid rejects 15
+   not run: na:pklen 20; na:set 154
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+== xmss-reference 171ccbd26f09, 84 vectors: the valid ones and the index-alias ones
+   parameter sets run: XMSS-SHA2_10_192 (10), XMSS-SHA2_10_256 (10), XMSS-SHAKE256_10_192 (10), XMSS-SHAKE256_10_256 (10), XMSSMT-SHA2_20/2_192 (11), XMSSMT-SHA2_20/2_256 (11), XMSSMT-SHAKE256_20/2_192 (11), XMSSMT-SHAKE256_20/2_256 (11)
+   acceptable accepts: 4; acceptable rejects: 4; invalid INVALID ACCEPTED: 4; invalid ok: 4; valid ok: 68
+   acceptable, by flag: LeafIndexAlias accepts 4/rejects 4
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+# bcprov-jdk18on-1.87.jar from Maven Central, SHA-1 3cf2bbc1280a743fd3d4d7d556883c13e5d28be5 (the same as its .sha1 file)
+== Bouncy Castle 1.87 (openjdk version "21.0.13.1" 2026-11-17)
+   parameter sets run: XMSS-SHA2_10_192 (47), XMSS-SHA2_10_256 (49), XMSS-SHAKE256_10_192 (46), XMSS-SHAKE256_10_256 (47), XMSSMT-SHA2_20/2_192 (51), XMSSMT-SHA2_20/2_256 (53), XMSSMT-SHAKE256_20/2_192 (51), XMSSMT-SHAKE256_20/2_256 (52)
+   acceptable accepts: 39; acceptable rejects: 59; invalid ok: 230; valid VALID REJECTED: 34; valid ok: 34
+   acceptable, by flag: LeafIndexAlias rejects 8; OidOtherHash accepts 8/rejects 4; OidOtherHeight accepts 10/rejects 10; OidOtherLength accepts 9/rejects 9; TrailingData rejects 16; UnknownOid accepts 12/rejects 12
+   xmss_sha2_10_192#1 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 0 (first leaf)
+   xmss_sha2_10_192#2 (valid) VALID REJECTED [invalid] ValidSignature,EmptyMessage  valid signature of the empty message, idx_sig = 1
+   xmss_sha2_10_192#3 (valid) VALID REJECTED [invalid] ValidSignature,LongMessage  valid signature of a 300-byte message, idx_sig = 2
+   xmss_sha2_10_192#4 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 511 (next to the middle of the tree)
+   xmss_sha2_10_192#5 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 512 (next to the middle of the tree)
+   xmss_sha2_10_192#6 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1023: the last leaf, 2^h - 1
+   xmss_sha2_10_192#7 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 3, r searched: first digit 0 (15 steps), last message digit 15 (no step), last checksum digit
+   xmss_sha2_10_192#8 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 4, r searched: first digit 15 (no step), last message digit 0 (15 steps), last checksum digit
+   xmss_shake256_10_192#1 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 0 (first leaf)
+   xmss_shake256_10_192#2 (valid) VALID REJECTED [invalid] ValidSignature,EmptyMessage  valid signature of the empty message, idx_sig = 1
+   xmss_shake256_10_192#3 (valid) VALID REJECTED [invalid] ValidSignature,LongMessage  valid signature of a 300-byte message, idx_sig = 2
+   xmss_shake256_10_192#4 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 511 (next to the middle of the tree)
+   xmss_shake256_10_192#5 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 512 (next to the middle of the tree)
+   xmss_shake256_10_192#6 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1023: the last leaf, 2^h - 1
+   xmss_shake256_10_192#7 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 3, r searched: first digit 0 (15 steps), last message digit 15 (no step), last checksum digit
+   xmss_shake256_10_192#8 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 4, r searched: first digit 15 (no step), last message digit 0 (15 steps), last checksum digit
+   xmssmt_sha2_20_2_192#1 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 0 (first leaf)
+   xmssmt_sha2_20_2_192#2 (valid) VALID REJECTED [invalid] ValidSignature,EmptyMessage  valid signature of the empty message, idx_sig = 1
+   xmssmt_sha2_20_2_192#3 (valid) VALID REJECTED [invalid] ValidSignature,LongMessage  valid signature of a 300-byte message, idx_sig = 2
+   xmssmt_sha2_20_2_192#4 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1023: last leaf of the first tree of layer 0
+   xmssmt_sha2_20_2_192#5 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1024: first leaf of the second tree of layer 0 (second leaf of the top tree)
+   xmssmt_sha2_20_2_192#6 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1047552: first leaf of the last tree of layer 0
+   xmssmt_sha2_20_2_192#7 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1048575: last leaf of the last tree: idx_sig = 2^h - 1
+   xmssmt_sha2_20_2_192#8 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 3, r searched: first digit 0 (15 steps), last message digit 15 (no step), last checksum digit
+   xmssmt_sha2_20_2_192#9 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 4, r searched: first digit 15 (no step), last message digit 0 (15 steps), last checksum digit
+   xmssmt_shake256_20_2_192#1 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 0 (first leaf)
+   xmssmt_shake256_20_2_192#2 (valid) VALID REJECTED [invalid] ValidSignature,EmptyMessage  valid signature of the empty message, idx_sig = 1
+   xmssmt_shake256_20_2_192#3 (valid) VALID REJECTED [invalid] ValidSignature,LongMessage  valid signature of a 300-byte message, idx_sig = 2
+   xmssmt_shake256_20_2_192#4 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1023: last leaf of the first tree of layer 0
+   xmssmt_shake256_20_2_192#5 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1024: first leaf of the second tree of layer 0 (second leaf of the top tree)
+   xmssmt_shake256_20_2_192#6 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1047552: first leaf of the last tree of layer 0
+   xmssmt_shake256_20_2_192#7 (valid) VALID REJECTED [invalid] ValidSignature,LeafBoundary  valid signature, idx_sig = 1048575: last leaf of the last tree: idx_sig = 2^h - 1
+   xmssmt_shake256_20_2_192#8 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 3, r searched: first digit 0 (15 steps), last message digit 15 (no step), last checksum digit
+   xmssmt_shake256_20_2_192#9 (valid) VALID REJECTED [invalid] ValidSignature,ChainBoundary  valid signature, idx_sig = 4, r searched: first digit 15 (no step), last message digit 0 (15 steps), last checksum digit
+
+# Bouncy Castle, main branch · commit 156bb51 of 2026-12-06 · javac 21.0.13.1
+15: * not. BC 1.87 and earlier hashed toByte(i, 24) there, which no other implementation does; a key from
+86:    private final int prefixSize;
+91:     * @param prefixSize the length of the toByte(i, len) domain separator prefix, in bytes: see
+== Bouncy Castle, main branch 156bb51 (core classes compiled with javac)
+   parameter sets run: XMSS-SHA2_10_192 (47), XMSS-SHA2_10_256 (49), XMSS-SHAKE256_10_192 (46), XMSS-SHAKE256_10_256 (47), XMSSMT-SHA2_20/2_192 (51), XMSSMT-SHA2_20/2_256 (53), XMSSMT-SHAKE256_20/2_192 (51), XMSSMT-SHAKE256_20/2_256 (52)
+   acceptable accepts: 74; acceptable rejects: 24; invalid ok: 230; valid ok: 68
+   acceptable, by flag: LeafIndexAlias rejects 8; OidOtherHash accepts 12; OidOtherHeight accepts 20; OidOtherLength accepts 18; TrailingData rejects 16; UnknownOid accepts 24
+
+# E15 against liboqs with AddressSanitizer · gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+
+########## liboqs 0.15.0 (97f6b86 2025-11-14; 37 XMSS and XMSS^MT parameter sets enabled)
+== liboqs 0.15.0 with AddressSanitizer
+   parameter sets run: XMSS-SHA2_10_192 (43), XMSS-SHA2_10_256 (45), XMSS-SHAKE256_10_192 (42), XMSS-SHAKE256_10_256 (43), XMSSMT-SHA2_20/2_256 (49)
+   acceptable accepts: 14; acceptable rejects: 39; invalid INVALID ACCEPTED: 4; invalid ok: 124; valid ok: 41
+   acceptable, by flag: LeafIndexAlias accepts 1/rejects 1; OidOtherHash accepts 8; OidOtherHeight rejects 11; OidOtherLength rejects 12; TrailingData accepts 5; UnknownOid rejects 15
+   not run: na:pklen 20; na:set 154
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   memory-checker reports: 47 vectors
+     1  IncorrectSignatureLength heap-buffer-overflow, READ of size 1  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10
+     1  IncorrectSignatureLength heap-buffer-overflow, READ of size 1  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10_192
+     1  IncorrectSignatureLength heap-buffer-overflow, READ of size 1  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_192
+     1  IncorrectSignatureLength heap-buffer-overflow, READ of size 1  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_256
+     1  IncorrectSignatureLength heap-buffer-overflow, READ of size 1  OQS_SIG_STFL_alg_xmssmt_verify_xmssmt_sha256_h20_2
+     4  IncorrectSignatureLength heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10
+     4  IncorrectSignatureLength heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_256
+     4  IncorrectSignatureLength heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmssmt_verify_xmssmt_sha256_h20_2
+     1  IncorrectSignatureLength heap-buffer-overflow, READ of size 32  OQS_SIG_STFL_alg_xmssmt_verify_xmssmt_sha256_h20_2
+     4  IncorrectSignatureLength heap-buffer-overflow, READ of size 76  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10_192
+     4  IncorrectSignatureLength heap-buffer-overflow, READ of size 76  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_192
+     2  OidOtherHeight     heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10
+     2  OidOtherHeight     heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_256
+     3  OidOtherHeight     heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmssmt_verify_xmssmt_sha256_h20_2
+     2  OidOtherHeight     heap-buffer-overflow, READ of size 76  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10_192
+     2  OidOtherHeight     heap-buffer-overflow, READ of size 76  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_192
+     1  OidOtherLength     heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10_192
+     1  OidOtherLength     heap-buffer-overflow, READ of size 128  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_192
+     2  OidOtherLength     heap-buffer-overflow, READ of size 256  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10
+     2  OidOtherLength     heap-buffer-overflow, READ of size 256  OQS_SIG_STFL_alg_xmss_verify_xmss_sha256_h10_192
+     1  OidOtherLength     heap-buffer-overflow, READ of size 256  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_192
+     1  OidOtherLength     heap-buffer-overflow, READ of size 256  OQS_SIG_STFL_alg_xmss_verify_xmss_shake256_h10_256
+     1  OidOtherLength     heap-buffer-overflow, READ of size 256  OQS_SIG_STFL_alg_xmssmt_verify_xmssmt_sha256_h20_2
+     1  SchemeConfusion    heap-buffer-overflow, READ of size 32  OQS_SIG_STFL_alg_xmssmt_verify_xmssmt_sha256_h20_2
+      xmss_sha2_10_192#24  signature one byte short
+      xmss_sha2_10_192#25  empty signature
+      xmss_sha2_10_192#26  signature cut after idx_sig (4 bytes)
+      xmss_sha2_10_192#27  signature cut after r
+      xmss_sha2_10_192#28  signature cut after the WOTS+ signature (no authentication path)
+      xmss_sha2_10_192#39  public key with the OID of XMSS-SHA2_16_192; root, SEED and the signature are valid for XMSS-SHA2_10_192
+      xmss_sha2_10_192#40  public key with the OID of XMSS-SHA2_20_192; root, SEED and the signature are valid for XMSS-SHA2_10_192
+      xmss_sha2_10_192#42  public key with the OID of XMSS-SHA2_10_256; root, SEED and the signature are valid for XMSS-SHA2_10_192
+      xmss_sha2_10_192#43  public key with the OID of XMSS-SHA2_10_512; root, SEED and the signature are valid for XMSS-SHA2_10_192
+      xmss_sha2_10_192#44  public key with the OID of XMSS-SHA2_20_512; root, SEED and the signature are valid for XMSS-SHA2_10_192
+      xmss_sha2_10_256#24  signature one byte short
+      xmss_sha2_10_256#25  empty signature
+      xmss_sha2_10_256#26  signature cut after idx_sig (4 bytes)
+      xmss_sha2_10_256#27  signature cut after r
+      xmss_sha2_10_256#28  signature cut after the WOTS+ signature (no authentication path)
+      xmss_sha2_10_256#39  public key with the OID of XMSS-SHA2_16_256; root, SEED and the signature are valid for XMSS-SHA2_10_256
+      xmss_sha2_10_256#40  public key with the OID of XMSS-SHA2_20_256; root, SEED and the signature are valid for XMSS-SHA2_10_256
+      xmss_sha2_10_256#43  public key with the OID of XMSS-SHA2_10_512; root, SEED and the signature are valid for XMSS-SHA2_10_256
+      xmss_sha2_10_256#45  public key with the OID of XMSS-SHA2_20_512; root, SEED and the signature are valid for XMSS-SHA2_10_256
+      xmss_shake256_10_192#24  signature one byte short
+      xmss_shake256_10_192#25  empty signature
+      xmss_shake256_10_192#26  signature cut after idx_sig (4 bytes)
+      xmss_shake256_10_192#27  signature cut after r
+      xmss_shake256_10_192#28  signature cut after the WOTS+ signature (no authentication path)
+      xmss_shake256_10_192#39  public key with the OID of XMSS-SHAKE256_16_192; root, SEED and the signature are valid for XMSS-SHAKE256_10_1
+      xmss_shake256_10_192#40  public key with the OID of XMSS-SHAKE256_20_192; root, SEED and the signature are valid for XMSS-SHAKE256_10_1
+      xmss_shake256_10_192#42  public key with the OID of XMSS-SHAKE256_10_256; root, SEED and the signature are valid for XMSS-SHAKE256_10_1
+      xmss_shake256_10_192#43  public key with the OID of XMSS-SHA2_20_512; root, SEED and the signature are valid for XMSS-SHAKE256_10_192
+      xmss_shake256_10_256#24  signature one byte short
+      xmss_shake256_10_256#25  empty signature
+      xmss_shake256_10_256#26  signature cut after idx_sig (4 bytes)
+      xmss_shake256_10_256#27  signature cut after r
+      xmss_shake256_10_256#28  signature cut after the WOTS+ signature (no authentication path)
+      xmss_shake256_10_256#39  public key with the OID of XMSS-SHAKE256_16_256; root, SEED and the signature are valid for XMSS-SHAKE256_10_2
+      xmss_shake256_10_256#40  public key with the OID of XMSS-SHAKE256_20_256; root, SEED and the signature are valid for XMSS-SHAKE256_10_2
+      xmss_shake256_10_256#44  public key with the OID of XMSS-SHA2_20_512; root, SEED and the signature are valid for XMSS-SHAKE256_10_256
+      xmssmt_sha2_20_2_256#27  signature one byte short
+      xmssmt_sha2_20_2_256#28  empty signature
+      xmssmt_sha2_20_2_256#29  signature cut after idx_sig (3 bytes)
+      xmssmt_sha2_20_2_256#30  signature cut after r
+      xmssmt_sha2_20_2_256#31  signature cut after the WOTS+ signature (no authentication path)
+      xmssmt_sha2_20_2_256#32  signature cut after the first layer: it has the layout of a signature with one layer
+      xmssmt_sha2_20_2_256#43  public key with the OID of XMSSMT-SHA2_20/4_256; root, SEED and the signature are valid for XMSSMT-SHA2_20/2_2
+      xmssmt_sha2_20_2_256#44  public key with the OID of XMSSMT-SHA2_40/2_256; root, SEED and the signature are valid for XMSSMT-SHA2_20/2_2
+      xmssmt_sha2_20_2_256#45  public key with the OID of XMSSMT-SHA2_60/12_256; root, SEED and the signature are valid for XMSSMT-SHA2_20/2_
+      xmssmt_sha2_20_2_256#48  public key with the OID of XMSSMT-SHA2_20/2_512; root, SEED and the signature are valid for XMSSMT-SHA2_20/2_2
+      xmssmt_sha2_20_2_256#53  public key and valid signature of XMSS-SHA2_10_256 (same OID value 0x00000001, same key length; the signature 
+
+########## liboqs 0.16.0 (5a1a854 2026-07-09; 37 XMSS and XMSS^MT parameter sets enabled)
+== liboqs 0.16.0 with AddressSanitizer
+   parameter sets run: XMSS-SHA2_10_192 (43), XMSS-SHA2_10_256 (45), XMSS-SHAKE256_10_192 (42), XMSS-SHAKE256_10_256 (43), XMSSMT-SHA2_20/2_256 (49)
+   acceptable accepts: 1; acceptable rejects: 52; invalid INVALID ACCEPTED: 4; invalid ok: 124; valid ok: 41
+   acceptable, by flag: LeafIndexAlias accepts 1/rejects 1; OidOtherHash rejects 8; OidOtherHeight rejects 11; OidOtherLength rejects 12; TrailingData rejects 5; UnknownOid rejects 15
+   not run: na:pklen 20; na:set 154
+   xmss_sha2_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_sha2_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_192#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   xmss_shake256_10_256#34 (invalid) INVALID ACCEPTED [valid] LeafIndexAlias  idx_sig = 2^h + 5; key and signature made for the tree address idx_sig >> h = 1: accepted by a verifier that splits the 
+   memory-checker reports: 0 vectors
+END 14:59 UTC

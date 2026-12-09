@@ -1,0 +1,70 @@
+Self-test of the blind mutants (ML-KEM and ML-DSA verification)
+========================================================================
+1. Clean version (o = {}) against mlkem_ref and mldsa_ref
+   ML-KEM honest cases (keygen, encaps, decaps; 12 cases per parameter set): 108/108
+   ML-KEM bad inputs made here (checks of 7.2 and 7.3, implicit rejection): 75/75
+   ML-DSA honest signatures (6 per parameter set, with and without context): 18/18
+   ML-DSA bad inputs made here (message, context, lengths, changed bytes): 198/198
+   -> the clean version matches the reference everywhere
+
+2. ML-KEM mutants (24) with the honest inputs
+  mutant                  honest     status      witness
+  --------------------------------------------------------------
+  ek_min_length            108/108   survives    yes (encaps)
+  ek_no_modulus_check      108/108   survives    yes (encaps)
+  ek_modulus_poly0_only    108/108   survives    yes (encaps)
+  ek_modulus_accepts_q     108/108   survives    yes (encaps)
+  ek_modulus_even_only     108/108   survives    yes (encaps)
+  ek_modulus_lane15        108/108   survives    yes (encaps)
+  ek_modulus_no_coef0      108/108   survives    yes (encaps)
+  c_min_length             108/108   survives    yes (decaps)
+  dk_min_length            108/108   survives    yes (decaps)
+  dk_no_hash_check         108/108   survives    yes (decaps)
+  dk_hash_8_bytes          108/108   survives    yes (decaps)
+  dk_strict_s              108/108   survives    yes (decaps)
+  dk_strict_ek             108/108   survives    yes (decaps)
+  fo_c1_only               108/108   survives    yes (decaps)
+  fo_no_last_byte          108/108   survives    yes (decaps)
+  fo_last_byte_only        108/108   survives    yes (decaps)
+  fo_half_word             108/108   survives    yes (decaps)
+  explicit_rejection       108/108   survives    yes (decaps)
+  kyber_style_rejection    108/108   survives    yes (decaps)
+  rejection_reads_h        108/108   survives    yes (decaps)
+  message_threshold_832    108/108   survives    yes (decaps)
+  message_threshold_lane   108/108   survives    yes (decaps)
+  decompress_truncating    108/108   survives    yes (decaps)
+  sample_ntt_3_blocks      105/108   survives*   yes (keygen)
+
+3. ML-DSA verification mutants (24) with the honest signatures
+  mutant                         honest     status      witness
+  ---------------------------------------------------------------------
+  ctx_no_limit                     18/18    survives    yes (clean False, mutant True)
+  ctx_255_rejected                 18/18    survives    yes (clean True, mutant False)
+  ctx_as_c_string                  18/18    survives    yes (clean True, mutant False)
+  sig_min_length                   18/18    survives    yes (clean False, mutant True)
+  pk_min_length                    18/18    survives    yes (clean False, mutant True)
+  hint_unordered                   18/18    survives    yes (clean False, mutant True)
+  hint_allows_repeats              18/18    survives    yes (clean False, mutant True)
+  hint_order_from_third            18/18    survives    yes (clean False, mutant True)
+  hint_no_zero_padding             18/18    survives    yes (clean False, mutant True)
+  hint_padding_skips_last          18/18    survives    yes (clean False, mutant True)
+  hint_count_up_to_omega_plus_1    18/18    survives    yes (clean False, mutant True)
+  hint_no_monotonicity             18/18    survives    yes (clean False, mutant True)
+  hint_rejects_exact_omega         18/18    survives    yes (clean True, mutant False)
+  z_norm_less_or_equal             18/18    survives    yes (clean False, mutant True)
+  z_norm_positive_only             18/18    survives    yes (clean False, mutant True)
+  z_norm_lane7                     18/18    survives    yes (clean False, mutant True)
+  z_norm_no_last_poly              18/18    survives    yes (clean False, mutant True)
+  z_norm_no_coef0                  18/18    survives    yes (clean False, mutant True)
+  z_beta_of_44                     18/18    survives    yes (clean False, mutant True)
+  usehint_r0_zero                  18/18    survives    yes (clean True, mutant False)
+  decompose_edge                   18/18    survives    yes (clean True, mutant False)
+  expanda_accepts_q                18/18    survives    yes (clean True, mutant False)
+  ctilde_compares_32               18/18    survives    yes (clean False, mutant True)
+  ctilde_last_byte_only            18/18    survives    yes (clean False, mutant True)
+
+Legend: "survives" = gets every honest input right; "survives*" = fails some honest input (less than 10 %);
+"trivial" = fails more than 10 % of the honest inputs. "witness" = input made in witnesses.py on which the
+mutant and the clean version differ (there the clean version matches the reference).
+
+SUMMARY: clean=ok; ML-KEM 24/24 survive, 24/24 with a witness; ML-DSA 24/24 survive, 24/24 with a witness; 47 s

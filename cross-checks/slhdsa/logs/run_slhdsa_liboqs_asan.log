@@ -1,0 +1,107 @@
+# E1, wrong-length signatures, liboqs with AddressSanitizer
+# Machine: Linux x86_64, 10 cores; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+# Harness: RatioLabsEU/pqc-field-notes 5b0fb83a779f, tests/slh-dsa (unchanged)
+# Vectors: vectors/e1 and vectors/e7, sha256 of the files and converters (sorted): 1bee2a7b836f0081
+# Converted: E1 680 lines, HashSLH-DSA 792 valid or invalid and 216 acceptable, HashML-DSA 159 (e-acceptable 108 e-sign-f 138 e-sign-s 138 e-verify 1196 )
+
+########## liboqs 0.16.0 (5a1a854 2026-07-09; 12 SLH-DSA variants; -fsanitize=address)
+SLH-DSA-SHA2-128f: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 16 thread T0
+    #0 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 in sha2_256_update src/sig/slh_dsa/slh_dsa_c/sha2_256.c:193
+    #3 in sha2_256_h_msg src/sig/slh_dsa/slh_dsa_c/slh_sha2.c:32
+SLH-DSA-SHA2-128s: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 16 thread T0
+    #0 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 in sha2_256_update src/sig/slh_dsa/slh_dsa_c/sha2_256.c:193
+    #3 in sha2_256_h_msg src/sig/slh_dsa/slh_dsa_c/slh_sha2.c:32
+SLH-DSA-SHA2-192f: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 24 thread T0
+    #0 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 in sha2_512_update src/sig/slh_dsa/slh_dsa_c/sha2_512.c:260
+    #3 in sha2_512_h_msg src/sig/slh_dsa/slh_dsa_c/slh_sha2.c:95
+SLH-DSA-SHA2-192s: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 24 thread T0
+    #0 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 in sha2_512_update src/sig/slh_dsa/slh_dsa_c/sha2_512.c:260
+    #3 in sha2_512_h_msg src/sig/slh_dsa/slh_dsa_c/slh_sha2.c:95
+SLH-DSA-SHA2-256f: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 32 thread T0
+    #0 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 in sha2_512_update src/sig/slh_dsa/slh_dsa_c/sha2_512.c:260
+    #3 in sha2_512_h_msg src/sig/slh_dsa/slh_dsa_c/slh_sha2.c:95
+SLH-DSA-SHA2-256s: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 32 thread T0
+    #0 in memcpy ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors_memintrinsics.inc:115
+    #1 in memcpy /usr/include/x86_64-linux-gnu/bits/string_fortified.h:29
+    #2 in sha2_512_update src/sig/slh_dsa/slh_dsa_c/sha2_512.c:260
+    #3 in sha2_512_h_msg src/sig/slh_dsa/slh_dsa_c/slh_sha2.c:95
+SLH-DSA-SHAKE-128f: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 1 thread T0
+    #0 in sha3_update src/sig/slh_dsa/slh_dsa_c/sha3_api.c:35
+    #1 in shake_h_msg src/sig/slh_dsa/slh_dsa_c/slh_shake.c:27
+    #2 in slh_verify src/sig/slh_dsa/slh_dsa_c/slh_dsa.c:715
+    #3 in OQS_SIG_slh_dsa_pure_shake_128f_verify_with_ctx_str src/sig/slh_dsa/wrappers/pure/slh_dsa_pure_shake_128f.c:110
+SLH-DSA-SHAKE-128s: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 1 thread T0
+    #0 in sha3_update src/sig/slh_dsa/slh_dsa_c/sha3_api.c:35
+    #1 in shake_h_msg src/sig/slh_dsa/slh_dsa_c/slh_shake.c:27
+    #2 in slh_verify src/sig/slh_dsa/slh_dsa_c/slh_dsa.c:715
+    #3 in OQS_SIG_slh_dsa_pure_shake_128s_verify_with_ctx_str src/sig/slh_dsa/wrappers/pure/slh_dsa_pure_shake_128s.c:110
+SLH-DSA-SHAKE-192f: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 1 thread T0
+    #0 in sha3_update src/sig/slh_dsa/slh_dsa_c/sha3_api.c:35
+    #1 in shake_h_msg src/sig/slh_dsa/slh_dsa_c/slh_shake.c:27
+    #2 in slh_verify src/sig/slh_dsa/slh_dsa_c/slh_dsa.c:715
+    #3 in OQS_SIG_slh_dsa_pure_shake_192f_verify_with_ctx_str src/sig/slh_dsa/wrappers/pure/slh_dsa_pure_shake_192f.c:110
+SLH-DSA-SHAKE-192s: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 1 thread T0
+    #0 in sha3_update src/sig/slh_dsa/slh_dsa_c/sha3_api.c:35
+    #1 in shake_h_msg src/sig/slh_dsa/slh_dsa_c/slh_shake.c:27
+    #2 in slh_verify src/sig/slh_dsa/slh_dsa_c/slh_dsa.c:715
+    #3 in OQS_SIG_slh_dsa_pure_shake_192s_verify_with_ctx_str src/sig/slh_dsa/wrappers/pure/slh_dsa_pure_shake_192s.c:110
+SLH-DSA-SHAKE-256f: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 1 thread T0
+    #0 in sha3_update src/sig/slh_dsa/slh_dsa_c/sha3_api.c:35
+    #1 in shake_h_msg src/sig/slh_dsa/slh_dsa_c/slh_shake.c:27
+    #2 in slh_verify src/sig/slh_dsa/slh_dsa_c/slh_dsa.c:715
+    #3 in OQS_SIG_slh_dsa_pure_shake_256f_verify_with_ctx_str src/sig/slh_dsa/wrappers/pure/slh_dsa_pure_shake_256f.c:110
+SLH-DSA-SHAKE-256s: AddressSanitizer stops. Last vector handed to the library: tcId=E1-v15 nsig=0  OWN E empty signature IncorrectSignatureLength
+   ERROR: AddressSanitizer: heap-buffer-overflow
+   READ of size 1 thread T0
+    #0 in sha3_update src/sig/slh_dsa/slh_dsa_c/sha3_api.c:35
+    #1 in shake_h_msg src/sig/slh_dsa/slh_dsa_c/slh_shake.c:27
+    #2 in slh_verify src/sig/slh_dsa/slh_dsa_c/slh_dsa.c:715
+    #3 in OQS_SIG_slh_dsa_pure_shake_256s_verify_with_ctx_str src/sig/slh_dsa/wrappers/pure/slh_dsa_pure_shake_256s.c:110
+
+########## liboqs 0.17.0-rc1 (7a3ace8 2026-12-01; 12 SLH-DSA variants; -fsanitize=address)
+SLH-DSA-SHA2-128f: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.5 s
+SLH-DSA-SHA2-128s: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.3 s
+SLH-DSA-SHA2-192f: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.8 s
+SLH-DSA-SHA2-192s: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.3 s
+SLH-DSA-SHA2-256f: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.8 s
+SLH-DSA-SHA2-256s: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.5 s
+SLH-DSA-SHAKE-128f: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  1.1 s
+SLH-DSA-SHAKE-128s: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=43   pass=43  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.4 s
+SLH-DSA-SHAKE-192f: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  1.4 s
+SLH-DSA-SHAKE-192s: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.5 s
+SLH-DSA-SHAKE-256f: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  2.2 s
+SLH-DSA-SHAKE-256s: no memory warnings; 4 wrong-length signatures handed to the library; exit code 0; vectors=44   pass=44  INVALID ACCEPTED=0 valid rejected=0 no interface=2  0.7 s
+
+# total time 182 s

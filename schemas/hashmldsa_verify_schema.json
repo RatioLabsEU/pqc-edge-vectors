@@ -1,0 +1,152 @@
+{
+  "type": "object",
+  "definitions": {
+    "HashMlDsaVerifyTestGroup": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "HashMlDsaVerify"
+          ]
+        },
+        "publicKey": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "Encoded ML-DSA public key"
+        },
+        "publicKeyDer": {
+          "type": "string",
+          "format": "Der",
+          "description": "DER-encoded SubjectPublicKeyInfo"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HashMlDsaVerifyTestVector"
+          }
+        },
+        "source": {
+          "$ref": "common.json#/definitions/Source"
+        },
+        "hashAlg": {
+          "enum": [
+            "SHA2-224",
+            "SHA2-256",
+            "SHA2-384",
+            "SHA2-512",
+            "SHA2-512/224",
+            "SHA2-512/256",
+            "SHA3-224",
+            "SHA3-256",
+            "SHA3-384",
+            "SHA3-512",
+            "SHAKE-128",
+            "SHAKE-256"
+          ],
+          "description": "The pre-hash function or XOF. SHAKE-128 is used with 256 bits of output and SHAKE-256 with 512."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "publicKey",
+        "publicKeyDer",
+        "source",
+        "tests",
+        "hashAlg"
+      ]
+    },
+    "HashMlDsaVerifyTestVector": {
+      "type": "object",
+      "properties": {
+        "tcId": {
+          "type": "integer",
+          "description": "Identifier of the test case"
+        },
+        "comment": {
+          "type": "string",
+          "description": "A brief description of the test case"
+        },
+        "msg": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "The message to verify"
+        },
+        "ctx": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "[optional] The additional context string (empty if not provided)"
+        },
+        "sig": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "The encoded signature"
+        },
+        "result": {
+          "$ref": "common.json#/definitions/Result"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of flags"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tcId",
+        "comment",
+        "msg",
+        "sig",
+        "result",
+        "flags"
+      ]
+    }
+  },
+  "properties": {
+    "algorithm": {
+      "type": "string",
+      "description": "the primitive tested in the test file"
+    },
+    "generatorVersion": {
+      "type": "string",
+      "description": "DEPRECATED: prefer \"source\" property in test group",
+      "deprecated": true
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "additional documentation"
+    },
+    "notes": {
+      "$ref": "common.json#/definitions/Notes"
+    },
+    "numberOfTests": {
+      "type": "integer",
+      "description": "the number of test vectors in this test"
+    },
+    "schema": {
+      "enum": [
+        "hashmldsa_verify_schema.json"
+      ]
+    },
+    "testGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/HashMlDsaVerifyTestGroup"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "algorithm",
+    "header",
+    "notes",
+    "numberOfTests",
+    "schema",
+    "testGroups"
+  ]
+}

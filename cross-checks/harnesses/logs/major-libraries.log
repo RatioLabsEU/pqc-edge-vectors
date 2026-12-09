@@ -1,0 +1,855 @@
+# pqc-edge-vectors through tests/major-libraries of pqc-field-notes 5b0fb83a779f · 08-12-2026 14:48 UTC · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · AMD Ryzen 5 5500U with Radeon Graphics
+ML-KEM-512: encapsulation 129, decapsulation with expanded key 88
+ML-KEM-768: encapsulation 181, decapsulation with expanded key 88
+ML-KEM-1024: encapsulation 233, decapsulation with expanded key 88
+ML-DSA-44: verification 416
+ML-DSA-65: verification 302
+ML-DSA-87: verification 303
+Wycheproof 65ca494727a5: ML-DSA 416 / 302 / 303 vectors (44 / 65 / 87), ML-KEM 217 / 269 / 321 (512 / 768 / 1024)
+Machine: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0; 10 cores
+CPU: AMD Ryzen 5 5500U with Radeon Graphics; avx avx2 
+Note: in ML-KEM, the "seed" lines whose seed is not 64 bytes long (20 per parameter set) are rejected by the
+harness itself without calling the library.
+
+########## wolfSSL
+== wolfSSL 511ea63482eb (2026-11-19), --enable-intelasm --enable-mldsa
+   options.h: USE_INTEL_SPEEDUP WOLFSSL_HAVE_MLDSA WOLFSSL_X86_64_BUILD 
+wolfSSL (auto)                     ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (auto)                     ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (auto)                     ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx512)                ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx512)                ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx512)                ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx2)                  ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx2)                  ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+wolfSSL (no-avx2)                  ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== wolfSSL f10bbcc7a15e (2026-11-19), --enable-intelasm --enable-mlkem
+wolfSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+wolfSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+wolfSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## OpenSSL
+== OpenSSL 354f1cf64842 (2026-11-19), default build (linux-x86_64, with assembly)
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 961 on (the last is 1088); where it is 0, from 128 on (the last is 255). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1089 on (the last is 1216); where it is 0, from 256 on (the last is 383). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1217 on (the last is 1344); where it is 0, from 384 on (the last is 511). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1345 on (the last is 1472); where it is 0, from 512 on (the last is 639). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1473 on (the last is 1600); where it is 0, from 640 on (the last is 767). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1601 on (the last is 1728); where it is 0, from 768 on (the last is 2559). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1729 on (the last is 1856); where it is 0, from 2560 on (the last is 2687). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1857 on (the last is 1984); where it is 0, from 2688 on (the last is 2815). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1985 on (the last is 2112); where it is 0, from 2816 on (the last is 2943). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2113 on (the last is 2240); where it is 0, from 2944 on (the last is 3071). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2241 on (the last is 2368); where it is 0, from 3072 on (the last is 3199). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 963 on (the last is 1092); where it is 0, from 126 on (the last is 251). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1093 on (the last is 1222); where it is 0, from 252 on (the last is 377). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1223 on (the last is 1352); where it is 0, from 378 on (the last is 503). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1353 on (the last is 1482); where it is 0, from 504 on (the last is 629). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1483 on (the last is 1612); where it is 0, from 630 on (the last is 755). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1613 on (the last is 1742); where it is 0, from 756 on (the last is 2545). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1743 on (the last is 1872); where it is 0, from 2546 on (the last is 2671). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1873 on (the last is 2002); where it is 0, from 2672 on (the last is 2797). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2003 on (the last is 2132); where it is 0, from 2798 on (the last is 2923). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2133 on (the last is 2262); where it is 0, from 2924 on (the last is 3049). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2263 on (the last is 2392); where it is 0, from 3050 on (the last is 3175). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 859 on (the last is 988); where it is 0, from 3302 on (the last is 98). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 966 on (the last is 1098); where it is 0, from 123 on (the last is 245). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1099 on (the last is 1231); where it is 0, from 246 on (the last is 368). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1232 on (the last is 1364); where it is 0, from 369 on (the last is 491). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1365 on (the last is 1497); where it is 0, from 492 on (the last is 614). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1498 on (the last is 1630); where it is 0, from 615 on (the last is 737). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1764 on (the last is 1896); where it is 0, from 2525 on (the last is 2647). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1897 on (the last is 2029); where it is 0, from 2648 on (the last is 2770). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2030 on (the last is 2162); where it is 0, from 2771 on (the last is 2893). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2163 on (the last is 2295); where it is 0, from 2894 on (the last is 3016). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2296 on (the last is 2428); where it is 0, from 3017 on (the last is 3139). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 898 on (the last is 1030); where it is 0, from 3263 on (the last is 56). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+OpenSSL                            ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+
+########## BoringSSL
+== BoringSSL 12cb59022ae9 (2026-11-19), default build (with assembly)
+BoringSSL                      ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: no interface | expanded dk: no interface
+BoringSSL                      ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                      ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                          ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+
+########## AWS-LC
+== AWS-LC 784feabf5fe3 (2026-11-18), default build (with assembly)
+AWS-LC                         ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                             ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+
+########## SymCrypt
+== SymCrypt 286762b7730e (2026-08-05), RelWithDebInfo, non-FIPS
+SymCrypt                       ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+SymCrypt                       ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+SymCrypt                       ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+SymCrypt                           ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+SymCrypt                           ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+
+########## liboqs
+== liboqs 0.16.0 at 5a1a854b0dc9 (2026-07-09), build "dist"; optimized implementations compiled in: SIG_ml_dsa_44_x86_64 SIG_ml_dsa_65_x86_64 SIG_ml_dsa_87_x86_64 
+ML-DSA-44                  vectors=414 (valid 272, invalid 142, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=300 (valid 156, invalid 144, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=301 (valid 153, invalid 148, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+== liboqs 0.16.0 at 5a1a854b0dc9 (2026-07-09), build "generic"; optimized implementations compiled in: none (portable C only)
+ML-DSA-44                  vectors=414 (valid 272, invalid 142, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-65                  vectors=300 (valid 156, invalid 144, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+ML-DSA-87                  vectors=301 (valid 153, invalid 148, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+== liboqs 0.16.0 at f822b059350a (2026-11-19), build "dist"; optimized implementations compiled in: KEM_ml_kem_512_x86_64 KEM_ml_kem_768_x86_64 KEM_ml_kem_1024_x86_64 
+liboqs 0.16.0                  ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+== liboqs 0.16.0 at f822b059350a (2026-11-19), build "generic"; optimized implementations compiled in: none (portable C only)
+liboqs 0.16.0                  ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+liboqs 0.16.0                  ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## PQClean
+== PQClean 0586a824fc0d (2026-08-04), ML-DSA clean
+PQCLEAN_MLDSA44_CLEAN      vectors=414 (valid 272, invalid 142, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA65_CLEAN      vectors=300 (valid 156, invalid 144, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+PQCLEAN_MLDSA87_CLEAN      vectors=301 (valid 153, invalid 148, not applicable 2)   INVALID ACCEPTED=0   valid rejected=0
+
+########## Botan
+== Botan 3a5a820fa54e (2026-11-19), minimized build (modules ml_dsa, dilithium, system_rng)
+Botan                              ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+Botan                              ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+Botan                              ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+
+########## Go crypto/mldsa, crypto/mlkem and CIRCL
+   downloaded go1.27.3.linux-amd64.tar.gz (sha256 65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40)
+== go version go1.27.3 linux/amd64, CIRCL 31be93db4772d9482a06c44eb2ed134fdacd2a2b
+   go-mldsa: github.com/cloudflare/circl v1.6.6-0.20261116231535-31be93db4772
+Go go1.27.3 amd64
+Go crypto/mldsa ML-DSA-44          vectors=416   INVALID ACCEPTED=0   valid rejected=0
+Go crypto/mldsa ML-DSA-65          vectors=302   INVALID ACCEPTED=0   valid rejected=0
+Go crypto/mldsa ML-DSA-87          vectors=303   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-44                    vectors=416   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-65                    vectors=302   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-87                    vectors=303   INVALID ACCEPTED=0   valid rejected=0
+   go-mlkem: github.com/cloudflare/circl v1.6.6-0.20261116231535-31be93db4772
+Go go1.27.3 amd64
+Go crypto/mlkem ML-KEM-768     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+Go crypto/mlkem ML-KEM-1024    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+CIRCL ML-KEM-512               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-768               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-1024              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## Bouncy Castle (Java)
+== Bouncy Castle bcprov-jdk18on-1.87.jar from Maven Central (sha256 12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa; sha1 matches the published .sha1)
+   openjdk version "21.0.13.1" 2026-11-17
+Bouncy Castle ML-DSA-44            vectors=416   INVALID ACCEPTED=0   valid rejected=0
+Bouncy Castle ML-DSA-65            vectors=302   INVALID ACCEPTED=0   valid rejected=0
+Bouncy Castle ML-DSA-87            vectors=303   INVALID ACCEPTED=0   valid rejected=0
+Bouncy Castle ML-KEM-512       | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+Bouncy Castle ML-KEM-768       | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+Bouncy Castle ML-KEM-1024      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## RustCrypto and libcrux
+== wycheproof-mldsa, rustc 1.100.1 (20ddd0171 2026-11-25), RUSTFLAGS="-C target-cpu=native"
+   name = "libcrux-ml-dsa"
+   version = "0.0.12"
+   source = "git+https://github.com/cryspen/libcrux?rev=24330863b3d1d4179e4bcea8cef6bf6fa313057e#24330863b3d1d4179e4bcea8cef6bf6fa313057e"
+   name = "ml-dsa"
+   version = "0.1.2"
+   source = "git+https://github.com/RustCrypto/signatures?rev=8d3230a534530dea0d7657cfc591418490a141ff#8d3230a534530dea0d7657cfc591418490a141ff"
+RustCrypto ml-dsa ML-DSA-44        vectors=416   INVALID ACCEPTED=0   valid rejected=0
+RustCrypto ml-dsa ML-DSA-65        vectors=302   INVALID ACCEPTED=0   valid rejected=0
+RustCrypto ml-dsa ML-DSA-87        vectors=303   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-44 (auto)           vectors=416   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-65 (auto)           vectors=302   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-87 (auto)           vectors=303   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-44 (portable)       vectors=416   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-65 (portable)       vectors=302   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-87 (portable)       vectors=303   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-44 (avx2)           vectors=416   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-65 (avx2)           vectors=302   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-87 (avx2)           vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== wycheproof-mlkem, rustc 1.100.1 (20ddd0171 2026-11-25), RUSTFLAGS="-C target-cpu=native"
+   name = "libcrux-ml-kem"
+   version = "0.0.12"
+   source = "git+https://github.com/cryspen/libcrux?rev=24330863b3d1d4179e4bcea8cef6bf6fa313057e#24330863b3d1d4179e4bcea8cef6bf6fa313057e"
+   name = "ml-kem"
+   version = "0.3.4"
+   source = "git+https://github.com/RustCrypto/KEMs?rev=b26db85a9b44e532a0167333ce34743b6886e22c#b26db85a9b44e532a0167333ce34743b6886e22c"
+RustCrypto ML-KEM-512          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-768          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-1024         | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+libcrux ML-KEM-512 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (auto)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (portable) | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (avx2)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+
+########## OpenSSL, AWS-LC and BoringSSL with OPENSSL_ia32cap masks
+#### x86_64, no mask  (OPENSSL_ia32cap unset)
+== OpenSSL 354f1cf64842 (2026-11-19)
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 961 on (the last is 1088); where it is 0, from 128 on (the last is 255). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1089 on (the last is 1216); where it is 0, from 256 on (the last is 383). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1217 on (the last is 1344); where it is 0, from 384 on (the last is 511). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1345 on (the last is 1472); where it is 0, from 512 on (the last is 639). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1473 on (the last is 1600); where it is 0, from 640 on (the last is 767). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1601 on (the last is 1728); where it is 0, from 768 on (the last is 2559). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1729 on (the last is 1856); where it is 0, from 2560 on (the last is 2687). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1857 on (the last is 1984); where it is 0, from 2688 on (the last is 2815). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1985 on (the last is 2112); where it is 0, from 2816 on (the last is 2943). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2113 on (the last is 2240); where it is 0, from 2944 on (the last is 3071). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2241 on (the last is 2368); where it is 0, from 3072 on (the last is 3199). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 963 on (the last is 1092); where it is 0, from 126 on (the last is 251). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1093 on (the last is 1222); where it is 0, from 252 on (the last is 377). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1223 on (the last is 1352); where it is 0, from 378 on (the last is 503). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1353 on (the last is 1482); where it is 0, from 504 on (the last is 629). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1483 on (the last is 1612); where it is 0, from 630 on (the last is 755). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1613 on (the last is 1742); where it is 0, from 756 on (the last is 2545). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1743 on (the last is 1872); where it is 0, from 2546 on (the last is 2671). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1873 on (the last is 2002); where it is 0, from 2672 on (the last is 2797). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2003 on (the last is 2132); where it is 0, from 2798 on (the last is 2923). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2133 on (the last is 2262); where it is 0, from 2924 on (the last is 3049). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2263 on (the last is 2392); where it is 0, from 3050 on (the last is 3175). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 859 on (the last is 988); where it is 0, from 3302 on (the last is 98). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 966 on (the last is 1098); where it is 0, from 123 on (the last is 245). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1099 on (the last is 1231); where it is 0, from 246 on (the last is 368). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1232 on (the last is 1364); where it is 0, from 369 on (the last is 491). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1365 on (the last is 1497); where it is 0, from 492 on (the last is 614). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1498 on (the last is 1630); where it is 0, from 615 on (the last is 737). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1764 on (the last is 1896); where it is 0, from 2525 on (the last is 2647). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1897 on (the last is 2029); where it is 0, from 2648 on (the last is 2770). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2030 on (the last is 2162); where it is 0, from 2771 on (the last is 2893). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2163 on (the last is 2295); where it is 0, from 2894 on (the last is 3016). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2296 on (the last is 2428); where it is 0, from 3017 on (the last is 3139). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 898 on (the last is 1030); where it is 0, from 3263 on (the last is 56). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+OpenSSL                            ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== AWS-LC 784feabf5fe3 (2026-11-18)
+AWS-LC                         ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                             ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== BoringSSL 12cb59022ae9 (2026-11-19)
+BoringSSL                      ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: no interface | expanded dk: no interface
+BoringSSL                      ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                      ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                          ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+#### x86_64, AVX-512 off  (OPENSSL_ia32cap=:~0xFFFF0000)
+== OpenSSL 354f1cf64842 (2026-11-19)
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 961 on (the last is 1088); where it is 0, from 128 on (the last is 255). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1089 on (the last is 1216); where it is 0, from 256 on (the last is 383). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1217 on (the last is 1344); where it is 0, from 384 on (the last is 511). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1345 on (the last is 1472); where it is 0, from 512 on (the last is 639). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1473 on (the last is 1600); where it is 0, from 640 on (the last is 767). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1601 on (the last is 1728); where it is 0, from 768 on (the last is 2559). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1729 on (the last is 1856); where it is 0, from 2560 on (the last is 2687). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1857 on (the last is 1984); where it is 0, from 2688 on (the last is 2815). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1985 on (the last is 2112); where it is 0, from 2816 on (the last is 2943). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2113 on (the last is 2240); where it is 0, from 2944 on (the last is 3071). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2241 on (the last is 2368); where it is 0, from 3072 on (the last is 3199). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 963 on (the last is 1092); where it is 0, from 126 on (the last is 251). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1093 on (the last is 1222); where it is 0, from 252 on (the last is 377). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1223 on (the last is 1352); where it is 0, from 378 on (the last is 503). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1353 on (the last is 1482); where it is 0, from 504 on (the last is 629). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1483 on (the last is 1612); where it is 0, from 630 on (the last is 755). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1613 on (the last is 1742); where it is 0, from 756 on (the last is 2545). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1743 on (the last is 1872); where it is 0, from 2546 on (the last is 2671). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1873 on (the last is 2002); where it is 0, from 2672 on (the last is 2797). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2003 on (the last is 2132); where it is 0, from 2798 on (the last is 2923). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2133 on (the last is 2262); where it is 0, from 2924 on (the last is 3049). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2263 on (the last is 2392); where it is 0, from 3050 on (the last is 3175). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 859 on (the last is 988); where it is 0, from 3302 on (the last is 98). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 966 on (the last is 1098); where it is 0, from 123 on (the last is 245). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1099 on (the last is 1231); where it is 0, from 246 on (the last is 368). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1232 on (the last is 1364); where it is 0, from 369 on (the last is 491). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1365 on (the last is 1497); where it is 0, from 492 on (the last is 614). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1498 on (the last is 1630); where it is 0, from 615 on (the last is 737). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1764 on (the last is 1896); where it is 0, from 2525 on (the last is 2647). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1897 on (the last is 2029); where it is 0, from 2648 on (the last is 2770). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2030 on (the last is 2162); where it is 0, from 2771 on (the last is 2893). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2163 on (the last is 2295); where it is 0, from 2894 on (the last is 3016). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2296 on (the last is 2428); where it is 0, from 3017 on (the last is 3139). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 898 on (the last is 1030); where it is 0, from 3263 on (the last is 56). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+OpenSSL                            ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== AWS-LC 784feabf5fe3 (2026-11-18)
+AWS-LC                         ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                             ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== BoringSSL 12cb59022ae9 (2026-11-19)
+BoringSSL                      ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: no interface | expanded dk: no interface
+BoringSSL                      ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                      ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                          ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+#### x86_64, AVX2 and AVX-512 off  (OPENSSL_ia32cap=:~0xFFFF0020)
+== OpenSSL 354f1cf64842 (2026-11-19)
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 961 on (the last is 1088); where it is 0, from 128 on (the last is 255). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1089 on (the last is 1216); where it is 0, from 256 on (the last is 383). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1217 on (the last is 1344); where it is 0, from 384 on (the last is 511). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1345 on (the last is 1472); where it is 0, from 512 on (the last is 639). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1473 on (the last is 1600); where it is 0, from 640 on (the last is 767). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1601 on (the last is 1728); where it is 0, from 768 on (the last is 2559). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1729 on (the last is 1856); where it is 0, from 2560 on (the last is 2687). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1857 on (the last is 1984); where it is 0, from 2688 on (the last is 2815). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1985 on (the last is 2112); where it is 0, from 2816 on (the last is 2943). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2113 on (the last is 2240); where it is 0, from 2944 on (the last is 3071). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2241 on (the last is 2368); where it is 0, from 3072 on (the last is 3199). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 963 on (the last is 1092); where it is 0, from 126 on (the last is 251). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1093 on (the last is 1222); where it is 0, from 252 on (the last is 377). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1223 on (the last is 1352); where it is 0, from 378 on (the last is 503). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1353 on (the last is 1482); where it is 0, from 504 on (the last is 629). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1483 on (the last is 1612); where it is 0, from 630 on (the last is 755). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1613 on (the last is 1742); where it is 0, from 756 on (the last is 2545). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1743 on (the last is 1872); where it is 0, from 2546 on (the last is 2671). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1873 on (the last is 2002); where it is 0, from 2672 on (the last is 2797). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2003 on (the last is 2132); where it is 0, from 2798 on (the last is 2923). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2133 on (the last is 2262); where it is 0, from 2924 on (the last is 3049). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2263 on (the last is 2392); where it is 0, from 3050 on (the last is 3175). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 859 on (the last is 988); where it is 0, from 3302 on (the last is 98). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 966 on (the last is 1098); where it is 0, from 123 on (the last is 245). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1099 on (the last is 1231); where it is 0, from 246 on (the last is 368). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1232 on (the last is 1364); where it is 0, from 369 on (the last is 491). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1365 on (the last is 1497); where it is 0, from 492 on (the last is 614). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1498 on (the last is 1630); where it is 0, from 615 on (the last is 737). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1764 on (the last is 1896); where it is 0, from 2525 on (the last is 2647). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1897 on (the last is 2029); where it is 0, from 2648 on (the last is 2770). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2030 on (the last is 2162); where it is 0, from 2771 on (the last is 2893). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2163 on (the last is 2295); where it is 0, from 2894 on (the last is 3016). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2296 on (the last is 2428); where it is 0, from 3017 on (the last is 3139). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 898 on (the last is 1030); where it is 0, from 3263 on (the last is 56). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+OpenSSL                            ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== AWS-LC 784feabf5fe3 (2026-11-18)
+AWS-LC                         ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                             ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== BoringSSL 12cb59022ae9 (2026-11-19)
+BoringSSL                      ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: no interface | expanded dk: no interface
+BoringSSL                      ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                      ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                          ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+#### x86_64, AVX, AVX2 and AVX-512 off  (OPENSSL_ia32cap=~0x1000000000000000:~0xFFFF0020)
+== OpenSSL 354f1cf64842 (2026-11-19)
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 31); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 39); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 254); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 0 on (the last is 127). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 961 on (the last is 1088); where it is 0, from 128 on (the last is 255). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1089 on (the last is 1216); where it is 0, from 256 on (the last is 383). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1217 on (the last is 1344); where it is 0, from 384 on (the last is 511). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1345 on (the last is 1472); where it is 0, from 512 on (the last is 639). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1473 on (the last is 1600); where it is 0, from 640 on (the last is 767). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1601 on (the last is 1728); where it is 0, from 768 on (the last is 2559). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1729 on (the last is 1856); where it is 0, from 2560 on (the last is 2687). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1857 on (the last is 1984); where it is 0, from 2688 on (the last is 2815). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1985 on (the last is 2112); where it is 0, from 2816 on (the last is 2943). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2113 on (the last is 2240); where it is 0, from 2944 on (the last is 3071). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2241 on (the last is 2368); where it is 0, from 3072 on (the last is 3199). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2369 on (the last is 2496); where it is 0, from 3200 on (the last is 3327). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 960); where it is 0, from 3328 on (the last is 126). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 7); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 962); where it is 0, from 0 on (the last is 125). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 963 on (the last is 1092); where it is 0, from 126 on (the last is 251). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1093 on (the last is 1222); where it is 0, from 252 on (the last is 377). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1223 on (the last is 1352); where it is 0, from 378 on (the last is 503). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1353 on (the last is 1482); where it is 0, from 504 on (the last is 629). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1483 on (the last is 1612); where it is 0, from 630 on (the last is 755). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1613 on (the last is 1742); where it is 0, from 756 on (the last is 2545). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1743 on (the last is 1872); where it is 0, from 2546 on (the last is 2671). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1873 on (the last is 2002); where it is 0, from 2672 on (the last is 2797). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2003 on (the last is 2132); where it is 0, from 2798 on (the last is 2923). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2133 on (the last is 2262); where it is 0, from 2924 on (the last is 3049). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2263 on (the last is 2392); where it is 0, from 3050 on (the last is 3175). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2393 on (the last is 858); where it is 0, from 3176 on (the last is 3301). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 859 on (the last is 988); where it is 0, from 3302 on (the last is 98). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+  valid fails       [expanded dk] tcId=30002 (error)  E11-ACCEPTABLE w = 833 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30003 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30004 (error)  E11-ACCEPTABLE w = 833 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30005 (error)  E11-ACCEPTABLE w = 833 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30006 (error)  E11-ACCEPTABLE w = 882 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30007 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30008 (error)  E11-ACCEPTABLE w = 882 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30009 (error)  E11-ACCEPTABLE w = 882 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30010 (error)  E11-ACCEPTABLE w = 883 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30011 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30012 (error)  E11-ACCEPTABLE w = 883 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30013 (error)  E11-ACCEPTABLE w = 883 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30014 (error)  E11-ACCEPTABLE w = 2496 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30015 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 7 of 8 (coefficient 103); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30016 (error)  E11-ACCEPTABLE w = 2496 at a coefficient in lane 15 of 16 (coefficient 15); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30017 (error)  E11-ACCEPTABLE w = 2496 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 1 RoundingBoundary
+  valid fails       [expanded dk] tcId=30018 (error)  E11-ACCEPTABLE w = 832 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30019 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30020 (error)  E11-ACCEPTABLE w = 832 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30021 (error)  E11-ACCEPTABLE w = 832 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30022 (error)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 1); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30023 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 135); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30024 (error)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30025 (error)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 253); Compress_1 gives 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30026 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to q/4: 833 where the message bit is 1, 832 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=30027 (error)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 2497 where it is 0 RoundingBoundary
+  valid fails       [expanded dk] tcId=60002 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 833 on (the last is 965); where it is 0, from 0 on (the last is 122). Vector 1 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60003 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 966 on (the last is 1098); where it is 0, from 123 on (the last is 245). Vector 2 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60004 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1099 on (the last is 1231); where it is 0, from 246 on (the last is 368). Vector 3 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60005 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1232 on (the last is 1364); where it is 0, from 369 on (the last is 491). Vector 4 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60006 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1365 on (the last is 1497); where it is 0, from 492 on (the last is 614). Vector 5 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60007 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1498 on (the last is 1630); where it is 0, from 615 on (the last is 737). Vector 6 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60008 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1631 on (the last is 1763); where it is 0, from 738 on (the last is 2524). Vector 7 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60009 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1764 on (the last is 1896); where it is 0, from 2525 on (the last is 2647). Vector 8 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60010 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1897 on (the last is 2029); where it is 0, from 2648 on (the last is 2770). Vector 9 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60011 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2030 on (the last is 2162); where it is 0, from 2771 on (the last is 2893). Vector 10 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60012 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2163 on (the last is 2295); where it is 0, from 2894 on (the last is 3016). Vector 11 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60013 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2296 on (the last is 2428); where it is 0, from 3017 on (the last is 3139). Vector 12 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60014 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 2429 on (the last is 897); where it is 0, from 3140 on (the last is 3262). Vector 13 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+  valid fails       [expanded dk] tcId=60015 (error)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 898 on (the last is 1030); where it is 0, from 3263 on (the last is 56). Vector 14 of 14; together they give w every value from 0 to 3328 EveryValueOfW
+OpenSSL                        ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=40
+OpenSSL                            ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+OpenSSL                            ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== AWS-LC 784feabf5fe3 (2026-11-18)
+AWS-LC                         ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                         ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+AWS-LC                             ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+AWS-LC                             ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+== BoringSSL 12cb59022ae9 (2026-11-19)
+BoringSSL                      ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: no interface | expanded dk: no interface
+BoringSSL                      ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                      ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+BoringSSL                          ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+BoringSSL                          ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+END_major-libraries 08-12-2026 14:57 UTC

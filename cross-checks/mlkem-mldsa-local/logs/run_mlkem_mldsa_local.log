@@ -1,0 +1,144 @@
+# ML-KEM and ML-DSA families, small cross-checks: e11 e12 e3-e2c e10 node
+# Machine: Linux x86_64, 10 cores; avx2 
+# Test programs: RatioLabsEU/pqc-field-notes 5b0fb83a779f
+
+################ E11: ML-KEM decapsulation, the rounding boundaries (all vectors valid: K must be returned)
+mlkem_1024.txt 27 mlkem_512.txt 27 mlkem_768.txt 27 (ffe0d5b643c2a33c)
+== Go and CIRCL
+Go go1.27.4 amd64
+Go crypto/mlkem ML-KEM-768     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+Go crypto/mlkem ML-KEM-1024    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+CIRCL ML-KEM-512               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-768               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-1024              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+== RustCrypto ml-kem and libcrux
+RustCrypto ML-KEM-512          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-768          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-1024         | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+libcrux ML-KEM-512 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (auto)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (portable) | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (avx2)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, valid fails=0
+== JavaScript
+@noble/post-quantum 0.7.1 ML-KEM-512     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+@noble/post-quantum 0.7.1 ML-KEM-768     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+@noble/post-quantum 0.7.1 ML-KEM-1024    | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-512     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-768     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-1024    | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 27 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+   go version go1.27.4 linux/amd64; CIRCL v1.6.6-0.20261116231535-31be93db4772
+   rustc 1.100.1 (20ddd0171 2026-11-25), RUSTFLAGS="-C target-cpu=native"; git+https://github.com/cryspen/libcrux?rev=1d6a3ddd667d23fba8980c86a3eef177aa01e929#1d6a3ddd667d23fba8980c86a3eef177aa01e929 git+https://github.com/RustCrypto/KEMs?rev=b26db85a9b44e532a0167333ce34743b6886e22c#b26db85a9b44e532a0167333ce34743b6886e22c 
+   node v26.14.0; @noble/post-quantum 0.7.1  @noble/hashes 2.4.0  mlkem300 3.0.0  
+# part e11: 2 s
+
+################ E12: ML-KEM decapsulation, every value of w (all vectors valid: K must be returned)
+mlkem_1024.txt 15 mlkem_512.txt 15 mlkem_768.txt 15 (c65033dd9464f3c6)
+== Go and CIRCL
+Go go1.27.4 amd64
+Go crypto/mlkem ML-KEM-768     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+Go crypto/mlkem ML-KEM-1024    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+CIRCL ML-KEM-512               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-768               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-1024              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+== RustCrypto ml-kem and libcrux
+RustCrypto ML-KEM-512          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-768          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-1024         | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+libcrux ML-KEM-512 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (auto)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (portable) | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (avx2)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, valid fails=0
+== JavaScript
+@noble/post-quantum 0.7.1 ML-KEM-512     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+@noble/post-quantum 0.7.1 ML-KEM-768     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+@noble/post-quantum 0.7.1 ML-KEM-1024    | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-512     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-768     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-1024    | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 15 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+   go version go1.27.4 linux/amd64; CIRCL v1.6.6-0.20261116231535-31be93db4772
+   rustc 1.100.1 (20ddd0171 2026-11-25), RUSTFLAGS="-C target-cpu=native"; git+https://github.com/cryspen/libcrux?rev=1d6a3ddd667d23fba8980c86a3eef177aa01e929#1d6a3ddd667d23fba8980c86a3eef177aa01e929 git+https://github.com/RustCrypto/KEMs?rev=b26db85a9b44e532a0167333ce34743b6886e22c#b26db85a9b44e532a0167333ce34743b6886e22c 
+   node v26.14.0; @noble/post-quantum 0.7.1  @noble/hashes 2.4.0  mlkem300 3.0.0  
+# part e12: 1 s
+
+################ E3 (ML-KEM encapsulation) and E2c (ML-KEM decapsulation, the hash check)
+mlkem_512.txt 175 mlkem_768.txt 227 mlkem_1024.txt 279 (026592e9166a3b98)
+== Go and CIRCL
+Go go1.27.4 amd64
+Go crypto/mlkem ML-KEM-768     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+Go crypto/mlkem ML-KEM-1024    | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+CIRCL ML-KEM-512               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-768               | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+CIRCL ML-KEM-1024              | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+== RustCrypto ml-kem and libcrux
+RustCrypto ML-KEM-512          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-768          | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+RustCrypto ML-KEM-1024         | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+libcrux ML-KEM-512 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (auto)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (auto)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (portable)  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (portable) | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-512 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-768 (avx2)      | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+libcrux ML-KEM-1024 (avx2)     | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, valid fails=0
+== JavaScript
+@noble/post-quantum 0.7.1 ML-KEM-512     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 129 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+@noble/post-quantum 0.7.1 ML-KEM-768     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 181 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+@noble/post-quantum 0.7.1 ML-KEM-1024    | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 233 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-512     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 129 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-768     | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 181 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+mlkem 3.0.0 ML-KEM-1024    | seed decaps: 0 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | encaps: 233 vectors, INVALID ACCEPTED=0, VALID FAILED=0 | expanded dk: 46 vectors, INVALID ACCEPTED=0, VALID FAILED=0
+   go version go1.27.4 linux/amd64; CIRCL v1.6.6-0.20261116231535-31be93db4772
+   rustc 1.100.1 (20ddd0171 2026-11-25), RUSTFLAGS="-C target-cpu=native"; git+https://github.com/cryspen/libcrux?rev=1d6a3ddd667d23fba8980c86a3eef177aa01e929#1d6a3ddd667d23fba8980c86a3eef177aa01e929 git+https://github.com/RustCrypto/KEMs?rev=b26db85a9b44e532a0167333ce34743b6886e22c#b26db85a9b44e532a0167333ce34743b6886e22c 
+   node v26.14.0; @noble/post-quantum 0.7.1  @noble/hashes 2.4.0  mlkem300 3.0.0  
+# part e3-e2c: 0 s
+
+################ E10: pure ML-DSA verification, domain separation and context
+mldsa_44/65/87.txt: 54 lines (0754a10fe0e114c6)
+== Go and CIRCL
+Go go1.27.4 amd64
+Go crypto/mldsa ML-DSA-44          vectors=18   INVALID ACCEPTED=0   valid rejected=0
+Go crypto/mldsa ML-DSA-65          vectors=18   INVALID ACCEPTED=0   valid rejected=0
+Go crypto/mldsa ML-DSA-87          vectors=18   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-44                    vectors=18   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-65                    vectors=18   INVALID ACCEPTED=0   valid rejected=0
+CIRCL ML-DSA-87                    vectors=18   INVALID ACCEPTED=0   valid rejected=0
+   go version go1.27.4 linux/amd64; CIRCL v1.6.6-0.20261116231535-31be93db4772
+== RustCrypto ml-dsa and libcrux
+RustCrypto ml-dsa ML-DSA-44        vectors=18   INVALID ACCEPTED=0   valid rejected=0
+RustCrypto ml-dsa ML-DSA-65        vectors=18   INVALID ACCEPTED=0   valid rejected=0
+RustCrypto ml-dsa ML-DSA-87        vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-44 (auto)           vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-65 (auto)           vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-87 (auto)           vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-44 (portable)       vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-65 (portable)       vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-87 (portable)       vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-44 (avx2)           vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-65 (avx2)           vectors=18   INVALID ACCEPTED=0   valid rejected=0
+libcrux ML-DSA-87 (avx2)           vectors=18   INVALID ACCEPTED=0   valid rejected=0
+   rustc 1.100.1 (20ddd0171 2026-11-25), RUSTFLAGS="-C target-cpu=native"; git+https://github.com/cryspen/libcrux?rev=1d6a3ddd667d23fba8980c86a3eef177aa01e929#1d6a3ddd667d23fba8980c86a3eef177aa01e929 git+https://github.com/RustCrypto/signatures?rev=c361a24d2360fc07ba6b5107fbf5aa94c5251442#c361a24d2360fc07ba6b5107fbf5aa94c5251442 
+# part e10: 1 s
+
+################ node:crypto (the OpenSSL inside Node.js) and noble, a quick first pass
+# node v26.14.0, OpenSSL 3.5.9, @noble/post-quantum 0.7.1
+mlkem_1024_encaps_sparse_modulus_test.json {"openssl 3.5.9":{"valid_ok":1,"invalid_rejected":232,"discrepancies":0},"noble":{"valid_ok":1,"invalid_rejected":232,"discrepancies":0}}
+mlkem_512_encaps_sparse_modulus_test.json {"openssl 3.5.9":{"valid_ok":1,"invalid_rejected":128,"discrepancies":0},"noble":{"valid_ok":1,"invalid_rejected":128,"discrepancies":0}}
+mlkem_768_encaps_sparse_modulus_test.json {"openssl 3.5.9":{"valid_ok":1,"invalid_rejected":180,"discrepancies":0},"noble":{"valid_ok":1,"invalid_rejected":180,"discrepancies":0}}
+mlkem_1024_semi_expanded_decaps_hash_check_test.json {"openssl 3.5.9":{"valid_ok":8,"invalid_rejected":38,"discrepancies":0},"noble":{"valid_ok":8,"invalid_rejected":38,"discrepancies":0}}
+mlkem_512_semi_expanded_decaps_hash_check_test.json {"openssl 3.5.9":{"valid_ok":8,"invalid_rejected":38,"discrepancies":0},"noble":{"valid_ok":8,"invalid_rejected":38,"discrepancies":0}}
+mlkem_768_semi_expanded_decaps_hash_check_test.json {"openssl 3.5.9":{"valid_ok":8,"invalid_rejected":38,"discrepancies":0},"noble":{"valid_ok":8,"invalid_rejected":38,"discrepancies":0}}
+# part node: 1 s
+
+# total time 5 s

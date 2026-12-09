@@ -1,0 +1,3 @@
+mldsa_44_sign_seed_test.json: 23 seeds | with some t0 = +4096: 5 (5 coefficients) | with some t0 = −4095: 2 (2 coefficients)
+mldsa_65_sign_seed_test.json: 37 seeds | with some t0 = +4096: 7 (7 coefficients) | with some t0 = −4095: 7 (7 coefficients)
+mldsa_87_sign_seed_test.json: 37 seeds | with some t0 = +4096: 7 (9 coefficients) | with some t0 = −4095: 9 (12 coefficients)

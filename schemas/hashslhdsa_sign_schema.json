@@ -1,0 +1,159 @@
+{
+  "type": "object",
+  "definitions": {
+    "HashSlhDsaSignTestGroup": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "HashSlhDsaSign"
+          ]
+        },
+        "privateKey": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "Encoded SLH-DSA private key: SK.seed || SK.prf || PK.seed || PK.root"
+        },
+        "publicKey": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "HexBytes"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Encoded SLH-DSA public key, or null if the private key is invalid"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/HashSlhDsaSignTestVector"
+          }
+        },
+        "source": {
+          "$ref": "common.json#/definitions/Source"
+        },
+        "hashAlg": {
+          "enum": [
+            "SHA2-224",
+            "SHA2-256",
+            "SHA2-384",
+            "SHA2-512",
+            "SHA2-512/224",
+            "SHA2-512/256",
+            "SHA3-224",
+            "SHA3-256",
+            "SHA3-384",
+            "SHA3-512",
+            "SHAKE-128",
+            "SHAKE-256"
+          ],
+          "description": "The pre-hash function or XOF. SHAKE-128 is used with 256 bits of output and SHAKE-256 with 512."
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "privateKey",
+        "publicKey",
+        "source",
+        "tests",
+        "hashAlg"
+      ]
+    },
+    "HashSlhDsaSignTestVector": {
+      "type": "object",
+      "properties": {
+        "tcId": {
+          "type": "integer",
+          "description": "Identifier of the test case"
+        },
+        "comment": {
+          "type": "string",
+          "description": "A brief description of the test case"
+        },
+        "msg": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "The message to sign"
+        },
+        "ctx": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "[optional] The additional context string (empty if not provided)"
+        },
+        "rnd": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "[optional] The additional randomness addrnd (n bytes). If absent, the deterministic variant is used (opt_rand = PK.seed)"
+        },
+        "sig": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "The encoded signature (empty if signing must fail)"
+        },
+        "result": {
+          "$ref": "common.json#/definitions/Result"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of flags"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tcId",
+        "comment",
+        "msg",
+        "sig",
+        "result",
+        "flags"
+      ]
+    }
+  },
+  "properties": {
+    "algorithm": {
+      "type": "string",
+      "description": "the primitive tested in the test file"
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "additional documentation"
+    },
+    "notes": {
+      "$ref": "common.json#/definitions/Notes"
+    },
+    "numberOfTests": {
+      "type": "integer",
+      "description": "the number of test vectors in this test"
+    },
+    "schema": {
+      "enum": [
+        "hashslhdsa_sign_schema.json"
+      ]
+    },
+    "testGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/HashSlhDsaSignTestGroup"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "algorithm",
+    "header",
+    "notes",
+    "numberOfTests",
+    "schema",
+    "testGroups"
+  ]
+}

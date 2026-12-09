@@ -1,0 +1,710 @@
+{
+  "algorithm": "HSS-LMS",
+  "header": [
+    "Test vectors of type HssVerify are meant for the verification of HSS/LMS signatures (RFC 8554, Section 6.3 and Algorithms 6, 6a and 4b, with the parameter sets of RFC 9858).",
+    "This file covers what only exists with several hash functions: keys and signatures of different functions with the same lengths, N24/N32 confusion, wrong implementations of SHA-256/192 and SHAKE256, a 32-byte message digest in n = 24 sets, and keys or HSS chains that mix hash functions.",
+    "Unless a group says otherwise the keys are H5 with W8."
+  ],
+  "notes": {
+    "LmsTypeMismatch": {
+      "bugType": "BASIC",
+      "description": "The LMS typecode of the signature differs from the one in the public key (Algorithm 6a step 2g; Section 9)."
+    },
+    "MixedHashFunctions": {
+      "bugType": "EDGE_CASE",
+      "description": "The LMS tree and its LM-OTS keys, or two levels of the HSS key, use different hash functions (or n differs from m). RFC 8554 5.1: the two functions 'SHOULD be the same'; RFC 8554 Section 6 allows different parameter sets at different levels; RFC 9858 adds no rule. NIST SP 800-208 Section 4 forbids it 'when generating a key pair' and its Section 8.2 (verification) says nothing. The algorithms give a defined result (VALID), and the verifier is not told to reject: accepting and rejecting are both acceptable."
+    },
+    "ModifiedIntermediateSignature": {
+      "bugType": "BASIC",
+      "description": "A signature sig[i], i < L-1, of a public key inside the HSS signature is altered (Section 6.3)."
+    },
+    "ModifiedMessage": {
+      "bugType": "BASIC",
+      "description": "The message differs from the signed one in one bit."
+    },
+    "ModifiedSignature": {
+      "bugType": "BASIC",
+      "description": "One bit flipped, or two values swapped, in a named part of a valid signature (Algorithm 6 step 4)."
+    },
+    "OtherHashFunction": {
+      "bugType": "CAN_OF_WORMS",
+      "description": "A typecode of the parameter set with the same lengths but another hash function (SHA-256 and SHAKE256/256; SHA-256/192 and SHAKE256/192; RFC 9858 Tables 1 and 2), while the hashes were computed with the function of this file. RFC 9858 Section 5: the hash function of the parameter set named is used for verification, so it is INVALID. Lengths match: only the typecode comparison or the choice of hash function stops it."
+    },
+    "OtherOutputLength": {
+      "bugType": "BASIC",
+      "description": "A typecode of the same hash function family with the other output length (N24 and N32, M24 and M32; RFC 9858 Tables 1 and 2). Lengths no longer match (RFC 8554 Algorithm 6a steps 2c, 2g, 2i; Algorithm 6 step 2d)."
+    },
+    "OtsTypeMismatch": {
+      "bugType": "BASIC",
+      "description": "The LM-OTS typecode of the signature differs from the one in the public key (Algorithm 6a step 2c; Algorithm 4b step 2b; Section 9)."
+    },
+    "TypeConfusion": {
+      "bugType": "CAN_OF_WORMS",
+      "description": "The key was built so that the signature is fully consistent under the typecode written in the SIGNATURE (a leaf whose one-time key uses another LM-OTS set, of the same hash function, of another one with the same lengths, or with the other output length; or a tree of another height or hash function). A verifier that takes lengths and hash function from the signature's typecode instead of comparing it with the key's accepts it (RFC 8554 Algorithm 6a steps 2c and 2g)."
+    },
+    "UntruncatedDigest": {
+      "bugType": "EDGE_CASE",
+      "description": "n = 24 sets: the message digest Q was taken with 32 bytes (untruncated SHA-256, or SHAKE256 with a 256-bit output) and the extra bytes reached the coefficients, either through the checksum (computed over 32 bytes) or directly (the checksum coefficients read from bytes 24 and 25 of Q). RFC 8554 Algorithm 4b step 3 with RFC 9858 2.1 and 2.3: Q has n = 24 bytes. Note that for SHAKE256 the first 24 bytes are the same whatever the output length (FIPS 202 XOF), so only such a reuse of extra bytes can show a wrong output length."
+    },
+    "WrongHashImplementation": {
+      "bugType": "EDGE_CASE",
+      "description": "Every hash of the key and signature was computed with a wrong implementation of the named hash function: SHA-256/192 taken from the wrong end of SHA-256 or from SHA-224 (RFC 9858 2.1: SHA-256 'omitting the final 64 bits', with 'the same initial hash value'), SHAKE128 instead of SHAKE256 (2.2, 2.3 and 8.1), SHA3-256 instead of SHAKE256/256 (2.2). A verifier with the same mistake accepts it."
+    }
+  },
+  "numberOfTests": 36,
+  "schema": "hss_verify_schema.json",
+  "testGroups": [
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000f0000000c485d7331c14ce79b82980f8ec8f6594f812d1901590995019dc67b50542d7cd29b589c2ad6d60fcf9e6ed196334990f7",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 1,
+          "comment": "key LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W8; the signature is a genuine LMOTS_SHA256_N32_W8 signature of leaf 0, whose one-time key in this tree really uses that set (same lengths, another hash function; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000446f070f09d3687407f04f581856e4a64167dc7d543dcd6cc8bf8b8115ae8f22b53f6ae036bb0431672ba35a0c73f238926855b18502c33e79f358468270dca50a8a2de410da40a7620860e0ed89ad0b4d29998f6fc4f8bdcca333b713744d73e7930ffd142f24d0ada01ed0a76813eeb136bdf24fa964f965a6a332dd22b103c81a279e0122afb412446ba55cf14008599dd378d8bbeb249d0e3b848ca43c176ffb343d012dd94aea9ca69fdba3a1b2da712f1a47c7624215087290122c4bcb0eef95e640bf7f3c3ddf52a8cc9219f458ba8bfed5ee92548be288ac45640c83b3815ec7ec2017208f6fd48241c958b1c87fdf9860a2c4a9351e81b0c4e9e6ec6800379101a03b8e138250a42865c637f9943062532dd605954bfd70427ebdb6a0e117403e60b743d19b87c054956ce34f6083e9e7d38106025aa1c84363d9aa4d54d1d5a6280452b517d67c18e73f2d54182b95c57aa16d6616a274da553cd422501257a7da644fc12520869fc697002d6cb840f04b3d500ff2e3ddcbedede3cb1a6028749138588e58bd68054a4b598af3eb8a7d0a3d1c54df0572ee61ec0d812c02c925beb6214e36534339bb2dd6b5a75a24e6ab734143c46496e9f47820bd9d31fd8593cb525ab1ed2b6126c621a1bda3f4ad0592f2bd8b844ac92b00c5fa707ae78e00f43adfcf4a050559e20b711206b79d32dc1e61edd7cbd347ba50705fe87a488558c4681c5d5104c7f2f0294ab3957cc38078cbeb9bb082379f836c0fcbeb2535b6d33c31ebe231cce8e06da7cd4da081233dd611406e77937fecfca1899c6611f2556a21ccaf6638389ff6487b406754a0d44c576b64eed98764c6aade0891c8ae1fa2ed507ffa2be8dd9b16b38e9cc24c84383e1996cefaa102427cce4c1cfcb7a08122427e50101e713653ae750b51057ea573e26b44d3e5a5e5ec191b6509f721a3ff85791bbaf916a66d4eed749e53582bc5c94dea290c85749dd71addc2105f9c5137d316858f0a1910a45fe12ab7465b7c838462a6a82239a1e864895bbd75c53ddebb9cfb68a367b3115123e702e9de37f2cacccc9b3c2ccece348f3634b6c686e4afad991cb54f79b7e62fefa2f454fd7584c86b51aeecf8543a6fef05d9fb552903799ae9156bd89052c20cd14839af9f34f2201a10f1e51380d9797bf419e24db7c457f771c23787c03ce16439c1b99a860bab08b5fb465ddff56960378dd4ac49dfc2d26ec535ed16249dba053926a72f23ac41e0d2ce0f8efb49fa9e897858bf65eb84bd099456cd0ad6361dd3f35aa74995b4092e330b6c9c6cf79e9dc10aad05184e444ec0c45adebd71c9403a90d368ba174a650dcf7002d57e89703d165c888e698d6e887868069b7b705f1f7ebdcc9b812f4bef60ae71365157b1418e36e7b9210562b54f3e2a2eda58f6f6d3f89a887b282336ed7a86853cf634c68ad9917f21448631e007795d670d2e8456d4ddca04599b951afdf3f55a72b034219fe0a4d07a253d44ec369f180286de3998664999b2686bb30d3f9d84b4c897819c581dc03ec54bdb0f404f5c9bbdabdbce0287ba60d0000000f2696699895c9631a24004e73362c704abc7687aaefb10636b551c3581ce5e503ea71700ab18546ec2cacdf4f3bf41adda5bde93cc2e5a865253054fba9259fb44dc73ca4cd55df006d736d783d1dd56e2c370214f12935145787d433c88cd76d75a58efc833bbc2bbc543080153d7f172d43374df43d2cae1a501b028be700346b79e88aca16f811161d1db1269c798b39cb153968b1011385987f0a02537692",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "0000000100000005000000042a5ff76b14cf23e319f7ff8eb160e52d5e9e4e34ecae4128c62ec25be440e5ee92c6b7648bdb97f57b169ae5a6b96a52",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 2,
+          "comment": "key LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W8; the signature is a genuine LMOTS_SHAKE_N32_W8 signature of leaf 0, whose one-time key in this tree really uses that set (same lengths, another hash function; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000c51c85e64f73d85f05ea3fa398d0eb9423ca8c07fb3a927333b80f4e44cb9b82720ad73c2a1c3e9942920c6eacc5315e15ebc8232e220fdc493c627f37f8b8489ba23fa7845e3e9689334c127ceac638a115e68eda4b33439dcf87c8589ab95a69db1ad25a5939cf4700f2dbe90f80a46049d52489dce731c578c066811fa9b130a2d669b7f13acb95d74dadf5917375f7f029fa064777865eeb43478a38174ed9fb6a09875c3efcb273ea59778723f22c30b13a656e0a695a75dfae574cf6e4967f23b4d10b6114bcb8623d94eed11ec31c08db3cbfea61492fb9f41c86173f89bc78ba7989c40b5cc66d43fa9525c3916dfc680aeb421d5ab9d705474b8e5a7a884777c50e20f98eba983fbe8344989442da60c3d11146e9a88a75d4a47c6f63d77b45103c4e69c3639055aed3adba7972f223f6cb3a2e29b7f685a07912a7fa2e63c14bc08428a42a944e221624ab7535709350bc8ab7a3eafbc4b2cc3d6fd7bc60ce75c277d2c290408d7b670e4868bf00f19f60437e082a59ff62c7ecf1bb7e1ac45e0981972b5bb07fc826e63ed03b4c8d73dfa43b8e8053acfd1d404da9d64ab139bf9daba12a454deb7e9b02e86eb92d43c2c8148caa2e8471c4e355925b0c9902447990a4afd98f05756d8fc26e85ccd0cde312f5429347bf1c46157c882691a50486afdb4a944e4b59509190ac3d0e2827bb893fad5435e5cd542d1d360bab70afce11f99dcd08a3d7b6c1bc5a02cccfd5d3dc5b6aa1291835bad97f26770ef73ef3c31102386ca3b9bd30fece1bb3a3020eeab5902da98499df067ed96ccab703fad432d93ff9f8836cb284b276fa32c7d91f172569ce1cc5e4af7d433ffa625ea702fea698743fe9652d0d53022fb6889e0f4db2717ad615eea58b063ca70845adf8a71a2f765dc721a2efd7157d96d8fcefcbc66f899b634d214ed76e2a762b42fe186bb1c22590d0ddfa6960fbb7d726db949e2c54744f8b2570ba70925f5a0cf527110d54cbb98e30665c4b2139dc7186a74a146b606c9aa43b755242a01cc0086d1768a13216188684457c463d2e085e6fcd87bc9c7a8f2a40a5328d711f48c4a73f471486905704f0c6d10d2d942c3ee15c991502e7ed7cd9fec7af022f0e07c54b951b2f8b613b5d16e56cf95e9c853ff68b02cc8aceda3cd172c4912a662dde8a2791a0ac8399ee508bf5bdfb144ecc2b41f39e859d427250df920f3053f9311371bf19361c3558819227ad439023c73852b6e269f8c67b141b852d26248aa9564bab25352037be75d4284e068b4a21e3ce44ccc673dcec957ad44674a2555601e23678974553d2b8bc507940c5a048a0ec13ba67760641e63bb13fb3791f88c7a04ae237fd887421a549c8e3920934e7e33fb6533b2fe63378250cf32aafd29c233e01080a97b48d70c2b0ddb78e5891841703cd6bf37ff5f0902fbb0b4a80286c839b2604c7223eee42203bb4d3387daced77d2b554550692b65a854e9df9d84ce4f8929ce01adab5feb136ec7b1fe74c8a7a9ec04dca009834d8b21080c98bb97f88f9618731000b6a75df0cbeb8e76d093dc34ca9700000005a2409d9d415976382b6326348ebfbb879289917a55ff638c6ba5ebe95ec095c4612cfcd1db6cdd3496144e9efd16785d269a308476290857098aea8b93f61f6dc8849e0d0a6005c33fdf2bb7dc1bd362d56eb3d4be614a68889e11aebaff12889beb09ef602db9ea038ca8862d1994c2bb2a1bddbec49d689f6d0bec0a9c43d1395a3743f28df21ec5cb4a695a4f20d4af707f67ac83cb6cedc1eb11d51c563d",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000001400000010c72f13d5f88f7081e7c4d6de7afbdcffdd3ed05c68656d83c0f94f22c75b65c553c9a39e371a63dd",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 3,
+          "comment": "key LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W8; the signature is a genuine LMOTS_SHA256_N24_W8 signature of leaf 0, whose one-time key in this tree really uses that set (same lengths, another hash function; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000008c245fb9b1c41ec15bd489d0e9efe3940e577c03e635a65d6712fb1e4973ce849fcac9a0e8fb563209fc88f6a8a235525ce23c58da9be872d2c7d8cf85f3270c6430ab1a0733f03d076882c5c2837ddae818a3ffda5162558124716a3534ae1dd3eed3350f1ad39964d029b05c9a6c8e32bd16643e412bc66d4d0143406196c2fbfbf8899c517e23805db70df2652ec7facf56e82042400880018c89183ef8b7301cec44ae9f44a79fe8f14e5d24a7e8f652c3348af603649df826e2b83b5623d30a08394a4557e403f8de003545990ef49dbc7feffa5a8b5fedca774a1385f31faa1085bb79873dcd0c5d1fa9ecd16cb63a3122fd6a95327b5795a78d606ed15b2693cc5c2813f525ad2965fa3bd86575aa7e700b0d7e06cd2f473867aa27668ec97c86e1d3bfb5ef788505e6f93e0254ea017269dee68c90d20e41f1cd4f70ca58fb30bde50416799d417fb829eb474df1469f090bd164d3cfcac52321c0647015a63841c5adc92d09acc30d2b4ca7d382ea160165d579c8832a1de01b9ddc6c55016f39bac386a9b91b561ad0c5de4fb74bcb859e394289438efaf2c13d9c0735b3da3a0b9e419b7b78e3a96651251236a0280592d6c63173f767d4d52adbe227cde5a3da546ee7875359514337047ba15e140f29dbffe3e1148fabfc48f50c4589f4847c9d7cb9903111b0d4e74d3358c6fe69da0317d7577239f472a15d1511a0178170a664036ecc7d86a2538acea1174702d79d0d6fe2c65443cf5c2f42747fef020d051e60c859fb994c39d2fae4516c7153ba36f6c34c496beccbe1a972c283ded7dda6f4fe78adef5df3e4f28bb7733e09ad3f9427c879bc34e181afcb2f02b659859746b55cc1f4a863eb94aac88a2049756dfafdde2e5093b8f1c4da46d5d26baf34b00000014dae1bc03e6ec4e90275ab50ad3262dc1b93e867872c6c957d1fec5ee663c754e3eba3b563d399852825abbf55abdd0f4e673add55522847f725d549b1e7fdf4fed2d5584e8aec8f3a6ee85255bf1d496a30bde40c11bc090453f7ef516e2ea39cdb474f9add20e1efcc027f148db175f8e6d749327121f8e",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000a000000084a2ebe134210fa9a0f19d002514743c8d7463a1100dcae7112450e0a458978ec5a127247f3d969c0",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 4,
+          "comment": "key LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W8; the signature is a genuine LMOTS_SHAKE_N24_W8 signature of leaf 0, whose one-time key in this tree really uses that set (same lengths, another hash function; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000000000000000000104d3447fa23585655e954c78d54b343ec7b8076392e5739e9f15277ae3ff005c1d6e16bd8251dd0f737f071111c5a320ed28a73bf83439acd09efacfc2f3c75b3adbf13d1bf6fcd236c9b25a8eae5e726d0155dd922d36000d9cf078f2bd573a1f58ca06a26ee6000f41215d342c73bb96d60df17000a88164b5c31f4cff39e629db8c820641ab0053a13d617d8965ccfb8d8863c5d7f4272a28240c1c454d2b80b7bdff39815159aa715689f6eaa20f3e8a4c7101457d99d2ee8b3499240f19494c70bd0db8a65a3ac01e698cc377cab193d74b485cfb9ed435279c06832c9ba9fb313691695793779ec0bf652a965a9175c4e233d675a610dde4842a874d9fd41cbda80330eae6c437044dd090af68fa318b1853a70c279af00e2892ac314325f5be68624d2f2f556ed76f5e86d1e3725bfa9ba76aaa0725c3cf707d0789e9cacf79d9d595a9a79bfde86724d20aa5c88f123f3b3366e696b71d8d361abdf4b8ff1e2bd1e71b5abec900a088f7aad7392061dccada4d8e0236fb532b63a77a3bb5f748364b56e0fea982276ed3b2956e511034513024f64711864e4834081a84097028929b2ed166e120d15be78277534bc8aba9714a1d7222592d4a9f0cb3002a489274924377d14088d30e03c00346d6f1d4fc351e9d3819230b5410d7559b032061cf66994bbbf4ad348d66542423ea25feec88b09d2caf1bf7dd0e11b0ec2ae24991f9c3011a626ad31a0edbc59bb51b851e09bbf5bb75f312075af09e3ce637477f29e87a8b1ff18bb91c76e3cc09dfda5fe4f2783f2424f348401442b7d86a7aad98e187d0340df296bb4b75f46fac30a3a6ca3f6d105ca3e3112cbd684fce60567836f1b56dc6d581015afe29db519f5f8207e953cad28014bf5f5305dcd1368ab5048a30000000a173a128a759fdd1dad35864e3bba2892f2e464ca2bd4e68efa82dd495cf1783d9c95c0214b2a13c30c45fff026620705976d29614d7d5e201564cb7f48614597aaca06274575f093ac587f07137105cb1e69dae3957742ece677f7c3f5abfda9fc8b8f922e2ff857f3137757cbac71be7661f2c77ff14423",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "0000000100000005000000047707235251859d2c6ebe9f562f596fad191865de6972d0d8bc08cc63835e402c8600ca520fd0660d2b4762fef75e3e52",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 5,
+          "comment": "key LMS_SHA256_M32_H5 / LMOTS_SHA256_N32_W8; the signature is a genuine LMOTS_SHA256_N24_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000000000000000000088e2bbabdf844c88f92d26ba52c65c805ffc0dab609745e258217233328dca313f9fcf140e7f952f4c685e19f554d191262823b8c8923ffbaf365cc3495e7e2decc1c9ecf3cc2ba21dfa7c4d47b0f6d77222c4cd2866ba69a6b359c366a0fc16fe5e08f4c363af1cfe9ccce6e82d7a86a0936d7aa9c9079831c2d3e0a1409051e2e0ee654f8b8160f7a8357ea6639418e8d0b28f7c2a48cf64bf061618591f082eff86e279157c8b269075301c5056362fcb68f80ed6c6df5addf07a03b49e9bda3733fa9b4a469a57645b4fc7c98826a9a72890d788902a5279bcad54e66be6430c37e0e2851837dcd789fa52d0b358a224d401dbef7a2474bf9cd5df8d244faf36c9f9ca9ab174d6db28845dff735cac595d7c1b1eba42ce0625cb27cb71f61fb209c150339e3814300701dd36432824630cd021b2be08eecdc348ee92b6ae2eb5ef15345cee280ffd1787dc2661d6e10e4f1609c4c74c8176db49d755b506a0e14b5f77ecf5bed54064988dd6e0a45ad3c8946928ec39edc7fd5907a7301e01e5ac57fa653ba750317ae76ac597cac3307430663206ad60a9d844f9c45efa0a51d10898861bb7d8844605480f6a6b104b1006b6c43f66c2bbb300121f787bf3e76612c754de8cbf8d60f0bc643edaaf0488d94de2fd321791350e260c8d4a0bb1c188e8114b6eafa0b1534168c0ab10ab539a86db9548094af2b5157d9887f0dfb9454194b5204119ab01a5a6c5e2b11e6901384abfb44a561bf4e3a6c66d2741698b2e48a58bc7955a32198af3b91b6c0909d32d93c81e9a1dde0150f3888fa82137a7c1e964339ffb4771c80a8604f62936555bca5374c712354dd23b5163e6f744f058e25e6eafc4630d018f8cd74f7f18995afcfbdab0d1b00dbbbe92706d1df37b3409d8d000000050c1b0508aa87c908356e938564140eb8dabbc83820aaaf614ca7b8bcaae0bd1762f6b916da46e7c1fc11bf603948b8f59a2f934c790fe0b8fd14a9894b8bba7d2084a87ae6505c5f4d6bb068942aeaefac3142ad2393f003fe49c850ab34646118698be561b5cf3fd9ed0ad8a38e7efcd475d0cc2f6155329849d662a7c30e1ed85a48715e57c8cb8bb55a1b2d6c9ea10a4e9808ddd1dfd243f5ffa64083d8ad",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherOutputLength"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000a00000008131db097787edd21a798a6e0fa5a8a366b69b4a02301e5302c6d622c8f15bcc0ac11934d05cb36b4",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 6,
+          "comment": "key LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W8; the signature is a genuine LMOTS_SHA256_N32_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000000000000000000044474a317ceeaa53a9007ee11c33a58aad8d01c043f616a910dfa6ee025e97c86cce7e9e3eb9f4eb0c3d49bfdd70f610f379fd5e9dd16bcd137da0e2d1de4bb4b6a7bfc0c9419390fccf5d44e6ccfe8e4c0e2b137176b5f89ce99b129eb245cc70b38f672444a4ccac3bc056292285932dd24b4b5ae3d9deb6817aecaf9ec54e46965ebd2907bd4a20102f1f348bbc594f06496bb78eb51b8f5e8d70b1aa9379f5f9bc993b5abe1d0e52d5152476c701a21bbc186337c8d52f28a00d83f870050a9f7d9a325c1c658ae1b2dd72c301eacbbdadaf3626f2c2e71d2841a88209a8b11b4d187dfa72f6016d5909dc1c4888906375def84a41848d0720f1ee2ff51806f099a93c02dc467bd4e3d69dfaaf35d0b55d3758f4146109c16062b79db45985a30dfe254cae9c3efe093cb93c104a8a598675bc9749887f03eaeb771a8c7b5621d5c1b2a3998542f1d008affe6acb896d08423c7aab7a0e82f4669a81a1b5074eacbd3171103425b3b974269021459a1e466fb899410ae6a166d041c7e736ec8ee91d7024adbbee420a88da54a806c54edb1d3c97447941a93c01126fccfae99e596169df7f2872f319f0a6831221a56c6dbda4079b4e973affb46257cb6554db4e6acdcf7a315e065f072e94920c1395e61db738462d8314b3cc0b2c5d4b88b1e496a28a7df871d34135d1f2bfe0b8277c439a42acba41411af194ee25cee096723d291c5c873a40d84a38b8daa907865ee9d68e7a89be187fd31d986e1837dc5b92d5c74c51a4c8a512e3a4bc379633ea359507f01de1412630576cabb977bd536bd8d9378f2445b1f0d490c4257e4a988c94787ae4a934cd27b5bcdbbeb5122f5ca48cf20c10908653094939773ca74583e75f47397867966b1e9fca44e1fa03b269078c3138f22cd68b1053db1ef0e3b0cbc5dfc43cbb7f38bed51aeae36c9624f7c8a4f69339fc3e73e9baec7f103560af8bca6070c1e3dc9e5e469e5212379ec7a58db40614cf11706cecbd513e3ca339978f32bde69415713843d7a9222825fb6d19057db4c5091ebaa0b69a39ff80bb1b82bbf3e759fd89f54f9bb7f3038a4d291ccf4fa89fbcb191e5b8c7d5cf527aba7957dd0c7c8d8763945c07727fb449dd907d0f8d4b6acde8d72b11124c5fb0b4f4a529a767e8004c5fd6f3e9129891ac4333e3ed4dabe55996ab487ec179474c59d74b8c3468c4908af6bfea115aad7afee72335ff17d0e9f8920b029ad3c368a2a99c1a1a6af73e04a168bfae2ea3a00153632909b6242c3a60da45a40b6b1efca60a2f61440d388df3d91aeb2941a358f1d42b680240a8ec69d1e7b2ea866e3af216933cb15c8b96001d6c053d119a311424fd71bf2d6ef4eaf51063036f5f0c5028450c394bca4218c22bb86d25a759abc8669db894dbbb7440a453f77ddd924f897c22c7146fad1d67ccb75ead49d418a67dfaf10bfcfa9daaef39eff82c4d38589dbd778bcd2d4d1a32f9b17e4490ac9209a8859af058c7e03922979c792750924503e0743a3d85a28352c16773f11cafb30cf4b5b0b941f8fb8d7349f8ef7e38411a1ecb55091a70000000a511138d8f42a7bd71ee1605697fef06d479e87ca6ecce0caa9d007a6cc58787f2c3402b8398dfcc06ba95cf5b1fba97820e94bce6665cb33266facc579efcc6d184a518b1acaf273fa39968eedf0c13672b5dc770cce0213f32916840fbe72cb67a6c61f8fc06302159e8b85252fc905109bd22c4dfecbf6",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherOutputLength"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000f0000000c672e82f3d85d61b55c92ff2196e6d0d5a8b8e7493ad6722b7f84abbc1afe83df4468222f0cfeb8f56489e118ccb8e8f2",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 7,
+          "comment": "key LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W8; the signature is a genuine LMOTS_SHAKE_N24_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000010bb66c1ea71a6de3bad4c130c82c595d49e8976e3e0d1042faf7586f52a2217fb6d75e210b101a3dd886b2a548d4193bcd11b28b5d8e2000dcf06e4ddebe8e01ddde68aeaa7517e44f3aca3e6c7c438fda5655507f6f8d8afd926e03e5a367748046748557f195fb00fe33cb426028b94f33405e00e80e1a8020519a01a56d6b2b2b34586102f27563fe7026335f818c3e5cc83fce58c8f94cda6db8491e24d40861ea63962fc64aeddcfb5dc1af864b7e5c7b288791b5146a0310f2d40479f685390a4d2f41ac65425d52a52a60074043935445ab8c318886404a74b2e473b305e9d271aab376e1e60f50d015362aacc67268a0a88e417c9059a3e72f628ef126c7203d495c1d9d3be56d89a4717d89a87fed46a35cf43946992bfaad8321babbf381ef8164653ead22f0d6e75d3efc3d28b92acd2a7a9dc68dbc2eef9a276fccb3f91909ea9cacf62c4c00934cfb73019c709da8a8b6c67eae089c3f22cec7bf372989f040ee51a568f3d76c5c57a2606841419fbad75ddd404b09e454007a4869210bb08bdeda989487c440d1d356479cd1d7695b979ee2d5d0785120c7cd17aaff8bc89c61bdd52d0da2900086fe677049c1c0de34f3fbfd36766c60678a569131654d10cd1c3e4aaf3f4a66a17592883afe428b66420f8298da9296f2a32a957b94b810347b843e26e321aed4ee7c2e0e14c78862537d8c2d94b41696646899d16a0654e03af6485e9030d21c7bb7229867c89813204331afbf146d0c8a5f61209c9f6f4f8743dd105ef710a125b6ef1d77b9cea57deb62e681081804c3b467e47ee1e7368acc0d9f8fdeb7844648635b9a26c34f739258bcd7ad824b9cd852418cb874f897f46ff5b961df278c01e480fc34b2bee7d2e1741337ab50f827313a4d99fd24a470000000fdc44fe06ba383705a9622e1d7a473f84973e5d9ab5d36c8025584c97e24f17f8450a8f6a7ebcc19fc766ece5b73d779a0386262b687ca891be8f0fc0b54f1c24b547a0de191d38502c011ca148287fff1a7c97c84c7af65bfd026b434d28bb9f329baf7b9972c13668500abff82580206c45719dd1238b76d6e622f23162471e8de9cfc041d698da69ae401131f60dcbb41bd9d7e775640208a72271539de250",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherOutputLength"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000001400000010258d08952afbafe759b2df2e8537267a8e829bdf12e974178d9a903c6f36265c04e519a9cbdc9da8",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 8,
+          "comment": "key LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W8; the signature is a genuine LMOTS_SHAKE_N32_W8 signature of leaf 0, whose one-time key in this tree really uses that set (the other output length; RFC 8554 Algorithm 6a step 2c)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000cd6a83a8c8ac7d4d0a27ff4db3bf609a11e988e4e7b88ad655ca9d7f7760f56f864b00cf9e794da683d189f0cff401a98b582a2d5e50ec282e0a2df9c0efd069a30f60c6de9e950ef72cbf510434e3a3fb7884a7afe383e11c8cef1128b13afeb46cea71a1a2065d38601d0753e927b4b092158974c632e42f022691f37ba90ca042768f609edab45dfb70fc260c80e4e28a4fd27cf866ea85af9be32c945af436a608c045d24b7917e25b6265562a3e0160a65c1307acf1db06adcbede0bda7dffd82d10430ce05b705af90cf2c41959b77eb952192061d904ac25a0acba040b0489e5d794d81dc3800ea3c45e2975f8af01eaadc125342144d097fd20ebdd648553909e1b6cff1b919aa8daf4e083b40f4ab354660ba202d2163bc25a51217f2154a14f79b731449877be8b17382942f6d6cd4e87a4ddd6b5967437b2794b6181c45c3d52a294fadaa552c599cb94836ecf8964fb0ad1366ba5fbf39f8bf954b9401176dac0f375df8bd4e2a89380ea227073c27c3db040245d37528cca3fd73f69c14b004152bd309a809d2bcc4b6415a6a17407b7bcb7a10f213fd56b42a5a2ad5e9bc4727d60de8ae8e780ecb241eedc665f441106e347f80c809e1da5dd758c1931eef4c86128e8db8ef1be9917f707db91410431192603bc158a1784e5a4de4e0e66a8c83a58d13f6aa367f56e719f6eeab4f3a0e29981da657f06e39819479a141593ed357fac7c2c591806a10ff9ff602513143c1dc6816e35d80a87577a54f4dbbc6265c2a183e0f5cda9684f5bc15aab3b1d7d2abf3f2c2df14f7542f70201277adce728ad63254020fd4ff781165aab349e70da0839ea33ceb33f8c27c41a51118938d60ec485bf33df4323e205f832579e4c8814e6f769df6e73f329d2ff73c03595f1b4c6a3348c6054c0ebfd6487ba9fd804b3bb74d7a983897c8f730909b66226c2d44e99ebcb31a9cf1fd3a2a7022642aa6bce2d5dad18cb87b448e83efde4ec613b315919679ca8c2e7bd41f66de1e6393d04491d7adb170fe5a0175923bc2c45980b00efb848ecc55d47954539d80d65cd81e67c8d31fd6bc877b1ec5367350089b94c5338b5f3679957df00694c681e5f57b5d739370ae61887c4b889fdd4adcb4878f7779f9f67a29ea64a5b4014b152fcf63cb62121d13b48614c624e56b5b8399df23b11d5526ededeb962cfbb3234aecd4e5b06f0a8278b1206fb4c13f941074f17871e4cc74f287ce031d780497dc5c88709cfff1047f45ad48cc9f5f15442c9fcae3c5b4bef36fcd2d191e8a393fe9b175258d2d9a18fde21281998e2d8dd9bb4800feec16e5f8b14e3c3812153a443537906f11f4cb263d6b45db94366f845451e2370c21b9e6efa10e3f4a51345fcf1b92be8a416a9196d6f06006694b389a3b0113d0b4e875bc73863a7485cc3f3c6d4889811b079ef0b2c0650d06e2236e0a280b0a5ef04586fe7fb807c0c25e0954f6c64a4320df1f9539da2d1f95a60b6b15bb5a2109ba1f672174e58f115916b80ffeb8584a6b394c719e4c80bcc202ff9e2d5bf58e52f94549f7e7355eba3a541b7710000001421ffc8ed3fa7d5a08ae306e6d9ddbaa5e07f561112c5725437d6ff7d6ee47cc6adc870e17517e44148b464ce8951528842a72eb1e9b9cd28cfc476f711abb39450083a9ab18536318eb7a6e31a8ccebf9fcc3d170e30261cfbcc44594b5aa010868ceb0f5cb4d6474bcb22ea99d4a8e92e7fa1944a09db34",
+          "result": "invalid",
+          "flags": [
+            "OtsTypeMismatch",
+            "TypeConfusion",
+            "OtherOutputLength"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000f0000000451b144e3cf8048829137ecf3819e4ee865f08a4eacb94a15dcd7ce5a9d6062119d0cb257a2f12865314f53ef71410498",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 9,
+          "comment": "the key says LMS_SHAKE_M32_H5 but its tree (and T[1]) was computed with SHA-256; the signature is a genuine LMS_SHA256_M32_H5 signature (RFC 8554 Algorithm 6a step 2g)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000000000000000000049f65e09a45887c07174f849e9dee5762d3e851db92323483bf451a70d7bba3359dddca0a6dd8f10556409a8b55190ce5c668e1644ded552bf72a44dd472b527d67ae77f0223c8facb7c9a5a0f3016ac4d3251d7865910e748301c2f91f32387637dc6bedea9f32adbfd3fc6adc3c6916636aee92338f9cb895e8a4a42b60cb9390d3c03f4efbab989a34f100c9a2e278ed27d9298b76758d36c42c2e0edc6cff9e529c52962b07ab6a4238030fefc66430f448dd0f20039303a71e5f729136f65ca237835c0dabece2391e6ebd5b0737ead1200fac40ca502a819f2ee209e08aef8366f4e58314bf7ed3a178368e31bb98e98cf3012dcceadb2430ec1df329bec78229d82ccc7c9ff061b566aa40c66b98955faf23690c7bf6712e8b3a109b9d779ceb1cf3c7c7369b03727c06009c473ee4b2e5bbbf1710e578d78812ea522ef1033c0561725658d29726605b4eb627bb63b95075e471a795b81b2ddd231e7e32e8cc87397dc12defd498d0cff24d7359f953026b0053244599583decbb38bbd48a139d5f071aa20251ef965d6af5ee6bba362fb49a22193a4637566c3b4b0740ef4d7304f8fec83e9dd6b4650fa1d22e10052feb41194c4e0e243e4cac189b96d70c13becf1194c685a7c60c894e72bf71500052be6efe479815445b524ac1958d417127addca004608f195f9f4ee43a14a71126e48736938a60b4eb4f1d3da4d06ca916de24eef91912a3d263ffe8f9e03c19e0793f8146bfe5c988e3559e0f5224d1f6d41dc2bfeee4a1ca26c280a392050c98ad0d16e73ed22f701e94561929b408fe36ef7b34659f7c1fa8e3d621b22564baa7d0a99c612ca83b8cd6e9c93fbc3019cd27e8124e58072d97a8d4d4e02d37738c5124bca28e97f3a71162f1b6e45b7c02379704b89629d4c2a15c9fbc7a4c919eeac66cc7be6e9b6f0d49b8eb61fbd6d0735b753f74683118f0a239c57d60e940144242e9c82a31f7bbb6ef8d637ce33b68513a20df43a5079f73cf19728271452fdfde32902bda8fff21335c1a435d9d9e3367896d1bd49eb8a795e5ca6bfbbbec0bf687552b99dd44ad5f9d3f44daef782445fb59076c607bb0e60f1b902369aff42eeebe3e1f072556ed8b7179e3a9233a591aa80c94ec75497b686a2b8a797518589da7205f5b5a22fe67b25257d095d552823bacff0dc63734a3a9dcb7b6cd55f41019514cfacca55950a8f481fd7de6d4d5e8796c62094b93e825af8285aefbee977629e1b9c279b80cc6845c708d7c9ce9cfb3b96f276fe4027a72cdabaee5bea7d77da6a644317b7d40277ba0675d06dde8c8526896672063b972058b05069a301cb4760c25a5f5c002ac67310bb1ff170c60d090e263e5812d5b212529be378738229b64d9ad35a8f7f0faa89d69585c50e0a2f96f1b407bebf00f86d5633e5cf9699b9bb1342cce025a5650a6d67a9959a2c7309286614b8fd13f0bb8400f2dc46a1894a067de135c64a2e0e440f93faf2a8a621dbb4edb90c5e546fef19082b0305f4db576de10ce90d2866ae81cd6c3143904f5686cdfd0ecc024e21f6123728ff462fc1900000005e6b106ecf83f1323763f574e4c065d04e419a301b2ade41fefbfc20d7f94a6c02ca9c283388d51c9c056900d0c9797ce7ba77ace5e8e741fc80ae45665aaec7fb62d08fac0d9f23c403dddb644d4f792f1bf52cb42fdfcffe4204a0d6d3b2ccb27e613ba8023a8d8648f2c9f3669012b08812767925c3147900234e84520524c4e2504f7a13363f0c92d127c5db670bcfbb9bba9dd64c2243b9a4effa09743a2",
+          "result": "invalid",
+          "flags": [
+            "LmsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "00000001000000050000000cee273a986f0153b7814d66e5e7ad0045e45f9bdc74e4491270dd7434533cda90d87d22436c98e97b286aee1e4c6177d8",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 10,
+          "comment": "the key says LMS_SHA256_M32_H5 but its tree (and T[1]) was computed with SHAKE256/256; the signature is a genuine LMS_SHAKE_M32_H5 signature (RFC 8554 Algorithm 6a step 2g)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000cf5c167b4a6d7a914faaa6fcfc66888267c12ea0a69365e9f8a6145fbd0dbed1b338800d1db869362bd0179a64bd8ce9988fcbaa7234ce0ae0c138cafb14e60d68270fc9b59f7472255dd5fc850933d5d163d0d4a7c5e33367b67ee635d00c2272895c5c89029aed45185e5f1107b7bab0f5f3ec3813ab12574350d9fe26ea90126fe4d6e94e3df15e08bc59a40d0977e87fc0a067c5f83e6076daf788ceb7266acd60b8410d467284d08c32709945f24853dab10ed1c5e46269bf752a40da05f3654f301b976d626b35fac2aaa945702390464e5f844ac26cbc1187e501d2016697f70408b5e8b19aa3af584052f0b02db2831df93d1d6075e796049229f4936fe35c50d050e629ce1781f9d86b53d83b30ebdae79e40d60f85ed1a6a47073dce88fb9aaf69ac32aeefd72fff851575b3c6b4e5a913cc2804ba4bb4be9df5a55cef74fd8c0f6f4c952db1ac56e7e994f91321efff2556889ed68b52ed42d5acaea8283154c47c353ebf315be655ad754420878849c38393d28c37f272548009bf7f9949f49e759fca97309128c13a31968347b5430837804cb82f8d0d889c98a71dfc8fcef77be6ebcc06de45fafef9ebd53b0d881c99d6ce65f65478197e3989a20e5fb6ffcbd57d8073d521faac06bd7342a38802a3bff91420456c56ab5d4bb0f4f0c3354a19683ada85a50e3029eab95e40ee910948aac61b409dbfe6850206f41d5f66aa03dcbcfd18f5be9eccdf28062be170c563a5d7f37be19b55f68f5c044eb4047d777ccbd44ca0f76b90599e54b52c56a7aeb9e98d7eac150612538c13ca511f2367e4935ed54f6d30fe939e485dc84d3d568f0c8cffcfeed0250746de9490db4212e7701f01c6e748aa1abb4d7523b4b1347a44e107f9f332386f15aa524e00407e612a75913f19e80f49ce66cd6f6653b5a155c5f8b0c5a4c8606430e52698f67fdfdb356fd2a160e86e045320ce5e8229eff51bcc87df1ecc73cd7e566405c65847af873984214b7617dafea4cc7304eb0262315eb900deccaaba9449475f938b29c1d4bf42127484e67421cdb0c4708e8a71df9dc481e513fbff96ba671e6217b31db6471662c564e56fc44b125814154e56925261302d9f31f87fac98e407a9de2ca0fd8d100599643308a555a09776d859fbffcece2cf80bad8a42b8d9a04e496201a6f9011fff343a8d91f003bb821678b83b1a383679c3a04c6d0320c4623638d9280f8d69f8f28cbaa15e7b2ac26a7885cecd4a5ade1b7f3d3643ed6c489988e118e18b71b5dd3e36573c34a977b94c5c7eb828e18e2234018829ea23fa5b4cef831d3a484524feaca75ad7b61e5be313ee22f2c140bdbf7eb8d231da0179f97de3e9dba2ac21dea464bb5fd39c4d1363fab839ecfbd9b800a0367c2daee3be4afa4a6cfd0ff233aa877f7ebd40144c606999e4bf375a2655f775f8cd3007f5ca27addcedc5ddf9e53e9b07ddf78e47dd7a9a5dfd776239cfbbed3ff5e29aee3afdaa87b873f33c221ab6bbab07bdef5ddeeeee3b0a9d0ddcd19697ca73acfe6a48d2f8a896f9f775a5206202d8c1adc59da67a7b6440000000fe649ce3b7a3938154671caab21baf93b4fe18ff7446310dd7b1a623fd244018a050815920de07b52e74d492612dfff3b0b12242d6c748dcf929c7136a704d1f453a0ee6bcf32de3585644f470886e16dd04b432cb104875a78ec4c4f2d14c0517e8388b39fe84b5f3f50fc4853c23a3339b7550dfef74dce341a6a1b6160e45b981dadc949d316d9bc94520edffe14fbf42edf9705d6307c68a29ac7ea3ba859",
+          "result": "invalid",
+          "flags": [
+            "LmsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "00000001000000140000000898a2e52bbcbc571c5e135651b6a310ed168f68e174f1dcfd38c23a32c11c5900fa45d4651ed6dfc2",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 11,
+          "comment": "the key says LMS_SHAKE_M24_H5 but its tree (and T[1]) was computed with SHA-256/192; the signature is a genuine LMS_SHA256_M24_H5 signature (RFC 8554 Algorithm 6a step 2g)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000000000000000000081c49b3aeaae2422edc7bdfcc32fe44d7217e2e67d72ce5e9d62f56813a6857fc68d39e46594a6e800465bb6a62441b8e0fed7e65f585ce3354dbd65853b4ceaf4eec2078307ad9aa5875af9d65eaa0f2eb9a2cbfe7cb97ef11c39d67e7e2a7fc4b2fc9127e299a64f8acdb4a654a31a99fb601b516a0bd98d01257efa5fc99a1a7758cec9affe70a37b42d81bcfc250d9fbf929a4fd5c8b445483a52cc3254f511345860816e1ce958568eee984e8c4bb96a104dfa3ded56f5f1ad4eead18fcd5e1992aaae07598d3b36bab2184e375d96df45891c8aea2bd8e524204f715ebad2841973a9e5a2571adbabfd6b15c22553b520b381d56be6e81c4b6e12110208a480fedd81a814262f442d42794c8fbb6e7b083bb894539aad89e38d8767b49b954f94745f320635c6cbf5b39162601a23f5f114796a97687942ba3154bf999cfb3a42e14bbe46cae74c38b7a3264b51bb770b463cc0d044026f7d584bdcf818a74edf49d3f9a00df05ada99519b27e6ec83b61c022c055a2ba20fd3d4a8266c4e85de2e9b7b48381fee2ec018e1a50d715bfd79b1d67cf3e4dbfc9e66f38153c8839cfcea7419c3ae9c593ac2825c431bac2fcd63241bea583120f2ef946c98e9707697ae375e821047475a88085f37371178f6b6a19434e06359793b33450d3e77f836944b7390aca6f4c655342346511a03d767b944e6ab3b5322f10fa1a98eab9bca61d8ea1061f706e12b04869d1689a057b6ddf0c54340a3fb013245a6ca8a0595ff1b8017dd39266502c95008ba7c1a440718a88410926b997cb2d7b57b378da24e9b95c6a87902163ed5a7af234495d359437a209b258241987ffc42a34dee4eb92241e96e9e0efd817c8447d32a95e1f27f52fb6de312ee644802fa66838ab6e9d55bd60000000a470015d75aa288f859d4ab0c70dfd99465c04cea8f6b87b4b73a30b07fc47343742b35092c4ba369e7c9e71a3595297a4c296e100852dcaf914d1d102ea86f63f265535fb4b1740b8fc170c142a6d7352edc9fb64b30a033f4be66029fe3476840dc165d1a93a8f28e9227100becef903e07237d5376eb08",
+          "result": "invalid",
+          "flags": [
+            "LmsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000a00000010dd4bda49705a4aa3d61572105340a5781ca8dca2446a1a13fb0e847d20a08b258546b18f5ecf3da7",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 12,
+          "comment": "the key says LMS_SHA256_M24_H5 but its tree (and T[1]) was computed with SHAKE256/192; the signature is a genuine LMS_SHAKE_M24_H5 signature (RFC 8554 Algorithm 6a step 2g)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000010aaa9acd7eea40b0e9cde007e81d61273a74db9eaf1e92e97401f6907339e475087330649a8a1a006ff341cbf33c999becdff95df28f10991689d481851dfdd2dc794adbb4ffb6ed88642ff615725e18a309424239447fbc93be192554231b56ef9deb93550e204d03e0563c8741a3be175fa69c64ecb0691a1b2f33c5676ae20b4479344ebbc9d46e7ade4b551c57c302c5bd14a255e0d1854f703b0cfde268d398d5912fde1453a0e5ce586ca36bfb230c52a0cc8b80d54ee2374ad626e01068183ed0b0aa7668eae33217c26ea3f8018dbce138f1a97306eea37df0eeed705db381e9a00170b16b57fa4b8b05fd1f85159abb797cf72d5b18eeb1fc823475f61e9ee3e647b45da3a04d75bf0b8851b3b3dfc57af977b7f07e99b8f919cab6557ec07e604be533efd1ab64dbe66cf8256c5025308ca792e44f027d4003419634da5dde26bb6a56eca018564ec9dbbcbd7c8ad9611af2181c22f4ba1480558616041e74b38c4437196665e438bd697f1bada2b87208e8ff4358a29794d75640b2520a6eef43acbc1032fc160667d3727040aa1f62d1ff9cdc5bd155237b755843bc047dfa103c99a9215b45e3c7869e5daa155410075f2c919a1c6787b049174f2a321fa6160cd7a4baa71591f9b71feb90e182c0c88baa8e0be340aaa8379517170090237e73c6c753b5d1e0c158f30b2983abf3de0a8c1c62606a2f9d88977f8dd2f5f27fc75630190464af57a0a7afd5fd3ba9419be92a21f0a3f8f276044f0b5a0cb0ad15e8b4fa757c14c4cc356e61401e85dbeee554dc7fcfb004ef4e549763cca44e801e2822dc3b49a551a4113d9085db9d2b96683f0606d150f114d1e47a3af5a7d1a5f25860d6ea76e27633698b2d4d7d0bc76e8e845d7c018144cda2dba229c31411b00000014d62b02fa6eae075e609dc2b30b949fc0e6db62fd5cf57ae76ca4454630a96f35e22faa2f745a62794c027df6d864dc1f965fe91a476ea6df831a86a36ffd8645936f0f9ae4b5ec829b9b971f094576c8d4cbbda3fc10478e2c1d81f56927ffde4e37d75f828d9a7eec05d73a6a7e0c2145dd4512c779f0da",
+          "result": "invalid",
+          "flags": [
+            "LmsTypeMismatch",
+            "TypeConfusion",
+            "OtherHashFunction"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000a0000000821d3085797acb2c51fabc1b48f226392e88c93f37021bfec3812d155d0a01091cebe29f9ceae9ce6",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 13,
+          "comment": "every hash of the key and of the signature computed with SHA-256 with the FIRST 64 bits omitted (the wrong end); the typecodes say LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W8 (RFC 9858 2.1)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000008627d0cb197e9582f18943d852cf81a8777db70e71d278845276b9ce5c4fb7a302abfef78c6dbaa16e7b9d714f5bf03e3ae4bd1d16eca32ebb1a0f8a19dce787e5ef29e1be40273bf86e251f6241a144bebda218debc79d102d3fd96ae1b023357a2795acf715d604024495710913038f7d1b15b01db51ea7a5259b88e434cd18c0d54fb7c8464437a8a04e06766e797a6aa018d61cbd7718d01780c382302c9cdc5042e5a050823e49f5fe72e3e6340e0cbb99baba630f16a8a532e590d54f86d745425f49a454d8532696e1fcb8a0a64a1e05a4a7f6667fe0b22e88a23d13e82c61b3bde93f388e3f9b1569a421fae71eca1ee1f7a9da8e823a2adbb922b46a55f05b0f2f2b4f0ba5ab3bf9e950ccce7e1a8646d047852dc660ae4f6ef53bc5bb4a4329d5b7e2d4f8ca3ee3fb42a3d84f9f6094c02b30edaef0d8d3e08a7537ac47811d819a794b1e14c80feacbe2538351fb0c2e2258810b48c0f2c973e4a6ecefd4d5163f0ce13b4f3bb148497a9b04461a22c4a00e53e10b8026b0e91ffa03efae07dddfc447d5aecf6c90f1bd6069c3b7d3c403fe109381cfc90493e4f8202ef8289ba2fce7e5548db762f45580efe769df6639b0edd4f634b084fbcba547d6d7299469984205c8bc9add8f5a85983dc4c527dd16f1014d46ba80f6684fcd9ccf1f66e44cb01c7ea7ef0319ae15799fb38a4686089aff1f3a991479bba6f12e8bee0c3c284dbce836fdeab7d59c7b746b198a27b7007c67ce1e45e5609aa53bd91d9b8a830ac7bfa42d39668c797931025a3541ba74ecdea96dbe209ef747961913ff3c2c69040ac40390fe1758f869c6e57a3ca0d0f011dcd038415a1391a6e4c2d92321354c821161c706b1b9744873ed1571b7c90f73207e179f562c4dc93d8222579b610000000ac350b48c4cd1ffbcc654c203b69975ec57500ce08046e6c206d47c8cd46c392ddf8698e6bc5bb9b747cde9fbabfc536364a4c77604db711afdda3282cbcb2a93c07cc8ee194696e68f62fdcaceb7d974079f723c6c784d06c339ae1bb445ce6ed6ed6c00220a9330f1ff50460576a98841c7d8f0a895a856",
+          "result": "invalid",
+          "flags": [
+            "WrongHashImplementation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000a00000008554f89a64d3e1542edc7b09e1422d22dd37a2126b4a3e3c832c532f7ffce5cd18a8d88c557d36420",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 14,
+          "comment": "every hash of the key and of the signature computed with SHA-224 truncated to 192 bits (another initial value); the typecodes say LMS_SHA256_M24_H5 / LMOTS_SHA256_N24_W8 (RFC 9858 2.1)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000008b9e8a1431af7a1097884537313384f359e8b087f3fb4db4858fdcb7ed282823de57d06d23d970c2bbdbbf1dd0f8c2f3663250a8fa570838caa250f5b871529f13b1bef4487b5526408b68cafe6488bad1d00231bc500acef0bdf699884afb9ffde3deb1221fb7a97f489d97094f2bf9d7e95b2b309e2be6325bd23349303e097c2102059bbf868a0b294788277a334feed2cade773df1745cc49059a50b9e751b0a53d5bef0c2ad6321d16ce4500049b474962b26cc0a8390a60bf437c18ef5c82a09c2555b05e561344002f53f743e8bbb8bbf893ea6c39b67efaf5377ee33da0a902b830fc098ea696d663746312c353b11e841e68d2561852ccc577af32071ed731aa5f2d1f5acc2bfbffe0acd1ccda32886d58eaa1cfa7eaa12d9c77e43080a4b21a6a834daa8a1620d9546ad3a500585e5716441579298a681e99addba2447d3241d21384e87c053aa5a071347aba9a8ef47b0482b3b6f34fa8e3bff083747f8b1c7d9a2358a1093d61fd6353338a206eccaa0e744329bd77903962b03f58f04ceb73ea251a0fc07dc0898b42c8d305277e68297995e02355bf742daf96a8787a37011aa7ec38f401827b89d1341c48ec912b4cae740d3f657b55af4bf1b97f5b78da72b7281e75f54d2359444c8106ba74fe86a175faf1883cd967672b51130cda568bd44b3d655c8fb756bc58cb5adf211407a2bfdbee675100762352898a4f65f31824bf13a4f4dec7bfdb688c43fd96b334951d4cadac7edbc080e0804e7020cab6b00444201ff963f615bd353ba633c8bca3557dc4840c0a062be6133168bbbd175d0e72d5600aab01eb511ed16ccb0db936491fd7d2b9998e99ee2d6e859a96d2141bf1cee65ff89f98a9619a7c6e7c1ae5cf9f76e0c1b1390f10bcfd87c1d40749a30000000a2d3065b2b403023b8178b376205a6ebaf88b6e685c53e01abc521d66c4881c4d843da53d01e250c4b4fe5363ec89933355740c74d03b6e34869fd3b76277ccfc0719cc45e7ae60c7630bebb9774cd2c9c1983be31b4abc4b1cca33a4130081888051a895a9efd44bc93ccb51759cdac2f2c7895edca1d531",
+          "result": "invalid",
+          "flags": [
+            "WrongHashImplementation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000f0000000cc6bec0e48549bad50b146d8e799212028ec73c37e442f72e8c8e77c0f69bc909f3a43d7f1a17c23e744bb0cf7983a008",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 15,
+          "comment": "every hash of the key and of the signature computed with SHAKE128 with a 256-bit output; the typecodes say LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W8 (RFC 9858 2.2 and 8.1)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000c5fab9f7202fdda6b054ac1cfefc6415e87289ca87b66199e3cf357431fa265b29da01067bd0f4ad5eceee7b066208be38f3605a9b9012d818f8c6dc4b8934da6882368a43b758cdd986a0fbdd626dbf8bee4389265512d67bbc9c14f4066d60a1e2dd14bd783c444770999c795afe18a7a287f6eb9b8f64ef52c8e5b6f4ee3cf59e2db9306468b9fee755a6b1207e8307cb018aafecd7343cfd8cb1632e434f615f829b708bb2e5556f59e2c666281782631d4a8dd1daa859ed6f0d7f7d92d7799ea2a24958795c62be76ed4a815cfcdf0bd727f7a8e1bf63bcc84042fc734db29a6d81eb84a91c0de5e0a567c645a16ad9d218fd49206301e3d80e55ba23695ebb4af16820fd23bf1cf40cdee4541de8a0d976a042892866cffd0f34b17846445d7acc8e12773b21ddeed6382d9ccf11c29ffa48b186b8189bbc41c61d4c9698aa02e776c5446cac93f600a5bf157a3ad0d215532f74bf22e27c4459d32f854e4c831aaa8f74d5108e9e143ebcc1f8894ee0b12e78e23ad7127eec05bea23400b372b80f0db14d40541d2c17e8a76680b786d654facb97aa947c6bfea01d624ff5b8b409471cb61b97c8e8c13f65db2ab2fe42e572f052fd4d35ba7057b1e0df9a2c6815b205fdf93f1ffe445623289b091e6880b65defb952051f96fb5ca9cb4b3354c4af934f227dee206c39a5fed0be0adcf9003697b263ea1f8731167d128eb4c2d2ef5dfd596439a8631706b10a2f9657a212cec493acbb59a91ae5476c8324216c971b5c79bbe52bc9318e6ffa020d17113e36f7b6ee8ac3c9d750f7a4b24bf8e71a0360f56c57f129e4c83a7f00aa7592e0da272fa0851c90871787ab1f521a6a8fbe785e63aaf85bbfdd6fba4657a35cc1457c85da06ec7fb29e93e4a367310be1b27f791c2b78a9bc653255d8c606a6da5d55f0e778e11e4f50e8e2234b611f3732ca075f2e43d898d1da2ba6021b88f02a0ce2d18bf11fba3aacdad969b48f91cd150d7b117523f9589856b87d73e89e894f52d92bb1e7198dba0763e6a51a3cb58a9a7a321fc28c9b203e8103e9951c03c2829eece8f2ea71618866b2c885c0d4b9a9599d28f4ed421a7e3294bc3e9936992c10026e0e3555dfea666b6b88989d8abdffac278cd3a4f0b099d2f5001f0d04e685ae5ca7da45777c567693f1df2eec09166c1b2dfe6e52344851be5fc325c1cb8aaecf71cf9c33fbeb5fa22993042c9f6780940b59b3f67908691b76d336bb397d7d62af51bd55f6c0e571e5a4922221749b518d5ea4f7bdc17f44fff145a568db95026e5708687c803c035bdbffbb2029665bc50ca80a1c7d849635b09b4d5e25976ffe203407737993e0a493f7c7db3b117299976df40f3819664a3959d676d572db36fcd9dd96214fe04ac4107389b1e7b9996236b727c0d191f76ea4cb8f6245db3ae4e3dd1b83d78bbd25cbdcdede8d65b145e1b295ed181c59c39739fa03e444ca8a4ca4f53ee32004b9a4d1452e24fdbabc2b2090a100edbe9c0345e1365c6c6642a629983b8b44616e7ddfe7545583ba6c64c0671fc8b30ff6734a568ceb708df03c55e0000000f6f9c50bd239f0aaa2df4d5e8732c6aee34d94c610b162023e42cca695ad9ba5749517f6810bd173a83b01b7b50d6f2f2acd03d8264fce92ccdb3b085d13a833c510dc24ef0cf9a9a080f50b285d0c7537c5ab1fe6f7258e98b8e3e25295ab5288676604d08fd9930749d1852f12ef3919336bc9250c3792b99c611fc4a44dc02f276137a69a4d1974eba4106db8c1be54a9ff6735b592cb9d2c074825452aa71",
+          "result": "invalid",
+          "flags": [
+            "WrongHashImplementation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000001400000010f3d1226383151db0d331d0c7e6b5b7778db6854dec5aaf8eb130aaebafc9b1a8cb3462013a34a7dc",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 16,
+          "comment": "every hash of the key and of the signature computed with SHAKE128 with a 192-bit output; the typecodes say LMS_SHAKE_M24_H5 / LMOTS_SHAKE_N24_W8 (RFC 9858 2.3 and 8.1)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000001063b1954661c6ee4912ea7c0d5c02c238ab896dc8c614cbbf361a20a7ad59b10bb97afb9de6ca6524ec4e393f5d28828ae31921d3a666f48f6689056430ba9bfb10a2526dc3294d57f275ec096e58b3192d4576098583f845c25f5e49859b0401570fb2b17ca9e21075932db41fa35df654b759a96e54b9d55fa9c4de1c5c7f928552d3930480b6075d36c3e0a9a0770348ff045867b75d42c145324980e27e918b95cb1a28b7e0fb41f80e3672e55f09f201f2ea7e57615f26dc8751f6a866cc3f430b6b714baa10d0cd48a4293bb92efe34a2ca30c15879aa30d05bd58250643252118a5779048378a738b4d686306c67a5f33bdca4790d909b1ba60686b2ec18ed95baac2e51c14d858e661cfb504933ba9fe6f8405bcf2dc91e24738bfdcc023eea29c898ffa5ede196a0e7e0e6f6108cfbe3b519b8833d3f33103392175305e0606e02fbb76ab9021db9975b5362119df20afae34e9d8cf990df18191b60b16bec831ada42c4fa690d718ff78b55a846f28a2c661cf765232f68d7a7fe359df7e8e315780dec1d39308d158756e8554510a82bd49007d5e95f35cab78016d0680af58d456368482e0a58852f1d47dac6363c8164dc90bfd6bf0c9acc0cdb40e2afbf18646f022e3ca7347ceb7f60824f5b1b39ba420e3c4a43cbdc7587283ced46deb4f89b01ffdd11eb3d6fff033725e5957c61ec646dc05491920f6f0ed5a8454ba9ba4f2510b636a6e801a9b74dda615bf05eba8585490919a1bf0f28616099659c8321d5b8503980bc42c156b6f7ed31c2c0e8756d561007d3bb1da840f1b3ba4d79f8d7d864b369fb5a5b39835b8418776f90132cdbbbaee655555ad6e98a3bfe41fa53edac83f806bd0f4ac8dcef3a9185a68dee24d4a8bc0480f5f4b20c490bb1e15f00000014d25edd209fd72b25373881631785c1d93d1a360546696616f548087c13a85d2f3685db8a297568c2265fdcf2d09bf5c49e52b06176a9c75efcf8ae48ca9f1760ad67e602d0fd72f11c20cf31755fb93c9865b96ff9b6649e3058f42ec130d0528d104d17dd0faa75dacf412122215cb4a8dc8a7eb971541a",
+          "result": "invalid",
+          "flags": [
+            "WrongHashImplementation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000f0000000c19cf08f6feacca5921382a09254c3e08bd0f6563f16d9efcb48a2363b816f92b8c80ddb47cab233f10c961f907f06afe",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 17,
+          "comment": "every hash of the key and of the signature computed with SHA3-256 (the fixed-length sibling); the typecodes say LMS_SHAKE_M32_H5 / LMOTS_SHAKE_N32_W8 (RFC 9858 2.2)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000c7a4df5130d45f457c7200a36628436802d14c34d00a48e28ae3e14826421d8ff1d52f18408a937a03958327423746ed18257f2d6686bc246c3878409b4fbca7677d89dd6e93c991043841e40f615ecb15f9cf351d12223de9c8de79a0d394bc5e83dd2842e18983cd5fa7e1be1ef1a5122b134853a49386bc79089aad25d1853ed96dac1628f617ce946409659299b8443d802d62d7e63d86161f6c7c7076ff3e2770db954aeeff516b1e2ab031db7aedca8b8a5818c325e29237869bb5844a1eef7d7536b5e02ee83aaaa793a37162cc29a934a938f5a63117831ac8dc239ee610717d2ca590b5e200a144e6a84f963e2d8fe0accb5d59074413c5e3091840d7d4ef88bfdce8010f6d26cb6c911b3242b89511e0517b75c43df7e033149f8ec70578ffb5146963f8445ec7b77385f732cc3ddb8ea241546265b32cd35d242418d8ba49b71a9a61dc11043b183a0456303693e2d4e7c7c4e90e8052fef8efbc1fc8bdae9c324b5a1d74553afbde6cd9e64c62d6850d2bac66a4d80141a1f34cc529b397736fe52754b2e364870957219b6669352644c49f6f40a707ed15a35d5ac10c6510b2cb992775684a9edde870d56c26387f664e387c13b0ea403c0e435cbe285a06cd168b327afa7cc4b63fc2e8d23a63a64deb929b726269a872ba0d17cf8d3ebcaae6da7d26fcc58c0d36356c50182339a05fd595544a71cc2ed6230ab507350268b34cb698706b09e4e969fe273526a8795c9980672836581e79959e13ed694ecd72e8f7ad4bc3eb7ebc4a2b763a3455e51cbdfc0ad91df7ac195743a94a6186a454c0ed9731a9e63d5e436a448f14ad0c36e88000cbe5f9153944b76edb1e1a82b2121751ad7c7ad85585152b220e8fe000e93a681f0062a2bbe3ff140128c32188a162e4d0ff6e24a3a8373b320dfa4a3a6a2086744e106727135c2a54a87494b02d32fc30231248420d4ce768b99b46c7959d2980cb1af0cd7da020232c9fa1aacf02689a374e91ff864f230d668e22ed9e8f12871748ea2ca5356c22ef0af7f996301f79fe87eba2f281bb54b514fa5100e72100dce4c59807fe4c72e11fb7db3540fcb3d7fde3a5896de8155c347b328907560657a6da3547bc43c489f8d28a67725959e57284e29ed5f26efb9ae2ce6345267f393ca7de21fce5ab43817d0cdd65f1babc5be02d5a1b222b57b0e0b4f52a18fa6f3034573d1e54dfe527b9a41b8c028a633a288f81268555aea82603004134cc377b1be506df7190cafda250052584a1e40234295ea9cdde2b7edc1badaeeb8353d303d279d221359acd08821be1bcb2e3a07558618ffbd455776ad8c6c4c0f87c4e16208d167624fff4b82d0e516460d28a6d5bef79bba5ab55307f97e247d16b85a9baa958073dc9426924cf3b33ad4cddb367219226c4e2b8816ce14bfbcc04d724884c2b87c2030e9a1c6b7f50582c33e5345324f78315e4437b0352c20fbd0d8c7a704a4e672ce10a130d1fd481020c30cb1ab5092572c743ce57bf0a62e27010e4d1e2edea0be285725ba765b4fd940c7dd1af357626253610a64525e37314eac19ff0000000f0ca12d35c1a4154a3691f16e4c7a56f85aa5ae868877bbc83150e1814d7b8535232a886b7ab8ea760027c94fb60fae22d879ae28387dbe60ef21a20b10c745c3ca9fc7a89a3a724ca94eba9514e5a6674ea5163f982938633c84b4325f3954d5da59feb533aeec04a700c1616fc540f848becbd57ea461056cd18b3a2a2fe1e2ff8059b424696aff51854a4dcd0a6fe273c1de6aff32240fc7d2f96cc19f43d9",
+          "result": "invalid",
+          "flags": [
+            "WrongHashImplementation"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000a0000000874b613b2e2957c5712ac8d4fdbc525648e47e31c8c2ad050b9c98120b73813a23a71de76371d66c6",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 18,
+          "comment": "Q taken from untruncated SHA-256 and the checksum computed over all 32 bytes (RFC 9858 2.1; RFC 8554 Algorithm 4b step 3: Q has n = 24 bytes)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000875b9d24f24ed1de77ae4eefdc2c96dda8def160ea0ca2d25c4131b87b8d38cd60bf61e69788e7676bee5297fe7a3b79561ae645339a289c204bf075e154ea2273bb4ffdac68c8f8c7f2ceb59703b6783d819a935b0af88ab9149d13bd7926f30214a9bae606cd1ecfca604294badcb2ac014f57708eebc13d892eb2e2f564bf2a1fed67b20671a1702a60be756817b5689bf9385456e2624cc6b2c14cd755394ac0011d6c4c2a1ce76100ee7311bfdd16e68929582f2d129b8f289b8c6e4a0cc96a094116bac0c02cf735f94861b1015324db800fce9913a9126b5e91cedcbc865631b94db47966bbb6ca93713d680c5437fd48a8443b1796d67faffef2301e0345813e8c22e7ea8c8891debba15fd1bf5faacd55fd292b9388f92f483958bea4149103c0923f1d5e2d706ceed8b48643b415bc7203d73fc9dfb48d515e42e0d6c46319c6c1295b8e71df2f23d2f352436d3363cf793e19aadae49a6fdd9a114de8b09d8da688c08c782d9fd52cae6026b0043a0fb8ce9820d0795d7379477cf305b1d3f7dc9c94c92a305a7d2e3963b70186f244a4ceed5059de20b212e609dbdc33b7e0809fd0d6d7d8058ef868b2f90c3ca5f02e1fe1d0b43d4c0d8cc50f0b5b517fd1a7055c9edb31197b67151c8897d00aca1387c8d99becae793f5e219cdc48942bdc5ad108b483c0794f56e7f2169b42c0d9f2e63bdac62e488ef9c8781b2136a2ec7303b19b837a60044ec4f4a100f0dc41557e7c03267d3e0bd2683f8105be060f2a0800290d0d1941ab0aca94f071706592b393c3384a21a09df2010489eb485512372d8004f23316228f862570f39648615981c2a222b108407e7a6e6d9d8b2d2f88a0623f56c1c7c453a1b909ebbc1a94627a36e067d1b4b770f87bff84e3c60addc0000000a16f36702df772340c2c5a5af1aded7dfe7daa75542462f2d6401f42f534cdd3474038c0f3ef8c18c5342728dd9b2568500db3dc2fadc4f303587cb832e7c8938ab23f237513935f84a95951ef814ab611ddb134bb3977ebbd8530ef5a9c601c9c96ded8b03bd8be7401c6d572300f1b8bfabc8b5502971c9",
+          "result": "invalid",
+          "flags": [
+            "UntruncatedDigest"
+          ]
+        },
+        {
+          "tcId": 19,
+          "comment": "Q taken from untruncated SHA-256 and the two checksum coefficients read from bytes 24 and 25 of Q (RFC 9858 2.1; RFC 8554 Algorithm 4b step 3: Q has n = 24 bytes)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000010000000824c07f9d7bc9934c085a9553fc4addf268ce0c432ad6d0ecb2d8e7163c716d79f29f305f8805ad8516ac42bb2960e3df56ad4dacf14b5872e408d992815cde4da5a99418043c7797a9692f96fbd77818ae221e42eb84b7f659be033298e6b0180b1109ef6d86e2a37f7e8cf70a5b04c03a2f80455cb4bf5506b928c87a74c61324d366d8537150b72c202aba1ca9fed20f9970603be93a64305759d9eff2c994bfa77507bc1f762f9c0321a2c57bf2de8ffe8db48ab73046163da3f434eb4f07dfbfda56360064af6e7cfcd93183ec0b1ca59529dd037b6df6fe0e1f7b73e5b2f88ca78e7188465e4330de61094c40f21e76bb9cf24aa3c45db3d40086d8d22c6c8cb8de40382ea5356609cb28846a5ae116cfc46cfc39d10f26e98626c8d7de3c729b35ea1b56fd82ab7bdba113dc1f43575ca49a1f29252e4d0dbb0cd2d82802308d58f716a88991c4c2d5242f1f110ae4b75a1ed0244a79bbc02dad9f94fc8401f79f2e2d8046a8b1ceab4575ba6ae79ab9358cbf4841901abbca3a4559195eae19e24ca316a87595cb0a0ec9bd3a64d529334992608b48768d1959a8f2a3950825a5152dd9c6eb268231fdb04a8f85cd20d8224d3f764c9b9cb7775c8e1408b0fbc2d7e4a01ebb1f5b4410112b61b1a1ce80d575adec886f56cb59dc6e7addbcf6917bd786617898c46150936b70e721b5cded366b3ab684a0b566189f777c4b907d448ee4ad7d5d5fc325dead2f5262d1bc9105a57a4e86422163db8e86e949affae3ea11c262120947a60d96580b7e07550a90b6ad112ef7c1d17fecb47f3cdc841d86dba6e284424b4ce8dc1b380464704d05b106a11bae888505b0dda05e3fb17adf5a2d97176625e6f284e68b94c30ff1f89e4bd6879504633ab7907268365f7c2ab5b10000000a691f1815640904f35b71bbfcc6671e0bf77ff9f170a842a96401f42f534cdd3474038c0f3ef8c18c5342728dd9b2568500db3dc2fadc4f303587cb832e7c8938ab23f237513935f84a95951ef814ab611ddb134bb3977ebbd8530ef5a9c601c9c96ded8b03bd8be7401c6d572300f1b8bfabc8b5502971c9",
+          "result": "invalid",
+          "flags": [
+            "UntruncatedDigest"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000001400000010f313aece5cad04892274d488e5f5dd04c3d7035b9d4fd9bc4bc9d4bee35a92287d9279ace46ebc69",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 20,
+          "comment": "Q taken from SHAKE256 with a 256-bit output and the checksum computed over all 32 bytes (RFC 9858 2.3; RFC 8554 Algorithm 4b step 3: Q has n = 24 bytes)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000010f1f78c09f0438229c41f7cd52084c39bed55cebba29fcf0ad58dd8839b1634815f012309ee1fcaddd601ea829135ded3b7215ca592d61d62c3dadaf2fb0e7581b8362ee1daaed62af2797b498edc745e93f0240c6b56a52f03d8b555d0c5896ebda59c2d8d761339a448a666c80c3920be9a7d7ca5d0324fdfd72144a9d4046635f1d631c609ee713760631ef71767c2d56df3a2e22d3a5286d26e99ed9b20851d0d02650d62ddf57e22709b75a57758c3bc045ab5185b077b9b9536b86d18c45d1dafcc0cce623805d26629d8214c0f7d62f27ca5021b4d28a0333046f97590795d91fa0968fc0fe6d71c33eefd292d7e12738592d22209aa40ab216486649d5bd021ef1979968fe355108d1248bcf60e2548d393060b72ce27741dcf204b41bd02a20aabe4857a4a7658557275d2618f143cd98e251dbe968a9c6069066a42aada290286bf33b045cec8c28ec7b82606a60c25355c9d65922d4c96dc48e7d7d88d8c6c612b1317eeb88e0159b3bb46d71d7d410602fdc3cf8ee6297f20e7b2b12b8143b582387bd181efeae30d2bfaa3da7101470b5d294f7516c426936d43957b358f4b79732e198f25cbf15c1a41d830512d43347a22a2c15c9d0eb0968558184b8728722473c290f44aa74f71e6c7472412231016b2ea3070b8584384726175b0457e385453a7ecdff0f167d965020e57c73dedb142766909133d600d5c758d9887cb89137961fce9d3687585697a0b394b951ccd4a2ef51f9ecc09152e66727d1b0f6230d8b1624e55833a99caffb8018f61ec855a4c94b3adb5f836897707d1ce6f772d635c167f788f262108cfd937fd55224e25a2d4a796b2b6a10ffd76df94347c0573912840dcc07d331e96c6702e49d5d61446efeae4a7c08a5eff5f99f7c9b67e2a000000144967f1ce1259b914625ad28564c9829c233f5ca95042991fcea5f2e66fbbe64b3ea4f3f3b5ce35cd48215a618f75b040a0ddb54489842614f872e50e47a9cde309f8a6b5947d05f09f2ee3b40cc12bc5ca9c66987e28b9b766dbcc657629c7f9beea9c91eefe28a479e72757f56434333a55200f88c24f4f",
+          "result": "invalid",
+          "flags": [
+            "UntruncatedDigest"
+          ]
+        },
+        {
+          "tcId": 21,
+          "comment": "Q taken from SHAKE256 with a 256-bit output and the two checksum coefficients read from bytes 24 and 25 of Q (RFC 9858 2.3; RFC 8554 Algorithm 4b step 3: Q has n = 24 bytes)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000100000010bdb242c783b2d64b259cf704c8d5cbf4a2a73868c3434a361754e928d749261b7cb9c2b26f9c72a43eb1df2302230a02e0819227065aab94ad965885aaf45b4dbe4a2fdf308498cee98ef7519f779a5d74fa22986b712e3f1e4bf78eeed842021c6b7bd9f9f2a97780adce942a8419ba761a34ee18d68a717bb5474aaca72aa1caffdbfb38bc695b96db8039ed1b37d0b5963dfaf6aab6f5c338873baf9fb02282d3b459a172c26e9657ccc89f400a78baed5c517750cd9a2e000d35750fbe2aab74ec350af8750474e703a0040142ceae8958003204b3644772a846ce87a357760ce851e485110d5ab728799977df3e7ad587e45c5a8ae0dda949602078a9d443881a27e44696e30e8df6f6e9118a8290791c15960aa560a1fbac9c0a4759a8df9eddf26d8bd305130b119c8456bc1fea15db90aa6fa5184377755a73cf4f2d9cbc09fd301a095f584b1e5cdea9da6a9958d9cb52a815fe101fc6345afd11697dcb09390ef1aba904ecefb3b797da2edb3beb2f666a8e66df2393ef2d73c2fd4da5074f4d007eb568beb83ad4ae71b9165903990ddf9f623d16bfa23789653d8b92561e49a5edb0f6f7fcb19486573e09fcbe0401d56948d526544dc72efc64fd5d1e0b0acf34516c544e368522f801b46a4f50dfda48c07f5c7b07b1d06ca12dbc03de7218225025b3a52966583318dcff5a102ba0a6c855b106312f777b8b933024b6494a23891305429e12a7279b24c7e8b39bc7c7e2b8aa0deb1326dd85f7b2d6cd06c58ab129a2a5f4e7cad5c0c00aeda001b61bf5f405f5de68c0a7462a9403eb50681ffddfbdb6770db2c0b5503d267614c087fe03e888525fbec1451558ca7b9d4e4b46311034dfc476d4cd2cf38144bcb7839ec85beb5ec38ffe1143a2984c8a37f038000000148988f1fe34973eaa26503ab6547fcb2349ac8e84bd4631b8cea5f2e66fbbe64b3ea4f3f3b5ce35cd48215a618f75b040a0ddb54489842614f872e50e47a9cde309f8a6b5947d05f09f2ee3b40cc12bc5ca9c66987e28b9b766dbcc657629c7f9beea9c91eefe28a479e72757f56434333a55200f88c24f4f",
+          "result": "invalid",
+          "flags": [
+            "UntruncatedDigest"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000020000000500000004c49b34cbda7b88cfc2fffaee41b960b6b6cf5288ea3212d5f1c7123855d51be5ce1b0665b55ef8da25682cc9807c20e7",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 22,
+          "comment": "HSS L = 2, H5/W8 at every level, levels using SHA-256, SHAKE256/192 (RFC 8554 Section 6 allows other parameter sets per level; NIST SP 800-208 Section 4 forbids other hash functions when generating; the verifier is not told)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000010000000000000004cbab259d4ffe2c320db15292289056eceae41b1b718cb20a81a49ec6a409e5821c89e1d2ca6d421de6aa7486bf5d608ebf36967ca9daecc3980ed82bb0b4fff53376e697c3511c9b90ec1d8dd100df91ec327a2835373029661b3f697db20b9e6e18bb711dad075913ddfea9f4654507a63ea20e030e678cd581a4df5c62faeb74f81b6ca79e34e3f63277ac432285d1bfa36a4479d030c772d186e241b266125021ac8cbf9b005e46fcc6bdb91823f7e460aa2cc79859b127f3d43fa98df1fb31c7af93046518f6b6d193ae283b300a9d06a7183bf97cb3c9fc307e8229d033993b1c03471df54084fd054272115ec31c714082eaec057740ce5964f777e82942d0ca7b1d6d3d0e7a195bc699f5751b9ac3be63ec73ddd09f35fba8d794058c2a95bcc7dde6f0c7c90d4cfac1de9d617ecd3be8990753549eb490dad3577b49d8fe02aa500048bf0c19d96f6cb865a51f5f26968b46a782a4fed0fac7412741e7279f32f76d9ef303119a90501ba40a82ad8478123260555fc3b58b103865c6385e031721ab345ec3e5569b18a07b644fcd71ad89272371d900816f0f7a31ac17873792c4ab7c9988dc152919598f5c9f47787a4582a7dc6dc9d139b89d9bd0ca19bf85f6d9cdd9d6c41c67fabc5847ae797904944aba1df97a4a47311a14c58f33825371bda9d6093d786bbff66ed12fab414f19c10795414a9af6be44b6765f8e1c2fcdf3327896ef8ff219c7e037147f396ff47db5fe0ec65778e6bb6fb58c5964b8e5c6f8dceb42c05f79f11ae931e86c7a7702abf6e6301fe6f5b9ab7a086c3cec37dc370272ce8dbe88d1e579a279b7f6a24f6bbe9c6416948fa31541a553b173d3f3014f3dc18d1e6cf0d48d65809a6258f70e35874932b1098740b2e967bbf9b1abf82d5a75b727df6bf76ef9078caa0ece3936ef4fc92075295621b93b6a7838e4e33d653a20432d424f85dd149306c46787fcd0fe43cca9343930fa5cda8257633b6851ff9a0d7bcb5d8f4bc9d686144ef3975b0cb3dbb9b626dda07b50b88fbc197866147d702679505fa1e5f8abb9eeb3490aa0961854ae53f2ee873cdfe6c79b7f3628967735dc707e2929fee58af09d982dcdcb9841f21da7229e95a66d82e905f4e4ef4568373cee9eab7affc1830f1e871e345d33f1e2f2a06632db2a3f8d4c3e752a30f6bd12d16465505052a44c550349ebdc720feaa4de0d396727ea59ade698397532a0f6af76d124b76cd4f1444cb488d6c15f5d35a588f914cc7f30bce04affc2610788d088b410aa17945d2297623c10c303b84e4b729eb643ac04d6459a0ea0619cfd8a5e4bb139e83f9a9710d6e701d73d6afc6ee9ef9b54ba5d89bc26fa7c07ed8038c1ce0e6343d841bb5ea5e4893fd8977e049b34d9c91d1793d07b415742b333e55749b39b27a680e69d8de2b76ca07d3c440ff664a7fbeac535f74ade130d58f9d74c76cd46d3685e3523db09bf626a400d90c7cb20f1165e56d5ce8747724a6d5b44de81a1abdd9a70fcd718db3cb90afbefe5615520bf08d2aa9e1226af4bfa6a32a192c253b221d8cc62d4497b45c2000000055b4da45d16f2b3b503707dfcc447208fff26905ce3f007de8c6aac1aa43a2c707b241c93b9c333da008c56b3fce220365064d3a327988ea6e9527505a47a048a5dfeb7135aab0bd8ac178e22bd0b9f2f60b3d505d821ef2bd3f005a7e2514c80c81f6e0e959c3f2ef1e8a0c09c3c5c5e9f9f1642ea5b89927015d2c5e4917171a77793e2924d34a381912def6ee29e083c7266aa1c6b9dbb7294a63c5cafbac7000000140000001066e0872760850585a1377d8903ca1c2880257a158c2c05568b92e0e138077586077219160e6e569c000000000000001093256ed861d5f047edfffcdd9a9ede21e73fefa8cbfb8908cd8c34de61bb643ea67de9bed080f5ab5189b80d43cc26e2b9c8bc3b3ce557a27011cb5a30cbafbc15d5e0c7b57f082b99b239e1adebdc1eecc6aa5a72b6ee9957e2fc781b7cfaf0eb40b5f4dd864046e9691712c89f56f119e930a30f59569b7216d128878934f70152b3f6eb7cade326685c91858c7e3f04d39d8cc7ad064c12cb8a585698e2aa52538cb41c484ddb2577bc7188ec632ed8fdc24ec5361d318d236deb9692c9fc98b2de63d7db8c9bcf1587a5a723bf73514961720b1d1ef208cbb79528cd96ddf407dd6a48cf982bd1929fbeab72cdc3977a453434281c69c987ec2f5d6b55b8820ea33efb6ac1965a807e31e81da73f3ca0bc720251f66da15e9db1c7e94f55b6cfeddde449b623731078bc78d27786cd5a1bfc7efed9b936ca28379535c208861779a643b7e9df054df508c7cca371179d643a2f4fd8b2d6c80372d8915deae37b123ab8f987474a198d758777057d63f87d477e98f9dbcbb487c4f6f52d9bbfb3c160d081c01f8f21c6d119dfb06ef8ffc5872154c146909d1a5506b5f1ba51534fa18b8aeb883c27c4daaefe761cd16f31f30bf4158e3c75da308d0d352afb8b9f01f472d4125ba1bd4912d421d4008ee88ce51b8dfabc36e9dd01bad3c825733d24ef1c16f9c63fad1b3ce51b100be0557bae8ebf122d3265dcb0d0ea19b15bbd6b46a6ac8c27cb81a0b313ebf8acf2f516380170065b8a5dcf11518fbf7c22ff66b8f576bcb345dd61b81d02214e473eb119537e5c55425620cb04614987c7e40b5ea807674600b61c6c61c9f4251f2839b746819745b1b0f1305e854a89c347a7afb833ff7adf92df7350dd0f0faaaaec29584a2ad498d779d52265a0ed82711253ea2b1100000014cde48c9b093d88eb571dbfef661f6f29eb487c1878c01c553f79afe12220e3a254292a74fc5c3d3a5aace855f7fc6228eff485c962ec9add89a772279addb0fe6afe66a697b1427092fa673f6dec0b3dd36ee99fd0c8e276f35417396b43577f278184525d11e2cdc3ce17f249a1d25b6b942c4ddc6d906f",
+          "result": "acceptable",
+          "flags": [
+            "MixedHashFunctions"
+          ]
+        },
+        {
+          "tcId": 23,
+          "comment": "the same chain with the message changed in one bit (INVALID whether or not mixing is accepted)",
+          "msg": "49656c6c6f20776f726c64",
+          "sig": "000000010000000000000004cbab259d4ffe2c320db15292289056eceae41b1b718cb20a81a49ec6a409e5821c89e1d2ca6d421de6aa7486bf5d608ebf36967ca9daecc3980ed82bb0b4fff53376e697c3511c9b90ec1d8dd100df91ec327a2835373029661b3f697db20b9e6e18bb711dad075913ddfea9f4654507a63ea20e030e678cd581a4df5c62faeb74f81b6ca79e34e3f63277ac432285d1bfa36a4479d030c772d186e241b266125021ac8cbf9b005e46fcc6bdb91823f7e460aa2cc79859b127f3d43fa98df1fb31c7af93046518f6b6d193ae283b300a9d06a7183bf97cb3c9fc307e8229d033993b1c03471df54084fd054272115ec31c714082eaec057740ce5964f777e82942d0ca7b1d6d3d0e7a195bc699f5751b9ac3be63ec73ddd09f35fba8d794058c2a95bcc7dde6f0c7c90d4cfac1de9d617ecd3be8990753549eb490dad3577b49d8fe02aa500048bf0c19d96f6cb865a51f5f26968b46a782a4fed0fac7412741e7279f32f76d9ef303119a90501ba40a82ad8478123260555fc3b58b103865c6385e031721ab345ec3e5569b18a07b644fcd71ad89272371d900816f0f7a31ac17873792c4ab7c9988dc152919598f5c9f47787a4582a7dc6dc9d139b89d9bd0ca19bf85f6d9cdd9d6c41c67fabc5847ae797904944aba1df97a4a47311a14c58f33825371bda9d6093d786bbff66ed12fab414f19c10795414a9af6be44b6765f8e1c2fcdf3327896ef8ff219c7e037147f396ff47db5fe0ec65778e6bb6fb58c5964b8e5c6f8dceb42c05f79f11ae931e86c7a7702abf6e6301fe6f5b9ab7a086c3cec37dc370272ce8dbe88d1e579a279b7f6a24f6bbe9c6416948fa31541a553b173d3f3014f3dc18d1e6cf0d48d65809a6258f70e35874932b1098740b2e967bbf9b1abf82d5a75b727df6bf76ef9078caa0ece3936ef4fc92075295621b93b6a7838e4e33d653a20432d424f85dd149306c46787fcd0fe43cca9343930fa5cda8257633b6851ff9a0d7bcb5d8f4bc9d686144ef3975b0cb3dbb9b626dda07b50b88fbc197866147d702679505fa1e5f8abb9eeb3490aa0961854ae53f2ee873cdfe6c79b7f3628967735dc707e2929fee58af09d982dcdcb9841f21da7229e95a66d82e905f4e4ef4568373cee9eab7affc1830f1e871e345d33f1e2f2a06632db2a3f8d4c3e752a30f6bd12d16465505052a44c550349ebdc720feaa4de0d396727ea59ade698397532a0f6af76d124b76cd4f1444cb488d6c15f5d35a588f914cc7f30bce04affc2610788d088b410aa17945d2297623c10c303b84e4b729eb643ac04d6459a0ea0619cfd8a5e4bb139e83f9a9710d6e701d73d6afc6ee9ef9b54ba5d89bc26fa7c07ed8038c1ce0e6343d841bb5ea5e4893fd8977e049b34d9c91d1793d07b415742b333e55749b39b27a680e69d8de2b76ca07d3c440ff664a7fbeac535f74ade130d58f9d74c76cd46d3685e3523db09bf626a400d90c7cb20f1165e56d5ce8747724a6d5b44de81a1abdd9a70fcd718db3cb90afbefe5615520bf08d2aa9e1226af4bfa6a32a192c253b221d8cc62d4497b45c2000000055b4da45d16f2b3b503707dfcc447208fff26905ce3f007de8c6aac1aa43a2c707b241c93b9c333da008c56b3fce220365064d3a327988ea6e9527505a47a048a5dfeb7135aab0bd8ac178e22bd0b9f2f60b3d505d821ef2bd3f005a7e2514c80c81f6e0e959c3f2ef1e8a0c09c3c5c5e9f9f1642ea5b89927015d2c5e4917171a77793e2924d34a381912def6ee29e083c7266aa1c6b9dbb7294a63c5cafbac7000000140000001066e0872760850585a1377d8903ca1c2880257a158c2c05568b92e0e138077586077219160e6e569c000000000000001093256ed861d5f047edfffcdd9a9ede21e73fefa8cbfb8908cd8c34de61bb643ea67de9bed080f5ab5189b80d43cc26e2b9c8bc3b3ce557a27011cb5a30cbafbc15d5e0c7b57f082b99b239e1adebdc1eecc6aa5a72b6ee9957e2fc781b7cfaf0eb40b5f4dd864046e9691712c89f56f119e930a30f59569b7216d128878934f70152b3f6eb7cade326685c91858c7e3f04d39d8cc7ad064c12cb8a585698e2aa52538cb41c484ddb2577bc7188ec632ed8fdc24ec5361d318d236deb9692c9fc98b2de63d7db8c9bcf1587a5a723bf73514961720b1d1ef208cbb79528cd96ddf407dd6a48cf982bd1929fbeab72cdc3977a453434281c69c987ec2f5d6b55b8820ea33efb6ac1965a807e31e81da73f3ca0bc720251f66da15e9db1c7e94f55b6cfeddde449b623731078bc78d27786cd5a1bfc7efed9b936ca28379535c208861779a643b7e9df054df508c7cca371179d643a2f4fd8b2d6c80372d8915deae37b123ab8f987474a198d758777057d63f87d477e98f9dbcbb487c4f6f52d9bbfb3c160d081c01f8f21c6d119dfb06ef8ffc5872154c146909d1a5506b5f1ba51534fa18b8aeb883c27c4daaefe761cd16f31f30bf4158e3c75da308d0d352afb8b9f01f472d4125ba1bd4912d421d4008ee88ce51b8dfabc36e9dd01bad3c825733d24ef1c16f9c63fad1b3ce51b100be0557bae8ebf122d3265dcb0d0ea19b15bbd6b46a6ac8c27cb81a0b313ebf8acf2f516380170065b8a5dcf11518fbf7c22ff66b8f576bcb345dd61b81d02214e473eb119537e5c55425620cb04614987c7e40b5ea807674600b61c6c61c9f4251f2839b746819745b1b0f1305e854a89c347a7afb833ff7adf92df7350dd0f0faaaaec29584a2ad498d779d52265a0ed82711253ea2b1100000014cde48c9b093d88eb571dbfef661f6f29eb487c1878c01c553f79afe12220e3a254292a74fc5c3d3a5aace855f7fc6228eff485c962ec9add89a772279addb0fe6afe66a697b1427092fa673f6dec0b3dd36ee99fd0c8e276f35417396b43577f278184525d11e2cdc3ce17f249a1d25b6b942c4ddc6d906f",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedMessage"
+          ]
+        },
+        {
+          "tcId": 24,
+          "comment": "the same chain with one bit of y[0] of sig[0] flipped (INVALID whether or not mixing is accepted)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000010000000000000004cbab259d4ffe2c320db15292289056eceae41b1b718cb20a81a49ec6a409e5821c89e1d2ca6d421de6aa7486bf5d608ebf36967ca9daecc3980ed82bb0b4fff43376e697c3511c9b90ec1d8dd100df91ec327a2835373029661b3f697db20b9e6e18bb711dad075913ddfea9f4654507a63ea20e030e678cd581a4df5c62faeb74f81b6ca79e34e3f63277ac432285d1bfa36a4479d030c772d186e241b266125021ac8cbf9b005e46fcc6bdb91823f7e460aa2cc79859b127f3d43fa98df1fb31c7af93046518f6b6d193ae283b300a9d06a7183bf97cb3c9fc307e8229d033993b1c03471df54084fd054272115ec31c714082eaec057740ce5964f777e82942d0ca7b1d6d3d0e7a195bc699f5751b9ac3be63ec73ddd09f35fba8d794058c2a95bcc7dde6f0c7c90d4cfac1de9d617ecd3be8990753549eb490dad3577b49d8fe02aa500048bf0c19d96f6cb865a51f5f26968b46a782a4fed0fac7412741e7279f32f76d9ef303119a90501ba40a82ad8478123260555fc3b58b103865c6385e031721ab345ec3e5569b18a07b644fcd71ad89272371d900816f0f7a31ac17873792c4ab7c9988dc152919598f5c9f47787a4582a7dc6dc9d139b89d9bd0ca19bf85f6d9cdd9d6c41c67fabc5847ae797904944aba1df97a4a47311a14c58f33825371bda9d6093d786bbff66ed12fab414f19c10795414a9af6be44b6765f8e1c2fcdf3327896ef8ff219c7e037147f396ff47db5fe0ec65778e6bb6fb58c5964b8e5c6f8dceb42c05f79f11ae931e86c7a7702abf6e6301fe6f5b9ab7a086c3cec37dc370272ce8dbe88d1e579a279b7f6a24f6bbe9c6416948fa31541a553b173d3f3014f3dc18d1e6cf0d48d65809a6258f70e35874932b1098740b2e967bbf9b1abf82d5a75b727df6bf76ef9078caa0ece3936ef4fc92075295621b93b6a7838e4e33d653a20432d424f85dd149306c46787fcd0fe43cca9343930fa5cda8257633b6851ff9a0d7bcb5d8f4bc9d686144ef3975b0cb3dbb9b626dda07b50b88fbc197866147d702679505fa1e5f8abb9eeb3490aa0961854ae53f2ee873cdfe6c79b7f3628967735dc707e2929fee58af09d982dcdcb9841f21da7229e95a66d82e905f4e4ef4568373cee9eab7affc1830f1e871e345d33f1e2f2a06632db2a3f8d4c3e752a30f6bd12d16465505052a44c550349ebdc720feaa4de0d396727ea59ade698397532a0f6af76d124b76cd4f1444cb488d6c15f5d35a588f914cc7f30bce04affc2610788d088b410aa17945d2297623c10c303b84e4b729eb643ac04d6459a0ea0619cfd8a5e4bb139e83f9a9710d6e701d73d6afc6ee9ef9b54ba5d89bc26fa7c07ed8038c1ce0e6343d841bb5ea5e4893fd8977e049b34d9c91d1793d07b415742b333e55749b39b27a680e69d8de2b76ca07d3c440ff664a7fbeac535f74ade130d58f9d74c76cd46d3685e3523db09bf626a400d90c7cb20f1165e56d5ce8747724a6d5b44de81a1abdd9a70fcd718db3cb90afbefe5615520bf08d2aa9e1226af4bfa6a32a192c253b221d8cc62d4497b45c2000000055b4da45d16f2b3b503707dfcc447208fff26905ce3f007de8c6aac1aa43a2c707b241c93b9c333da008c56b3fce220365064d3a327988ea6e9527505a47a048a5dfeb7135aab0bd8ac178e22bd0b9f2f60b3d505d821ef2bd3f005a7e2514c80c81f6e0e959c3f2ef1e8a0c09c3c5c5e9f9f1642ea5b89927015d2c5e4917171a77793e2924d34a381912def6ee29e083c7266aa1c6b9dbb7294a63c5cafbac7000000140000001066e0872760850585a1377d8903ca1c2880257a158c2c05568b92e0e138077586077219160e6e569c000000000000001093256ed861d5f047edfffcdd9a9ede21e73fefa8cbfb8908cd8c34de61bb643ea67de9bed080f5ab5189b80d43cc26e2b9c8bc3b3ce557a27011cb5a30cbafbc15d5e0c7b57f082b99b239e1adebdc1eecc6aa5a72b6ee9957e2fc781b7cfaf0eb40b5f4dd864046e9691712c89f56f119e930a30f59569b7216d128878934f70152b3f6eb7cade326685c91858c7e3f04d39d8cc7ad064c12cb8a585698e2aa52538cb41c484ddb2577bc7188ec632ed8fdc24ec5361d318d236deb9692c9fc98b2de63d7db8c9bcf1587a5a723bf73514961720b1d1ef208cbb79528cd96ddf407dd6a48cf982bd1929fbeab72cdc3977a453434281c69c987ec2f5d6b55b8820ea33efb6ac1965a807e31e81da73f3ca0bc720251f66da15e9db1c7e94f55b6cfeddde449b623731078bc78d27786cd5a1bfc7efed9b936ca28379535c208861779a643b7e9df054df508c7cca371179d643a2f4fd8b2d6c80372d8915deae37b123ab8f987474a198d758777057d63f87d477e98f9dbcbb487c4f6f52d9bbfb3c160d081c01f8f21c6d119dfb06ef8ffc5872154c146909d1a5506b5f1ba51534fa18b8aeb883c27c4daaefe761cd16f31f30bf4158e3c75da308d0d352afb8b9f01f472d4125ba1bd4912d421d4008ee88ce51b8dfabc36e9dd01bad3c825733d24ef1c16f9c63fad1b3ce51b100be0557bae8ebf122d3265dcb0d0ea19b15bbd6b46a6ac8c27cb81a0b313ebf8acf2f516380170065b8a5dcf11518fbf7c22ff66b8f576bcb345dd61b81d02214e473eb119537e5c55425620cb04614987c7e40b5ea807674600b61c6c61c9f4251f2839b746819745b1b0f1305e854a89c347a7afb833ff7adf92df7350dd0f0faaaaec29584a2ad498d779d52265a0ed82711253ea2b1100000014cde48c9b093d88eb571dbfef661f6f29eb487c1878c01c553f79afe12220e3a254292a74fc5c3d3a5aace855f7fc6228eff485c962ec9add89a772279addb0fe6afe66a697b1427092fa673f6dec0b3dd36ee99fd0c8e276f35417396b43577f278184525d11e2cdc3ce17f249a1d25b6b942c4ddc6d906f",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedIntermediateSignature"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000020000000f0000000c010ba2c4fd5bda210969445a381cad5952bdcc51c966cda0f100699138532afb12b8b7a47f98f410e625083eb7d7c592",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 25,
+          "comment": "HSS L = 2, H5/W8 at every level, levels using SHAKE256/256, SHA-256/192 (RFC 8554 Section 6 allows other parameter sets per level; NIST SP 800-208 Section 4 forbids other hash functions when generating; the verifier is not told)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000001000000000000000c3b5372bd3dc487e2abe52fcfa2c8592b60d98b8695b9f6f06a0fdf77d3fa0863dd0cb6f95ec6309f7df70b53ed4b1afb574033d7ab9dae1ccde6c13f3c2f97d1a8b97cd2f64ced2c5d0933ca838ba2a37541bca484a4507504633bee1102b87bdf240848b3cfdaa4ed6c02e8fc2470c03639c43a87fd7514af9ba9a62a6d150836c21cb1a58314e6144b43f730a6b64e02ccbc713bc70e3433ac8fd42078626e6aef59819333f2c6fb2b2135525af2bf1efa34e6076dbe8c2252d2e3be651ce99d4c652af9242ea1098f477bbdc56e7cb71a3261fbc280a2612a1daaeeb803faf16199ad4363ca46f38522ce13b900b049de9e10043f0c839a8d4bb0cdb68236fbbfbbd53fafb3dd7be8ad82e36ff73a4329437704c2ac8ddb5a1b2f9bfc1b51214d924a612beeeed468b3ae900acc7342faa4e4f3608042e738d79c51cc391243168f2ddaa1cc773b1edf84aa831a005141f2dbf0111dcb50b51d61c526f3650a97ee8d1a67362a31704cfda55ef601f2ade7b5d0adaf4db7680ca4e7bef3b2b63722c4ace81d97a4d0b3a00b0c015388bcedefd81ab02b8ebcb0b4a3b7a74d60e134800c448023139dfc73f4b24124cea79691d7bd7e9579ac2744e80b06cd8ede5d08b3bee4d75c2930e2827d819c69234b79c0fbb0d3cbd0b9c961f4da55a5f3eb48efa5ab8ae4d7774fceec0cea8de742f12ad9edf9c037b53d77711f99a3e098d967109b63d725f7c1847a4f5219fc6391b7dac57b1b0b1e9cb79361a5d5fed11b366b3c0865c7f34ad0bcfafc1f370ace5520d012fce173394cbda40059a05d8f76be188cf3d03eeaebf48b25561cd372366d74299deaddd3d2b688382a8765fa8e5bd4406789c3e897094aa572f199fc97c1d291b187cbb53b8bafeed573d415734387b741a4ee6941990a3db7ff3f4dbaef2967add7b2f9495b8c80d6320c9609e67081dc0cae0cca0e55329302c715992b9f1fccf8c1a3f2ed2533109a73f12f13ac6c49e2c802985240557a94f971d226b693cd8b6621b54505f0609081787b12ac878d89c60f763a749cd5df2bb6bf65c6a26c151316f16c53e8611c93983e889a0359698b1e1dcd62848a0071bdc69dfbf8eddceb5316ee67429da632b5c86dfe580a8d8ada2e14733401a7416361ba18c68110f0b90bb3fb8d40abe4f5448da754a00f5920424b91af4029422565fcff5ea5e008c77caaeda5eb19f162f4bf321972c3dd99927ebf8798d6b4d9c356f350e1bdabd2b324edae193b2f9806a2518d6032e0e55c3c137087c183d243cc506cc122501c3e7f1fea261051802bbd1d72dd4796e104343f17bead1c3fe15174432b32c5bde51d1b80da9c31190d2a81b4236d08b5433090221c80390c083424234f15eeaaa9191138964f5de07425e5f511f34567e20831b48775488693f8ae730419486870faba546eea8def0c97ac96868cbf47077b0f6ba197e3427177d33863981d649f9953505054f8344d6aa4343b7bb4892855c4dca03d2ce185adf40057922d12bdc5d2bbb32677fde7bfdff26e10345463fbf2ea85216f7d342f756681b987f96a3e87040000000f62d4e0f0eeec95684f833588222c93624e3134c24f498234b3e8e9723b8fc28b6cf8fef24578a4653282380950315d7297a4ae7c7f41836499abab5ccca3bf80156f384575517254d31ec7648010a98979a477b79155ded58a974e9cd50f9e9fa8c0b45dec79892808f44ced4d4646c90277ff1f7e9f512068ecdcd82e1e7a0fa51c8026eeaf84a5b5f8afea4c82c0c455ea898bb8962025258682941cfba70a0000000a00000008bc4c5e76d0f7bda4778115b1b4699ce17515cab00c53dbc108b469a066d255c9ae6dbba4130c0fb100000000000000085e5147c7a6202cbbe5b58cd0fab0ca12fd728dc5cb36c0ddc8c6396738bedc777faead4ee56d6a8c86d105736e594c21a6732f132b01fcf9b66de2d2b829e57c8db9db6204ca73f20edc21b3da170e911870e7d34bc72fe8aa367424286931ce3abfb760f9e6d4e42eb20764fc071c8f087a786c42c4902d510cfdbaea47937c4e0dab397188f578511b56d781e2d14df1f32269dcfce4c43433d6845c4a1661be0b0b3d108dd9fbf81ef7b8e8f0c04ef630b136ffa6470bfa10ad1ecae69b562842a30cb0ebdb88f4499309abd5275f751e681bc8d98ba4be3530c9fe2a444fb15cbd483c7b134b407a2a7711a25d32cb3a53ae1d894b1589c9e7e453f29581d90ad7213d1e93803b4f274366f74c7daf8db7764d7fd4eef5001ba6ff40fedd163842fc3f5bdc26cace9402ec932c3d1f69b014899fe79f77e61466e86216b56c0f8f4755f32b3338d69b289fc75df591094b059a205874b16bd5d95b93cd1ce2213bca64d438f8dcba4cfeecf08e685a5cd2247965f5ebbb1587d4fe1becd487835a1cd4ff293bc55c9e391aa2df6326f2a8278b9dedba5f46ed8543d0ae91d8e960c0a5224b9bf23a4375ea75ccc7c18b927f78fd9a615d824f216cf71bb9f2196803d0062cd095a427acc03121415adab12a8b2a26d2509cf104309e833df9382e67287a15a3a99090bef0ce9c03093951a9fe97627b8bff2eab57cbe2720f69c4053674a6274ad15baab27d9cfe93eb1fb8e2cae110c9543f3e9b93c17fb32643426f157e3b8f378e4dca254811c9987167849836526d07f4e01569bdfc800cf70c226f66780d6b09302218efc0d5491dfd970d400dcfadbfad2bf609962556aa13bed0a976637a3ef258281216c9cbd47ed4f948b029815f71752a711f0b2df21a3398e6880000000a6691f4edafef262251f65629551e45f5f46202a35cb6cac257078c9433e7d1ca733d674aa4013f25289cc5ef98eb3d003dce5baa7cf4d507e462bc9bbf4772363639f5618579a4e6226ba68b396fc44fbcc4c42ee15e33e204c08f5578f49df76bfe354b5a2fa5e767858482efad1d7ce54ed836e4a28575",
+          "result": "acceptable",
+          "flags": [
+            "MixedHashFunctions"
+          ]
+        },
+        {
+          "tcId": 26,
+          "comment": "the same chain with the message changed in one bit (INVALID whether or not mixing is accepted)",
+          "msg": "49656c6c6f20776f726c64",
+          "sig": "00000001000000000000000c3b5372bd3dc487e2abe52fcfa2c8592b60d98b8695b9f6f06a0fdf77d3fa0863dd0cb6f95ec6309f7df70b53ed4b1afb574033d7ab9dae1ccde6c13f3c2f97d1a8b97cd2f64ced2c5d0933ca838ba2a37541bca484a4507504633bee1102b87bdf240848b3cfdaa4ed6c02e8fc2470c03639c43a87fd7514af9ba9a62a6d150836c21cb1a58314e6144b43f730a6b64e02ccbc713bc70e3433ac8fd42078626e6aef59819333f2c6fb2b2135525af2bf1efa34e6076dbe8c2252d2e3be651ce99d4c652af9242ea1098f477bbdc56e7cb71a3261fbc280a2612a1daaeeb803faf16199ad4363ca46f38522ce13b900b049de9e10043f0c839a8d4bb0cdb68236fbbfbbd53fafb3dd7be8ad82e36ff73a4329437704c2ac8ddb5a1b2f9bfc1b51214d924a612beeeed468b3ae900acc7342faa4e4f3608042e738d79c51cc391243168f2ddaa1cc773b1edf84aa831a005141f2dbf0111dcb50b51d61c526f3650a97ee8d1a67362a31704cfda55ef601f2ade7b5d0adaf4db7680ca4e7bef3b2b63722c4ace81d97a4d0b3a00b0c015388bcedefd81ab02b8ebcb0b4a3b7a74d60e134800c448023139dfc73f4b24124cea79691d7bd7e9579ac2744e80b06cd8ede5d08b3bee4d75c2930e2827d819c69234b79c0fbb0d3cbd0b9c961f4da55a5f3eb48efa5ab8ae4d7774fceec0cea8de742f12ad9edf9c037b53d77711f99a3e098d967109b63d725f7c1847a4f5219fc6391b7dac57b1b0b1e9cb79361a5d5fed11b366b3c0865c7f34ad0bcfafc1f370ace5520d012fce173394cbda40059a05d8f76be188cf3d03eeaebf48b25561cd372366d74299deaddd3d2b688382a8765fa8e5bd4406789c3e897094aa572f199fc97c1d291b187cbb53b8bafeed573d415734387b741a4ee6941990a3db7ff3f4dbaef2967add7b2f9495b8c80d6320c9609e67081dc0cae0cca0e55329302c715992b9f1fccf8c1a3f2ed2533109a73f12f13ac6c49e2c802985240557a94f971d226b693cd8b6621b54505f0609081787b12ac878d89c60f763a749cd5df2bb6bf65c6a26c151316f16c53e8611c93983e889a0359698b1e1dcd62848a0071bdc69dfbf8eddceb5316ee67429da632b5c86dfe580a8d8ada2e14733401a7416361ba18c68110f0b90bb3fb8d40abe4f5448da754a00f5920424b91af4029422565fcff5ea5e008c77caaeda5eb19f162f4bf321972c3dd99927ebf8798d6b4d9c356f350e1bdabd2b324edae193b2f9806a2518d6032e0e55c3c137087c183d243cc506cc122501c3e7f1fea261051802bbd1d72dd4796e104343f17bead1c3fe15174432b32c5bde51d1b80da9c31190d2a81b4236d08b5433090221c80390c083424234f15eeaaa9191138964f5de07425e5f511f34567e20831b48775488693f8ae730419486870faba546eea8def0c97ac96868cbf47077b0f6ba197e3427177d33863981d649f9953505054f8344d6aa4343b7bb4892855c4dca03d2ce185adf40057922d12bdc5d2bbb32677fde7bfdff26e10345463fbf2ea85216f7d342f756681b987f96a3e87040000000f62d4e0f0eeec95684f833588222c93624e3134c24f498234b3e8e9723b8fc28b6cf8fef24578a4653282380950315d7297a4ae7c7f41836499abab5ccca3bf80156f384575517254d31ec7648010a98979a477b79155ded58a974e9cd50f9e9fa8c0b45dec79892808f44ced4d4646c90277ff1f7e9f512068ecdcd82e1e7a0fa51c8026eeaf84a5b5f8afea4c82c0c455ea898bb8962025258682941cfba70a0000000a00000008bc4c5e76d0f7bda4778115b1b4699ce17515cab00c53dbc108b469a066d255c9ae6dbba4130c0fb100000000000000085e5147c7a6202cbbe5b58cd0fab0ca12fd728dc5cb36c0ddc8c6396738bedc777faead4ee56d6a8c86d105736e594c21a6732f132b01fcf9b66de2d2b829e57c8db9db6204ca73f20edc21b3da170e911870e7d34bc72fe8aa367424286931ce3abfb760f9e6d4e42eb20764fc071c8f087a786c42c4902d510cfdbaea47937c4e0dab397188f578511b56d781e2d14df1f32269dcfce4c43433d6845c4a1661be0b0b3d108dd9fbf81ef7b8e8f0c04ef630b136ffa6470bfa10ad1ecae69b562842a30cb0ebdb88f4499309abd5275f751e681bc8d98ba4be3530c9fe2a444fb15cbd483c7b134b407a2a7711a25d32cb3a53ae1d894b1589c9e7e453f29581d90ad7213d1e93803b4f274366f74c7daf8db7764d7fd4eef5001ba6ff40fedd163842fc3f5bdc26cace9402ec932c3d1f69b014899fe79f77e61466e86216b56c0f8f4755f32b3338d69b289fc75df591094b059a205874b16bd5d95b93cd1ce2213bca64d438f8dcba4cfeecf08e685a5cd2247965f5ebbb1587d4fe1becd487835a1cd4ff293bc55c9e391aa2df6326f2a8278b9dedba5f46ed8543d0ae91d8e960c0a5224b9bf23a4375ea75ccc7c18b927f78fd9a615d824f216cf71bb9f2196803d0062cd095a427acc03121415adab12a8b2a26d2509cf104309e833df9382e67287a15a3a99090bef0ce9c03093951a9fe97627b8bff2eab57cbe2720f69c4053674a6274ad15baab27d9cfe93eb1fb8e2cae110c9543f3e9b93c17fb32643426f157e3b8f378e4dca254811c9987167849836526d07f4e01569bdfc800cf70c226f66780d6b09302218efc0d5491dfd970d400dcfadbfad2bf609962556aa13bed0a976637a3ef258281216c9cbd47ed4f948b029815f71752a711f0b2df21a3398e6880000000a6691f4edafef262251f65629551e45f5f46202a35cb6cac257078c9433e7d1ca733d674aa4013f25289cc5ef98eb3d003dce5baa7cf4d507e462bc9bbf4772363639f5618579a4e6226ba68b396fc44fbcc4c42ee15e33e204c08f5578f49df76bfe354b5a2fa5e767858482efad1d7ce54ed836e4a28575",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedMessage"
+          ]
+        },
+        {
+          "tcId": 27,
+          "comment": "the same chain with one bit of y[0] of sig[0] flipped (INVALID whether or not mixing is accepted)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000001000000000000000c3b5372bd3dc487e2abe52fcfa2c8592b60d98b8695b9f6f06a0fdf77d3fa0863dd0cb6f95ec6309f7df70b53ed4b1afb574033d7ab9dae1ccde6c13f3c2f97d0a8b97cd2f64ced2c5d0933ca838ba2a37541bca484a4507504633bee1102b87bdf240848b3cfdaa4ed6c02e8fc2470c03639c43a87fd7514af9ba9a62a6d150836c21cb1a58314e6144b43f730a6b64e02ccbc713bc70e3433ac8fd42078626e6aef59819333f2c6fb2b2135525af2bf1efa34e6076dbe8c2252d2e3be651ce99d4c652af9242ea1098f477bbdc56e7cb71a3261fbc280a2612a1daaeeb803faf16199ad4363ca46f38522ce13b900b049de9e10043f0c839a8d4bb0cdb68236fbbfbbd53fafb3dd7be8ad82e36ff73a4329437704c2ac8ddb5a1b2f9bfc1b51214d924a612beeeed468b3ae900acc7342faa4e4f3608042e738d79c51cc391243168f2ddaa1cc773b1edf84aa831a005141f2dbf0111dcb50b51d61c526f3650a97ee8d1a67362a31704cfda55ef601f2ade7b5d0adaf4db7680ca4e7bef3b2b63722c4ace81d97a4d0b3a00b0c015388bcedefd81ab02b8ebcb0b4a3b7a74d60e134800c448023139dfc73f4b24124cea79691d7bd7e9579ac2744e80b06cd8ede5d08b3bee4d75c2930e2827d819c69234b79c0fbb0d3cbd0b9c961f4da55a5f3eb48efa5ab8ae4d7774fceec0cea8de742f12ad9edf9c037b53d77711f99a3e098d967109b63d725f7c1847a4f5219fc6391b7dac57b1b0b1e9cb79361a5d5fed11b366b3c0865c7f34ad0bcfafc1f370ace5520d012fce173394cbda40059a05d8f76be188cf3d03eeaebf48b25561cd372366d74299deaddd3d2b688382a8765fa8e5bd4406789c3e897094aa572f199fc97c1d291b187cbb53b8bafeed573d415734387b741a4ee6941990a3db7ff3f4dbaef2967add7b2f9495b8c80d6320c9609e67081dc0cae0cca0e55329302c715992b9f1fccf8c1a3f2ed2533109a73f12f13ac6c49e2c802985240557a94f971d226b693cd8b6621b54505f0609081787b12ac878d89c60f763a749cd5df2bb6bf65c6a26c151316f16c53e8611c93983e889a0359698b1e1dcd62848a0071bdc69dfbf8eddceb5316ee67429da632b5c86dfe580a8d8ada2e14733401a7416361ba18c68110f0b90bb3fb8d40abe4f5448da754a00f5920424b91af4029422565fcff5ea5e008c77caaeda5eb19f162f4bf321972c3dd99927ebf8798d6b4d9c356f350e1bdabd2b324edae193b2f9806a2518d6032e0e55c3c137087c183d243cc506cc122501c3e7f1fea261051802bbd1d72dd4796e104343f17bead1c3fe15174432b32c5bde51d1b80da9c31190d2a81b4236d08b5433090221c80390c083424234f15eeaaa9191138964f5de07425e5f511f34567e20831b48775488693f8ae730419486870faba546eea8def0c97ac96868cbf47077b0f6ba197e3427177d33863981d649f9953505054f8344d6aa4343b7bb4892855c4dca03d2ce185adf40057922d12bdc5d2bbb32677fde7bfdff26e10345463fbf2ea85216f7d342f756681b987f96a3e87040000000f62d4e0f0eeec95684f833588222c93624e3134c24f498234b3e8e9723b8fc28b6cf8fef24578a4653282380950315d7297a4ae7c7f41836499abab5ccca3bf80156f384575517254d31ec7648010a98979a477b79155ded58a974e9cd50f9e9fa8c0b45dec79892808f44ced4d4646c90277ff1f7e9f512068ecdcd82e1e7a0fa51c8026eeaf84a5b5f8afea4c82c0c455ea898bb8962025258682941cfba70a0000000a00000008bc4c5e76d0f7bda4778115b1b4699ce17515cab00c53dbc108b469a066d255c9ae6dbba4130c0fb100000000000000085e5147c7a6202cbbe5b58cd0fab0ca12fd728dc5cb36c0ddc8c6396738bedc777faead4ee56d6a8c86d105736e594c21a6732f132b01fcf9b66de2d2b829e57c8db9db6204ca73f20edc21b3da170e911870e7d34bc72fe8aa367424286931ce3abfb760f9e6d4e42eb20764fc071c8f087a786c42c4902d510cfdbaea47937c4e0dab397188f578511b56d781e2d14df1f32269dcfce4c43433d6845c4a1661be0b0b3d108dd9fbf81ef7b8e8f0c04ef630b136ffa6470bfa10ad1ecae69b562842a30cb0ebdb88f4499309abd5275f751e681bc8d98ba4be3530c9fe2a444fb15cbd483c7b134b407a2a7711a25d32cb3a53ae1d894b1589c9e7e453f29581d90ad7213d1e93803b4f274366f74c7daf8db7764d7fd4eef5001ba6ff40fedd163842fc3f5bdc26cace9402ec932c3d1f69b014899fe79f77e61466e86216b56c0f8f4755f32b3338d69b289fc75df591094b059a205874b16bd5d95b93cd1ce2213bca64d438f8dcba4cfeecf08e685a5cd2247965f5ebbb1587d4fe1becd487835a1cd4ff293bc55c9e391aa2df6326f2a8278b9dedba5f46ed8543d0ae91d8e960c0a5224b9bf23a4375ea75ccc7c18b927f78fd9a615d824f216cf71bb9f2196803d0062cd095a427acc03121415adab12a8b2a26d2509cf104309e833df9382e67287a15a3a99090bef0ce9c03093951a9fe97627b8bff2eab57cbe2720f69c4053674a6274ad15baab27d9cfe93eb1fb8e2cae110c9543f3e9b93c17fb32643426f157e3b8f378e4dca254811c9987167849836526d07f4e01569bdfc800cf70c226f66780d6b09302218efc0d5491dfd970d400dcfadbfad2bf609962556aa13bed0a976637a3ef258281216c9cbd47ed4f948b029815f71752a711f0b2df21a3398e6880000000a6691f4edafef262251f65629551e45f5f46202a35cb6cac257078c9433e7d1ca733d674aa4013f25289cc5ef98eb3d003dce5baa7cf4d507e462bc9bbf4772363639f5618579a4e6226ba68b396fc44fbcc4c42ee15e33e204c08f5578f49df76bfe354b5a2fa5e767858482efad1d7ce54ed836e4a28575",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedIntermediateSignature"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000030000000a000000086c8f2790a635eb05c222d9d0402ca779b8294c783587b00c1a2a12c97bbc76ea56d80fa5eedad3bc",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 28,
+          "comment": "HSS L = 3, H5/W8 at every level, levels using SHA-256/192, SHA-256, SHAKE256/256 (RFC 8554 Section 6 allows other parameter sets per level; NIST SP 800-208 Section 4 forbids other hash functions when generating; the verifier is not told)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000200000000000000084f31baf5e0c6016dfc0a36ca55efeaf996b5fd03575fada00eb7549a4ad2257f9260cb4d4ad7d25e0bad2c49d5d8b63ab4487d1d535c8d09c72e6a056235222bf8e9dff5b13002282c7215964ec3667a1f5f49afc7c6f2709f960f67d775b3324c8da23c98d67c9074b3f8627a49ac9da05694006bf2498294f9d4518d87c717fe74ec07fd7be93d7cfd701e569acc2ce33a0abf8a76a8632277799d942819821da733d6f6146cc173fc0e9d0d2daca620efd4a643ebe03f1a8354d2e8b4ca69d4ecaf6389cec6538c976c45e59776d3d266cca32a8f25dee904192d0566587034deaf2156b98441f75bdca17fc1c4d7f9822f64c3451db064e0c9c6ca9834731728fa159dba32920d9083780d106776cd75640f7f395475b472469c4292b517a5b353f2cd505a490b59d17e84569a6cb88ffc81571dcb810d46f7c1f5988aa950b5b68e86723d501e92864243104e3da5da118f052e8cec6c04209da9779a082611fbeb5068b982fae08c5bd4c5bb924d761238fd8ec884d45c0ffe87d231cbfdf69c2753983d3edc15b56d6dfac0bf05cc806d4de52dd2f7e51c8df7fb7a6dea4e01fc88d98ee760f32bf179cf54a2d6e5e4e115e03df7e2327bd6e68ee98be74a0dd74f8428e5557dea815c8295855a084dad73c668520b922503c46f0bf6c91253f2020f3290a5e6597d9036c24595b7ccf47c188109470335b779f6a4732c83566226923fb4f99160c676ea0dc8377c4f90b9695b05478847f5b3c4dbc43cf1e6519aa0f70301a844ca40a7259208e69780604481eea1ed7137496ca18f8c8b2c214ca582dceebe89955f14002b570b04cbf49c861e4450c730f4e09f568eb9bb473bd4a17795256d6c10c8fab2b54bca146a835db3e17cb50ae22b9236b65733cc1af833d80000000af7c5a6445ede110f723e3440254059e0b4fd4aaebb27062449b4f3c01bda9097452958f15fb61aeabaa96409e07a90009df5d403bec5223970a81d8c85afc7fa657080b48cde4f9cb1f629b4f560561a0ec01fead50a26d7e323b2fb2a13957172e0a0b8c0b07587d6e6975a4498dfa10153c04976f03dad0000000500000004f7840db62cb8dabe514d1bab6075e198d81e71ff57175165eb07807a3265734885708e787347465eb4cf064bf0af92a000000000000000047189b87f17049de05e17da5ffbe6aa9b166b4934c0ed0ec934007cae86cce06ca7b409c4291b416933f562d32baf717c5898a7614624323bd2cd2836f568af633aea58944c4ae942fd25255cff4c2bb7b3e098e36986b5095fb9f4a0fe18f640bd65067f4564dea7bfc886dc5f05edd8d7a6c090e503df535905170b4dd94d236a0ce08a2f444476dd37b18697481a06fa3fdc9f53ed8b96938962ead0395c86eb70081f228bcd69b19235aedd73a741da4314ae97291a364b096326f93d2b71ad010c6ae29df547ac80ccb1bace76ed5dd95e72e15fbf749cd8a3e6e175b72b0d35485bf03d834becca5fd3458a1b943a433a79d37039d9a8b907df094bec05ada6e45a05dea4737773ef9471f33007294ca4c21fc960e5b6d0bd830754b5256d425ec3299d22762847a5d200a722f16e74c6de4955fb72a1f121f6b5279a060eca7fd03c7621948ec773f4b0289ac1686a911a980c2753fbc42fe22edf243f7459a07d22db6feeaeb99bc2871ba99af77843857baf0ce4c261710df6e73f133bbef209c0ab8928f44222be05a1670bf4377bedcd20eac83c76408e9ef153cefd8ca46988769429b072c73afcb45230abdff824679fd2bb3f53ad264f9bb79b393e5ea35d317b36a5063cab83db297a0453699ce3e763a37ae55186cb6feac93c47476df93aae4304f6a485e93022a6fbefc23751f8a2158fb6e902bd5db7724a4018dbf8bb460be15083441dc197e2ddaa618d7b3f0a3fa5414a0b23fd1e4b70cbe0b6fb3f0c21b53de90c8f7c2da1f35cdb256e07d8e5fb89be5cf38d933c239cd1868641287e7dd485ef00f36432cd3a00bd28f1cd8fc400bfe944bafb9766a342a9fcb598f681753fc8f19afa555bd0f4bba60d9d0507b1c12a5fa21c730346a32852b3b5c45aa5b99802a9ad476c22cc5e6dee3c0ea7c810bc70ec9cf6f1139f21ef9440f09c58249aae6bb8896f99555c387efa0d4630033411e25c3d272be1cd74111f3d471faa10930ea7007c435af0c4cc9bd6204e099ac90d1200cfeb2ab018f6f45cd5d8aaeb96b12cb91547e866abcd3f5fe10fabd274d1d08b663fe03372901fbc49deec52140b037b532735a5b1855b4d140bd4adcfc984da0066a32a0432e011ae3df721f4ca031ce01722011697ca96c7fbbbdf62c040bbd3a02f3f546c617e6d3cdd81bc8e54dd1cf17794a4d4a8697b945f673011b67c191b1c85232fd6f111ef3cd2a1cf1db683f0f8a9da70c18362289752d1f8554fcb2f8558322884b63ee7037844428d82a2cc616737b385e735c75a0dc14aa51044915f90ddfe593941649ef5c09b70bffe619561cca29c1776c1e48c7395982b17037eb248bbf4bda65597ea6c345070a963d688f9e715daae12da12a72e64ca73850000a48895a8c8df98f14fdd25c10d46c3cf083c505d34731cae5d5d885022d8aa84ec310016990967b55a0b0d194ae0cdca1f2ef65c635ad8a9df4a58a6ac3c2bdc4f379a0416ad56a1733af7f5988977b4299476dde6eb31cfbc57df68c1046c567347ae902a9893ae6c3bd286f8a2e6df88ad90b2590c65dcc5c00f6800000005d8b92538f5d97878af41fe6a05a0123f0f38a13eedf83ac9d9dec98ecb06f9af21c7b8389cba9a377955ed4b5c65d8557aaf3423e6162e84341920408963c5ecaca7e5ffb74af3079d9db6d61fffcc3a821f2bd19917d3fe06fdb4c919cf0f676fa7e9050c5a124fb51469ea4ddb4a9909d188c89b3cabc9566ae80960d2c2a252ec07d5a2201d71c78f079dd6b60d966075ccedc20afa3cee8bf9c1650754c60000000f0000000ce0169a33f7cd4040d8ca066a588d0b32950f62aca475a34e90fd5ae004d7d72e6ea0d4d9195ad32706fced2ebbca3a88000000000000000c00f3dde9d4a099d7b47e2f031686b7238f1c7597c5ac2c7ac445fe1915ab15d23c0fc36987df70cf7d66f1b750e6208baceb4873281e9500d92fdea8d92278e752c913cb1753d7fd7f2fadf6f607aa4a84c6f504d55e2c260656d4730612f7b58b2d7e99510f66f927ab263f82f974c04259e1802afe7aa6d35b4a4157422b8355c8a4e5f204da59805fb2695ad9b97d5a949a3566e43adb1d638925f40b00df0a38f9bd94b165853677973b66437ec50e4295171ab78cd87740b0e92546655aca1758ae61be71d45076e8da5350d72936b5296be3d62e20e974df1040abe0da3f9fa43cf3da84fc47aba126a29b5f70151bdf6e424bf8d4dd14947d6dfe73ffc92c2db85eea6d6115fc96c8927b1ec64d4860e2762d04d69b1c19fc90d655435bb70136f7376f6c5009372f463ec0a60a0b148de28f3ad0c1a55a9949e6978ad287cefdde85da643da1d24641016b370917a3a1252ecf94d70f8218f3a9ce60c49b4b73f936640c0e2fb058758e0e82a3b7632a1e877f61b11a829b5b830a329043d94e57a3f8753fcfcf7a52aeaff5f52d37aa46e8d5cb75d018b8627bc505774e8c59fa0248ddd9b70f3139abb4a74cf082a018a3bc99777ec46d8e4488989ae78f1d10c7251e1d99bf8c8c19c5d076d98568d81d3b14b816df05479d731412e0726bce5ce0b2f087d33bb04af277108adb2f6049497fbb2f4aa2fa107629dec1ec705d3e6548c6306ac6313fa0dceb98da77e9eca4c3d3655214bc192d24ba661211d351685e237293aef69f421aa07a0a27ce6d6dd7d25c8ac80a1888af3be9962701f25ad5bd628e8ffacad755ceaf5a047ec3643d1a793c0be6e59a82ee46738c4e741932110e49a95ec6c9084cf9f785bf44b2fba97d6bcee56a33ba9c8d8fa0f8e93f460b2a227ea6304de71366d0d4dd6be4c6b2702b8bf92360d5c94cced29fda056bb320da362220af9bf6bcc1beb4baff55a2b21c1fd198a05f592904949aee631871a1f3d047a4e9b842fcb68e25611574fcb13553926fbf051bb127274f2e97732bfc07b18b97d9b4924b24af516fd3bfe47fda6c339cd3abc11afe3eb6db8167687e5747e725acb3bdb28bb06857482052171af6e21b308c28af7576965681d3929f4b003571cdb20069dc5ef6d21078a7a99e9f31d2604ab9bfbab9a2796caafe8f345a012772bfbcd78b8835e3d91aac0f56a8595e152302875d6d1d9ecd40562d7cf8fa2ca2f4eb7d947ebe640e3e939b5542b6e7ee89578ac151625b432bb8a5bac619755f3efb4b63683a7ea805b0777c97ca03f756b0ddc271beb30a7fac4acb3e2cdb11158647d629658dd674c0ffa5c46538481c53c574a8465bfb4b7f5d2bc88e2ae952601e6856ab202401b6b3b31646e54fd9237e190d58f87afb95b83639769ef0971052fee7ad908996001270f33706d92a0d0f0c2fd0ed8de291e3114a8f145c373f0f41b70ddcc617378e58e881931dfbb8ee466ad15f8ea1f431d88c6383b53f8e51ac964fd9d2d36aea27195b685b60f9f0fd4e257aaf6e918c26c64332bd0e595e5fed094e682116d13e6ab7bca9470000000f5b594fac1f45d87d2a824c40c64fae422650f0313258624bbd3c703ec4412b80146d39ba40026bf41de8ef756d8b4a39380888b4a05b08b5d2e7c1d8088a5f13353a3289eebd5454db63537e4b74c97147bcaef35cd8f7ec49f405d0edc13c61758d1831aac0555d33d5b7edaee9c52b5128d429b4ad2d6a4e80f34b6eb54ff56d61bfa5e32959fb7f0b45e0e96fe013ffe1c1f6bb74942a2992f60cb536070e",
+          "result": "acceptable",
+          "flags": [
+            "MixedHashFunctions"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "00000001000000050000000ca1545018079b10c11c83aefec669075de039221a8ff2e3247e7247239729a718b7ded3467b1d3b0fc6860bad48b7fb7e",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 29,
+          "comment": "L = 1, LMS_SHA256_M32_H5 tree with LMOTS_SHAKE_N32_W8 one-time keys (n = 32, m = 32; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000c74b24056349e10d782e0c93a429946110a01669f6a1ed4f7e437c3d2d871662940b8fd30e817f84377984e684b1c6eef90f2d3226f76a36d8d73a7cb286c47aee6c8d2c569228ac25167434d672c28a6645d174fcd4eeedb9ccffcebd1ab4fca51db40cd401e325f234bc48aec76d3e07c5c0c1247f426c8f50072a51f05a318b6c4181c167b049ddbf3294a91f5f483986dca9d78f388dfe9ece597eb8b1fae8ec326e2aaccb0408537d283b73dab01f8bd12a268b9d57aea56afee1e67089f03a05ce33dc18a2646e03314e811f0462ee954d939d006198391cf0dae051d71907bd094d2f5d82b8384d7b64af2e977cd324fb6dd418ff2feefefa864b8f91896cfc7401c798cd317689e704a765fa7cba1c5d5d0c71c1be51478c63938345804a6e5fb004ca54011329ae062ff82c6599b284ea05a4a81fa7ac8261a8fed00db8844a37f36c92ad73abf08e1d5cb48e5ffcff920c1e1fecd0af4ebf53b6cbe3667b64ada7b9fa826bfdd7188eedbc51f9cce80afa047848c507278695bab84a3d23f4316840e6168703cd531f998539ef35a510a98911fe8f765901617e43d29a6d641e82437235999cddeb9973f5a56bbcf9d9e742045c68f0411c8e394f7f8c555e967b0938f1c47d54ea89f9ca0463431ab56b6aa4f99871526e482622546c75d83b021fb1fadd18eb52416bc4ca0f26aa407c343354d9de67150da339f4473beed2dbb6cadd82dac642d6fef1cd122aa63ab50a8ba6996b87e0cbf9e91accb214639fdca4e7e1e79b91e9f5287044ba4a68292a72ddfbc20166d1bc13f9e5d36c49fbcc0f17865a778c3709770dc6d0bbdec3c4a35da7ec6de8f92f8b94d9ce438fdb519359aa955c4cfc04d40ea062bc8c1d3468c782158524daa4a5d151f2742023832568c7f1eb90c22d3174b019f501eca94ef20936728c89085cfe8f97f8edfc095f27ea8babf9bc5227787776a1ebc9597189e8f66733d678b5d70759580c9be69c568b491ee716b9825fdaf554ac081f0e07b88185fe52fcc098ae6ee1a410091f34459b61d0d10e34c5c311339d4996e4a8fcfdb67bdb43d290ffda8477f4772f8620d9d352aac79707779178f160d1a1231889bddda75fb4794900d93cc442ff5165bcf732fbc12090bbd480f7287f93f452a009e75917a33310eacf5a36549f03431ffcb1edf8c6b075a49126b8a8fce2dcabbbe4121e92a1f3abe6f4355f3e3b65cda5fe916f6f6a9b197f83470ec9aa9746232acb2248819c8121feee9299233ac32bbf32a755966e97d73829e14fc21ade8911e22c1a9852c144274dc0d3040eb50bc72a267fbe20f542e0f63115907c8f1603e3eb0344b6309309f7a1ecb31e44a8f279868903a5cdc3a65c79a8cffb0e74102d478ca7a219e7f83b620059ac37813e8f921a9c36b9dd0625624ad7b0d1ce8d92ecf7cd25da31bf3f573080899e4575031c375311a927baa231af68f54ca0d6235cf754667f9a479fc72445db25cdb3f95e2758b7f4096a0e1b4a4943fdd76d2ffa046c654934c93e0ecea2d00fa199ffb85a1ee4af7f686c8a2e9dfe0f74bbddb48fe0000000515a028e111b11076238c0b5d2c6a89859bdee05f07c88f309e095ec8faba1d96bf315b0d7079f3b90509b52822f5d74fc0521dd479f44153e3b575157aada52678c43e3a2fca6de07502a0fddf4d05d50221f808a56df1a2ab5ef4cd262650c06c6dcb2541aad5b07c22818ac5d4be610ff5452ada5b249cd2a5383a3ff35cafd7ac8f24ef980a65cf64b72269c9fdd38fddf2e8fbbb8fb7c0e5b7fd36e1107b",
+          "result": "acceptable",
+          "flags": [
+            "MixedHashFunctions"
+          ]
+        },
+        {
+          "tcId": 30,
+          "comment": "the same key and signature with one bit of y[0] flipped (INVALID whether or not mixing is accepted)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000c74b24056349e10d782e0c93a429946110a01669f6a1ed4f7e437c3d2d871662940b8fd30e817f84377984e684b1c6eef90f2d3226f76a36d8d73a7cb286c47afe6c8d2c569228ac25167434d672c28a6645d174fcd4eeedb9ccffcebd1ab4fca51db40cd401e325f234bc48aec76d3e07c5c0c1247f426c8f50072a51f05a318b6c4181c167b049ddbf3294a91f5f483986dca9d78f388dfe9ece597eb8b1fae8ec326e2aaccb0408537d283b73dab01f8bd12a268b9d57aea56afee1e67089f03a05ce33dc18a2646e03314e811f0462ee954d939d006198391cf0dae051d71907bd094d2f5d82b8384d7b64af2e977cd324fb6dd418ff2feefefa864b8f91896cfc7401c798cd317689e704a765fa7cba1c5d5d0c71c1be51478c63938345804a6e5fb004ca54011329ae062ff82c6599b284ea05a4a81fa7ac8261a8fed00db8844a37f36c92ad73abf08e1d5cb48e5ffcff920c1e1fecd0af4ebf53b6cbe3667b64ada7b9fa826bfdd7188eedbc51f9cce80afa047848c507278695bab84a3d23f4316840e6168703cd531f998539ef35a510a98911fe8f765901617e43d29a6d641e82437235999cddeb9973f5a56bbcf9d9e742045c68f0411c8e394f7f8c555e967b0938f1c47d54ea89f9ca0463431ab56b6aa4f99871526e482622546c75d83b021fb1fadd18eb52416bc4ca0f26aa407c343354d9de67150da339f4473beed2dbb6cadd82dac642d6fef1cd122aa63ab50a8ba6996b87e0cbf9e91accb214639fdca4e7e1e79b91e9f5287044ba4a68292a72ddfbc20166d1bc13f9e5d36c49fbcc0f17865a778c3709770dc6d0bbdec3c4a35da7ec6de8f92f8b94d9ce438fdb519359aa955c4cfc04d40ea062bc8c1d3468c782158524daa4a5d151f2742023832568c7f1eb90c22d3174b019f501eca94ef20936728c89085cfe8f97f8edfc095f27ea8babf9bc5227787776a1ebc9597189e8f66733d678b5d70759580c9be69c568b491ee716b9825fdaf554ac081f0e07b88185fe52fcc098ae6ee1a410091f34459b61d0d10e34c5c311339d4996e4a8fcfdb67bdb43d290ffda8477f4772f8620d9d352aac79707779178f160d1a1231889bddda75fb4794900d93cc442ff5165bcf732fbc12090bbd480f7287f93f452a009e75917a33310eacf5a36549f03431ffcb1edf8c6b075a49126b8a8fce2dcabbbe4121e92a1f3abe6f4355f3e3b65cda5fe916f6f6a9b197f83470ec9aa9746232acb2248819c8121feee9299233ac32bbf32a755966e97d73829e14fc21ade8911e22c1a9852c144274dc0d3040eb50bc72a267fbe20f542e0f63115907c8f1603e3eb0344b6309309f7a1ecb31e44a8f279868903a5cdc3a65c79a8cffb0e74102d478ca7a219e7f83b620059ac37813e8f921a9c36b9dd0625624ad7b0d1ce8d92ecf7cd25da31bf3f573080899e4575031c375311a927baa231af68f54ca0d6235cf754667f9a479fc72445db25cdb3f95e2758b7f4096a0e1b4a4943fdd76d2ffa046c654934c93e0ecea2d00fa199ffb85a1ee4af7f686c8a2e9dfe0f74bbddb48fe0000000515a028e111b11076238c0b5d2c6a89859bdee05f07c88f309e095ec8faba1d96bf315b0d7079f3b90509b52822f5d74fc0521dd479f44153e3b575157aada52678c43e3a2fca6de07502a0fddf4d05d50221f808a56df1a2ab5ef4cd262650c06c6dcb2541aad5b07c22818ac5d4be610ff5452ada5b249cd2a5383a3ff35cafd7ac8f24ef980a65cf64b72269c9fdd38fddf2e8fbbb8fb7c0e5b7fd36e1107b",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedSignature"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "0000000100000014000000083499c2553c191e5a28ea34554851159b225468ec86f870fdf77372c74dd46aa0904b689aeefbceec",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 31,
+          "comment": "L = 1, LMS_SHAKE_M24_H5 tree with LMOTS_SHA256_N24_W8 one-time keys (n = 24, m = 24; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000000000000000000089153d9a9e4505e31c51bf2b2717f2925d6e72f56f643a02598e605b854c0f7dd17f693c1e4ad102c839a79c4e081d27efa9553dd6f961261566f9d0d6b0f90718bed22733759688f8fa6d70d870aa11a3112972d2aca5858364f29f8075fe1e69228f2e4f23933f9370e4772a72356e1996513d36ac885f90158e213537399e1a7a3a0ca100856e97178d995b78d8df4535c2444336c538d4ba1508dc143a9e2bd73c3b27ba636f40aca2a1ac2979728965aed59c8335e1f7e684a4222c24f9c8c5f40a073d81d0529069a7bf40c80e4d6704dcdbf7aeabf9cc0e23a0ed14a15e9ba9918787b0675c542af2d809eceefc10621366394a42f6b02a37e14a27dd024ef1d3c450ad08c28a463c8b4829a3bcfe7c0713c8b91817243306bef9d73da6c06eb851548f05ff5c0c05a5fc17b6ab819b10c4efd68eff0f047b24343288251fc436dcbccd25018d629e3f5c4a63743273b9b02221c39998f122a0de8eba7f039afcb04db798d5d1d494796288a5fcd22a3e2144268dfedcfda7736dc967580702f2e879df1cd1bf9c1c40aea62af42fcdbe303d6b078f8463594af05885a4369047ea28b0b12591a7e8cc9a41232855d44b9fc7ed397583ac1441ecd4e7df9e7a0ab9097daecfae94c1499e40157dd335526dda3f42571b35de9b6f24caacbc3d94ed84f663d86f1c7ff2fed39b0045aef27e746f974b1fa6750fedfaf884329ec47b9ebe87c9490579b6dc29e8200be768dfc5b5895dee838b2401129d8704048d99df015f100cce4ec2612d816d6ac02b241a31d02fe2a50b26d0a0f3d4fa5c9228fe8ae78321e40f903cd1b2380f4a633f5b01c71ad91e8e614a5341ab7c725556a95ce71a63100b62f6dc9553f22675ac3592ffd6e84e7d78631bb984079cdb927c676c90000001407cc1766a5e28de68df685bb0ca3ccd119d6783f3982ed91fa3402cef5e14302200ccbc4a2a107caf15df79b13bc3d0db62941780cdf1e363cc6c534383d719509e2fc6a141abb00fb0116e9e65ff00e6944efe69843506e57744937884951e4f0bd9c17cf666eb230dd1bd958215b3e40fc2d2106ae0915",
+          "result": "acceptable",
+          "flags": [
+            "MixedHashFunctions"
+          ]
+        },
+        {
+          "tcId": 32,
+          "comment": "the same key and signature with one bit of y[0] flipped (INVALID whether or not mixing is accepted)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "0000000000000000000000089153d9a9e4505e31c51bf2b2717f2925d6e72f56f643a02598e605b854c0f7dd17f693c1e4ad102c839a79c4e081d27ffa9553dd6f961261566f9d0d6b0f90718bed22733759688f8fa6d70d870aa11a3112972d2aca5858364f29f8075fe1e69228f2e4f23933f9370e4772a72356e1996513d36ac885f90158e213537399e1a7a3a0ca100856e97178d995b78d8df4535c2444336c538d4ba1508dc143a9e2bd73c3b27ba636f40aca2a1ac2979728965aed59c8335e1f7e684a4222c24f9c8c5f40a073d81d0529069a7bf40c80e4d6704dcdbf7aeabf9cc0e23a0ed14a15e9ba9918787b0675c542af2d809eceefc10621366394a42f6b02a37e14a27dd024ef1d3c450ad08c28a463c8b4829a3bcfe7c0713c8b91817243306bef9d73da6c06eb851548f05ff5c0c05a5fc17b6ab819b10c4efd68eff0f047b24343288251fc436dcbccd25018d629e3f5c4a63743273b9b02221c39998f122a0de8eba7f039afcb04db798d5d1d494796288a5fcd22a3e2144268dfedcfda7736dc967580702f2e879df1cd1bf9c1c40aea62af42fcdbe303d6b078f8463594af05885a4369047ea28b0b12591a7e8cc9a41232855d44b9fc7ed397583ac1441ecd4e7df9e7a0ab9097daecfae94c1499e40157dd335526dda3f42571b35de9b6f24caacbc3d94ed84f663d86f1c7ff2fed39b0045aef27e746f974b1fa6750fedfaf884329ec47b9ebe87c9490579b6dc29e8200be768dfc5b5895dee838b2401129d8704048d99df015f100cce4ec2612d816d6ac02b241a31d02fe2a50b26d0a0f3d4fa5c9228fe8ae78321e40f903cd1b2380f4a633f5b01c71ad91e8e614a5341ab7c725556a95ce71a63100b62f6dc9553f22675ac3592ffd6e84e7d78631bb984079cdb927c676c90000001407cc1766a5e28de68df685bb0ca3ccd119d6783f3982ed91fa3402cef5e14302200ccbc4a2a107caf15df79b13bc3d0db62941780cdf1e363cc6c534383d719509e2fc6a141abb00fb0116e9e65ff00e6944efe69843506e57744937884951e4f0bd9c17cf666eb230dd1bd958215b3e40fc2d2106ae0915",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedSignature"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000500000008469620cd83ec9835f27fe97e8f153000f982f9edef5c85c10b16266d689b592c9cb10ccf8329deac5ad0504bdf3ceabe",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 33,
+          "comment": "L = 1, LMS_SHA256_M32_H5 tree with LMOTS_SHA256_N24_W8 one-time keys (n = 24, m = 32; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000008a2eccadf16c7ff0ae479d3b9cc6df55c8caae0b11a0f28fa3e36124b1f6c4c1aa2f7e3b387d89980aca9f495c9f0a73bbc72e3138255a643ce8833ff1b7b8ba8a4a96dc316c57ff7ebafa674d65659e30e81285a5476094af5f83c855fd5b798bcf50676122417167837dfcd560047622cc5c3a4ca94e7148afac9bd323a44efedf483c974465ac049b664192d6a9231a3230dd27b00a6fcb1694f22fb4f5361e47fcbf4ee851690df272ce0fc1877ec24408d5c69507f1f7729fcceaa77e520650f36ff442a3d2a679073d6a71b4bacab88c03682fc6dc533fd579fbfb968e2379c775d0f69a51c6f57c6ee8f744aa0b02d128935b443ecd49a123ca9829dd447118d1213e04628ea85debe5fb0fe50ca237e1c38ca73496d40734c8afa2041a895eebedbbf0ab11f2185da7c3ef560551518644706fde33d6ea0e41dc855c1aa00507547db056140c0c90bced06bc3ef3a074bd35c09ee511bcf5fb64478e8acadd19b10d1f252aab5a5e93e6520e257ad85d9da111dba45c26400bab4ca636f8af6d395dc46ffb956f755704a3aef71cf327e59019641294d1aa8591aa63c2481625d75e0f7e36c2786559a68a4753ed7b10ae07a9fc34611bdcfffe13522f6dd7e6b4cbfc15f78a3a48b9290e24fa0880cea7c06aafa15fe9c3cb0166921dbce97aab174abb2d5a6d7a936770ba17d17b358044d0c4b0a7fa66df6c770ee17f7c758fed08f902284243332ecf7f6e682e63db53a27e8f1670de42f0e122dd30f16d2e5ae9df80d79cd5914921a963c82c307e82e9d6d255dbd35642c6f8e9696c9bde36fb9debf0b988edb2a438395c2284b07d126aa6bd345ab90f8e5941d69af4badb307d94dbd605f608568da8ab99688565e6e5bcfa2057a47593935e57473638c2cf79800000005443c6c4a7e53f554fa2e03591acb877d3ae75fc95f3a568995d036c57261166dcd65d1de467dedae5e0999316df1914ca5750ee8b72dc9ee4e1f1e34d7568ace9e858d9abb21c3565a489ee8675698241f271f6553de76509eab1c9caebe600319f0b28f498404de32432f4e934907d880a8a607526c7f86199ab9a15c246df5eb2a913f5b5d9e100a783fbcf709274cd5c23f5101afe7fc207f7a2b662c93ba",
+          "result": "acceptable",
+          "flags": [
+            "MixedHashFunctions"
+          ]
+        },
+        {
+          "tcId": 34,
+          "comment": "the same key and signature with one bit of y[0] flipped (INVALID whether or not mixing is accepted)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "000000000000000000000008a2eccadf16c7ff0ae479d3b9cc6df55c8caae0b11a0f28fa3e36124b1f6c4c1aa2f7e3b387d89980aca9f495c9f0a73abc72e3138255a643ce8833ff1b7b8ba8a4a96dc316c57ff7ebafa674d65659e30e81285a5476094af5f83c855fd5b798bcf50676122417167837dfcd560047622cc5c3a4ca94e7148afac9bd323a44efedf483c974465ac049b664192d6a9231a3230dd27b00a6fcb1694f22fb4f5361e47fcbf4ee851690df272ce0fc1877ec24408d5c69507f1f7729fcceaa77e520650f36ff442a3d2a679073d6a71b4bacab88c03682fc6dc533fd579fbfb968e2379c775d0f69a51c6f57c6ee8f744aa0b02d128935b443ecd49a123ca9829dd447118d1213e04628ea85debe5fb0fe50ca237e1c38ca73496d40734c8afa2041a895eebedbbf0ab11f2185da7c3ef560551518644706fde33d6ea0e41dc855c1aa00507547db056140c0c90bced06bc3ef3a074bd35c09ee511bcf5fb64478e8acadd19b10d1f252aab5a5e93e6520e257ad85d9da111dba45c26400bab4ca636f8af6d395dc46ffb956f755704a3aef71cf327e59019641294d1aa8591aa63c2481625d75e0f7e36c2786559a68a4753ed7b10ae07a9fc34611bdcfffe13522f6dd7e6b4cbfc15f78a3a48b9290e24fa0880cea7c06aafa15fe9c3cb0166921dbce97aab174abb2d5a6d7a936770ba17d17b358044d0c4b0a7fa66df6c770ee17f7c758fed08f902284243332ecf7f6e682e63db53a27e8f1670de42f0e122dd30f16d2e5ae9df80d79cd5914921a963c82c307e82e9d6d255dbd35642c6f8e9696c9bde36fb9debf0b988edb2a438395c2284b07d126aa6bd345ab90f8e5941d69af4badb307d94dbd605f608568da8ab99688565e6e5bcfa2057a47593935e57473638c2cf79800000005443c6c4a7e53f554fa2e03591acb877d3ae75fc95f3a568995d036c57261166dcd65d1de467dedae5e0999316df1914ca5750ee8b72dc9ee4e1f1e34d7568ace9e858d9abb21c3565a489ee8675698241f271f6553de76509eab1c9caebe600319f0b28f498404de32432f4e934907d880a8a607526c7f86199ab9a15c246df5eb2a913f5b5d9e100a783fbcf709274cd5c23f5101afe7fc207f7a2b662c93ba",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedSignature"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "HssVerify",
+      "publicKey": "000000010000000a0000000cafee71e16df43e20493a3eb187e81d8eb3014db3b5cd6de8d2f6eba9589c3d2a4d44c6e7d14747f6",
+      "source": {
+        "name": "github/RatioLabsEU/pqc-edge-vectors",
+        "version": "0.1"
+      },
+      "tests": [
+        {
+          "tcId": 35,
+          "comment": "L = 1, LMS_SHA256_M24_H5 tree with LMOTS_SHAKE_N32_W8 one-time keys (n = 32, m = 24; RFC 8554 5.1: the two hash functions SHOULD be the same; NIST SP 800-208 Section 4: shall be the same when generating)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000cafccb8ec4eda8239f9fdc2856cebbcf371bca36f4eaffd7760fcb84159c26773eaa6e47b4c8699070c9055d341ee1368ffa3ecbb1268b28d56fca8657227b720c1f805806c6d09d3439eee63c8ce0c1270c66880127788881db6e316025e2b6b1e8b677efc5d7b1947ce2fc48311f87237b9f9d251e88f6e00842fdd4945644764493ab69010724a89d6e187f8dc7f13cb0482b3f92b967fe4a7e5a9cd77b1224907e981c0222b5c0c1567cf85563aacdaf6fb26aafe789b0bead94db1d107b0ee8803381a60e9b3a941585788802724d8ff4e2df00498d14e3fe0a67736a7bf2864b20ea763a047ee4d4fb5db3cab6490f5c012ae0eb4999c4e97070a1c134d584199d63d51b012bde739d32d2e28fa700be2e7c5a07de566734fe5db895c5b951f03eaabf6a6f4837f3eedfd38cd0f974a75e05a19fe5a0975e628b2431c4da62abc0c2b1c9439332311c6f12124b253c75b6e96abc1dceeb42576a6d207480e1fbbb0a4edfe86ad95ac795e5b64dfcd438c27a666d636dd04899a11fb2b82401c165ddcec0cd6569a89dadc74fc1e493142845c4c5601b787ab59c8f682d01e9b15e3a58f7e2f3dff3e23415de6f84ed182a4841821ee974ca423c91e7fa3fbc3b8392bf9d137f52a9d5fe687909497fc752f7ffdef38577319126781f7196bb2c0dd1de5eb8770dcfcdf32f5822402b62b6ffb7b9f66e9435d3e29ceea218097023bc23ca9c2dc92576c2da52e71fcf8f8aca273a840e0f44b67ab249fdefe658deb8416a43bb35e439a7e72d1e7556542dca8663d6f73cfb440534ed0e87e25ab90c68ccf15a6214e6b411c68e394063f685c960c364f233038bb911f2f422f36f8c084ad020b1229d7a81e4a1eae452dff3418b23514849968f18c456845ca19ea94efe46b1d84a2fb661b6e36f80d81e891c4a706768f8cfd0a6bd01fd622d2bfa169690095adcf34847ff0f6cc2c9b96a262edbb807c77550ef2e260946d3db6b3c104c2dcb67bf64ecd8701d5d7f9ff2f88a1b5f9c6022b1e540c6c182fe40714134a3ac96f948113cc5a7d02330b9c7b4052c6f385377d879091d82b85ca42b62fe975827e70ae901e1f69be174843469764b03c2968198b4187e28d2bd3d8507b940affe4d93959802bd285d4bb0682271337e4446a8feca35a86c1a92e3bbb37defe51bef1b796278c718e9eaef271bc23bec2fd033bd9435483d2e3c7576fdd1dfeca100f377bfba34dd74d462e02889912334e12c6fe0f68f9e538b61e5b368e9efa23302f4d8ab27a4ffd195c51f6265feda4c59befacf60a87af9e5c519429a1fc9db7dd5cb427c02f70a41e8c4faa33c7c09f263022626f814a7d74299110f3d8da95bc149404491b2f15c9733a1feea3ca0ed56d6d7d2e0dc935c59b6b257b5e9458c4fc31f83119b6f60e7736e5a0a436e155f0c17f16a3e6676d300dae31325093b407841a67d8bffbd589e69f2202897c8f9a15534075a73901a0ac7288489a5089591ed37d4a2fcde6d22c0a90a3dcc640880f6002466e952f47f2815ab6a93a5c86c32ebb89ddfcbfbe9a15537b92ca0a8a0190fd0000000aefbf85ffc191451883824a731eefb7e0f8b51aa57612c6a4bddbe8dae9fb1d4483920c65f81d27c98a719591eb031a060cef2cdb2ed8873a9d7f471b41f00ed5e365df542a24dda4c635d852e54861a4d05a96c66724cdcb5fe6c5868f7485c5554da48a4f85c44d5542bce5e7f104bc8e03228dc25fd19d",
+          "result": "acceptable",
+          "flags": [
+            "MixedHashFunctions"
+          ]
+        },
+        {
+          "tcId": 36,
+          "comment": "the same key and signature with one bit of y[0] flipped (INVALID whether or not mixing is accepted)",
+          "msg": "48656c6c6f20776f726c64",
+          "sig": "00000000000000000000000cafccb8ec4eda8239f9fdc2856cebbcf371bca36f4eaffd7760fcb84159c26773eaa6e47b4c8699070c9055d341ee1368ffa3ecbb1268b28d56fca8657227b721c1f805806c6d09d3439eee63c8ce0c1270c66880127788881db6e316025e2b6b1e8b677efc5d7b1947ce2fc48311f87237b9f9d251e88f6e00842fdd4945644764493ab69010724a89d6e187f8dc7f13cb0482b3f92b967fe4a7e5a9cd77b1224907e981c0222b5c0c1567cf85563aacdaf6fb26aafe789b0bead94db1d107b0ee8803381a60e9b3a941585788802724d8ff4e2df00498d14e3fe0a67736a7bf2864b20ea763a047ee4d4fb5db3cab6490f5c012ae0eb4999c4e97070a1c134d584199d63d51b012bde739d32d2e28fa700be2e7c5a07de566734fe5db895c5b951f03eaabf6a6f4837f3eedfd38cd0f974a75e05a19fe5a0975e628b2431c4da62abc0c2b1c9439332311c6f12124b253c75b6e96abc1dceeb42576a6d207480e1fbbb0a4edfe86ad95ac795e5b64dfcd438c27a666d636dd04899a11fb2b82401c165ddcec0cd6569a89dadc74fc1e493142845c4c5601b787ab59c8f682d01e9b15e3a58f7e2f3dff3e23415de6f84ed182a4841821ee974ca423c91e7fa3fbc3b8392bf9d137f52a9d5fe687909497fc752f7ffdef38577319126781f7196bb2c0dd1de5eb8770dcfcdf32f5822402b62b6ffb7b9f66e9435d3e29ceea218097023bc23ca9c2dc92576c2da52e71fcf8f8aca273a840e0f44b67ab249fdefe658deb8416a43bb35e439a7e72d1e7556542dca8663d6f73cfb440534ed0e87e25ab90c68ccf15a6214e6b411c68e394063f685c960c364f233038bb911f2f422f36f8c084ad020b1229d7a81e4a1eae452dff3418b23514849968f18c456845ca19ea94efe46b1d84a2fb661b6e36f80d81e891c4a706768f8cfd0a6bd01fd622d2bfa169690095adcf34847ff0f6cc2c9b96a262edbb807c77550ef2e260946d3db6b3c104c2dcb67bf64ecd8701d5d7f9ff2f88a1b5f9c6022b1e540c6c182fe40714134a3ac96f948113cc5a7d02330b9c7b4052c6f385377d879091d82b85ca42b62fe975827e70ae901e1f69be174843469764b03c2968198b4187e28d2bd3d8507b940affe4d93959802bd285d4bb0682271337e4446a8feca35a86c1a92e3bbb37defe51bef1b796278c718e9eaef271bc23bec2fd033bd9435483d2e3c7576fdd1dfeca100f377bfba34dd74d462e02889912334e12c6fe0f68f9e538b61e5b368e9efa23302f4d8ab27a4ffd195c51f6265feda4c59befacf60a87af9e5c519429a1fc9db7dd5cb427c02f70a41e8c4faa33c7c09f263022626f814a7d74299110f3d8da95bc149404491b2f15c9733a1feea3ca0ed56d6d7d2e0dc935c59b6b257b5e9458c4fc31f83119b6f60e7736e5a0a436e155f0c17f16a3e6676d300dae31325093b407841a67d8bffbd589e69f2202897c8f9a15534075a73901a0ac7288489a5089591ed37d4a2fcde6d22c0a90a3dcc640880f6002466e952f47f2815ab6a93a5c86c32ebb89ddfcbfbe9a15537b92ca0a8a0190fd0000000aefbf85ffc191451883824a731eefb7e0f8b51aa57612c6a4bddbe8dae9fb1d4483920c65f81d27c98a719591eb031a060cef2cdb2ed8873a9d7f471b41f00ed5e365df542a24dda4c635d852e54861a4d05a96c66724cdcb5fe6c5868f7485c5554da48a4f85c44d5542bce5e7f104bc8e03228dc25fd19d",
+          "result": "invalid",
+          "flags": [
+            "MixedHashFunctions",
+            "ModifiedSignature"
+          ]
+        }
+      ]
+    }
+  ]
+}

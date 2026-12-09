@@ -1,0 +1,128 @@
+{
+  "type": "object",
+  "definitions": {
+    "XmssVerifyTestGroup": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "XmssVerify"
+          ]
+        },
+        "publicKey": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "Encoded XMSS or XMSS^MT public key, OID || root || SEED (RFC 8391, Sections 4.1.7 and 4.2.3). Some negative test groups use a malformed key or the key of another parameter set"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/XmssVerifyTestVector"
+          }
+        },
+        "source": {
+          "$ref": "common.json#/definitions/Source"
+        },
+        "parameterSet": {
+          "type": "string",
+          "description": "The parameter set under test, by its name in RFC 8391 or NIST SP 800-208 (for example XMSS-SHA2_10_256 or XMSSMT-SHA2_20/2_256). It is given apart from the key because some groups change the OID of the key"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "parameterSet",
+        "publicKey",
+        "source",
+        "tests"
+      ]
+    },
+    "XmssVerifyTestVector": {
+      "type": "object",
+      "properties": {
+        "tcId": {
+          "type": "integer",
+          "description": "Identifier of the test case"
+        },
+        "comment": {
+          "type": "string",
+          "description": "A brief description of the test case"
+        },
+        "msg": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "The message to verify"
+        },
+        "sig": {
+          "type": "string",
+          "format": "HexBytes",
+          "description": "The encoded signature: idx_sig || r || sig_ots || auth for XMSS (RFC 8391, Section 4.1.8); idx_sig || r || the reduced signatures of each layer for XMSS^MT (Section 4.2.4)"
+        },
+        "result": {
+          "$ref": "common.json#/definitions/Result"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A list of flags"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "tcId",
+        "comment",
+        "msg",
+        "sig",
+        "result",
+        "flags"
+      ]
+    }
+  },
+  "properties": {
+    "algorithm": {
+      "type": "string",
+      "description": "the primitive tested in the test file"
+    },
+    "generatorVersion": {
+      "type": "string",
+      "description": "DEPRECATED: prefer \"source\" property in test group",
+      "deprecated": true
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "additional documentation"
+    },
+    "notes": {
+      "$ref": "common.json#/definitions/Notes"
+    },
+    "numberOfTests": {
+      "type": "integer",
+      "description": "the number of test vectors in this test"
+    },
+    "schema": {
+      "enum": [
+        "xmss_verify_schema.json"
+      ]
+    },
+    "testGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/XmssVerifyTestGroup"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "algorithm",
+    "header",
+    "notes",
+    "numberOfTests",
+    "schema",
+    "testGroups"
+  ]
+}

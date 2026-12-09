@@ -1,0 +1,475 @@
+# pqc-edge-vectors through tests/c-libraries of pqc-field-notes 5b0fb83a779f · 08-12-2026 11:37 UTC · Linux 6.18.58.1-microsoft-standard-WSL2 x86_64 · AMD Ryzen 5 5500U with Radeon Graphics
+ML-KEM-512: encapsulation 129, decapsulation with expanded key 88
+ML-KEM-768: encapsulation 181, decapsulation with expanded key 88
+ML-KEM-1024: encapsulation 233, decapsulation with expanded key 88
+ML-DSA-44: verification 416
+ML-DSA-65: verification 302
+ML-DSA-87: verification 303
+Wycheproof 65ca494727a5
+Machine: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Note: in ML-KEM, the "seed" lines whose seed is not 64 bytes long (20 per parameter set) are rejected by the
+harness itself without calling the library.
+
+########## libsodium
+== libsodium 1.0.22  (sha256 adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349)
+libsodium 1.0.22               ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=6
+      1   valid fails       [expanded dk]  (different result)  E12-ACCEPTABLE every coefficient of w set: where the message bit is 1, the values from 1613 on (the last is
+      1   valid fails       [expanded dk]  (different result)  E11-ACCEPTABLE w = 2497 at the last coefficient with that message bit (coefficient 255); Compress_1 gives 0
+      1   valid fails       [expanded dk]  (different result)  E11-ACCEPTABLE w = 2497 at the first coefficient with that message bit (coefficient 0); Compress_1 gives 0 
+      1   valid fails       [expanded dk]  (different result)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 7 of 8 (coefficient 23); Compress_1 gives 0 RoundingBounda
+      1   valid fails       [expanded dk]  (different result)  E11-ACCEPTABLE w = 2497 at a coefficient in lane 15 of 16 (coefficient 47); Compress_1 gives 0 RoundingBoun
+      1   valid fails       [expanded dk]  (different result)  E11-ACCEPTABLE every coefficient of w on the boundary nearest to 3q/4: 2496 where the message bit is 1, 249
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidDeca
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      1   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+
+########## leancrypto
+== leancrypto 1.9.1  (tag v1.9.1; sha256 of the tarball c3fe73e0e164d69e8c88c64b1649513f8e4f41c2f541614a9c4298f6368aa194)
+#### build "def" (options: -Ddefault_library=static -Dapps=disabled)
+/usr/bin/ld: warning: kyber_shuffle_avx2.S.o: missing .note.GNU-stack section implies executable stack
+/usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+/usr/bin/ld: warning: dilithium_shuffle_avx2.S.o: missing .note.GNU-stack section implies executable stack
+/usr/bin/ld: NOTE: This behaviour is deprecated and will be removed in a future version of the linker
+leancrypto 1.9.1 def           ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 def           ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 def           ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+   (repeated with lc_kyber_enc and the internal generator, accept/reject only:)
+leancrypto 1.9.1 def           ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 def           ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 def           ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 def [ctx]         ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [ctx]         ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [ctx]         ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [simple]      ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [simple]      ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [simple]      ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [stream]      ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [stream]      ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 def [stream]      ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+   rejection traces from the library by source file (shows which implementation ran):
+          12 Error -22 at ml-dsa/src/avx2/dilithium_signature_sigver_avx2.c
+         408 Error -22 at ml-dsa/src/dilithium_signature_sigver_impl.h
+         824 Error -22 at ml-kem/src/avx2/kyber_indcpa_avx2.c
+         228 Error -22 at ml-kem/src/kyber_api.c
+         256 Error -22 at ml-kem/src/kyber_indcpa.c
+        1080 Error -22 at ml-kem/src/kyber_kem.c
+          48 Error -74 at ml-dsa/src/avx2/dilithium_signature_sigver_avx2.c
+          48 Error -74 at ml-dsa/src/dilithium_signature_sigver_impl.h
+#### build "c" (options: -Ddefault_library=static -Dapps=disabled -Ddisable-asm=true)
+leancrypto 1.9.1 c             ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 c             ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 c             ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+   (repeated with lc_kyber_enc and the internal generator, accept/reject only:)
+leancrypto 1.9.1 c             ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 c             ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 c             ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=0, valid fails=0
+leancrypto 1.9.1 c [ctx]           ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [ctx]           ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [ctx]           ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [simple]        ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [simple]        ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [simple]        ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [stream]        ML-DSA-44  vectors=416   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [stream]        ML-DSA-65  vectors=302   INVALID ACCEPTED=0   valid rejected=0
+leancrypto 1.9.1 c [stream]        ML-DSA-87  vectors=303   INVALID ACCEPTED=0   valid rejected=0
+   rejection traces from the library by source file (shows which implementation ran):
+        1248 Error -22 at ml-dsa/src/dilithium_signature_sigver_impl.h
+         228 Error -22 at ml-kem/src/kyber_api.c
+        1080 Error -22 at ml-kem/src/kyber_indcpa.c
+        1080 Error -22 at ml-kem/src/kyber_kem.c
+         144 Error -74 at ml-dsa/src/dilithium_signature_sigver_impl.h
+
+########## Linux kernel, lib/crypto/mldsa.c
+== Linux kernel v7.3.5 (git.kernel.org stable, tag v7.3.5)
+   71daa5200c7b57cc792d84229c0dfee64d22d5ebd36be72471d91a4566781b32  lib/crypto/mldsa.c
+   1cc8d2b1f21c87ab49cfc14c956f6474464ac25dd8fddf4645c689ec45dda2f8  include/crypto/mldsa.h
+   c0bdb8f7ecf196a93528ea7a138b5ac0a3ee75ad8578bc771bb5c32c27145a14  lib/crypto/sha3.c
+   e6eda2e4f130f75ef599af86c2cae1e9d61a27cf8a9c7f848b59c807f47dd010  include/crypto/sha3.h
+   d8644d7047b67c7ea1cb0a2dddc5f2773099bd5e8f08586bc3be3db37ed81088  lib/crypto/fips-mldsa.h
+   9a916cb0923931c30fbbca345bc8e453c42d55216558124ce544752e94db4693  lib/crypto/fips-sha.h
+   (O2) check of the kernel SHA-3/SHAKE against hashlib: 272 comparisons, 0 different
+linux v7.3.5 mldsa.c (O2)          ML-DSA-44  vectors=410   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.3.5 mldsa.c (O2)          ML-DSA-65  vectors=296   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.3.5 mldsa.c (O2)          ML-DSA-87  vectors=297   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+   (asan) check of the kernel SHA-3/SHAKE against hashlib: 272 comparisons, 0 different
+linux v7.3.5 mldsa.c (asan)        ML-DSA-44  vectors=410   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.3.5 mldsa.c (asan)        ML-DSA-65  vectors=296   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.3.5 mldsa.c (asan)        ML-DSA-87  vectors=297   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+== Linux kernel v7.0 (git.kernel.org stable, tag v7.0)
+   9363be49a10ee100003f30a93e2a0b6837b6902345f8bee458f537d1d93218a8  lib/crypto/mldsa.c
+   7ed9e15bde67c45a0e21f6c2bb3377d7484d773d394bd539a02d1c6a204a7e75  include/crypto/mldsa.h
+   a8663a91a3efdcbe6a18f078de3cd07a568b921ee13b0925e97ab5f239aeb228  lib/crypto/sha3.c
+   e6eda2e4f130f75ef599af86c2cae1e9d61a27cf8a9c7f848b59c807f47dd010  include/crypto/sha3.h
+   d8644d7047b67c7ea1cb0a2dddc5f2773099bd5e8f08586bc3be3db37ed81088  lib/crypto/fips-mldsa.h
+   e42b9bd2dad9a4b5f702fad4abe1208c35c68fd22401a9dd5a06eefd3f9d6708  lib/crypto/fips.h
+   (O2) check of the kernel SHA-3/SHAKE against hashlib: 272 comparisons, 0 different
+linux v7.0 mldsa.c (O2)            ML-DSA-44  vectors=410   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.0 mldsa.c (O2)            ML-DSA-65  vectors=296   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.0 mldsa.c (O2)            ML-DSA-87  vectors=297   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+   (asan) check of the kernel SHA-3/SHAKE against hashlib: 272 comparisons, 0 different
+linux v7.0 mldsa.c (asan)          ML-DSA-44  vectors=410   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.0 mldsa.c (asan)          ML-DSA-65  vectors=296   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.0 mldsa.c (asan)          ML-DSA-87  vectors=297   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+== Linux kernel v7.4-rc3 (git.kernel.org stable, tag v7.4-rc3)
+   71daa5200c7b57cc792d84229c0dfee64d22d5ebd36be72471d91a4566781b32  lib/crypto/mldsa.c
+   1cc8d2b1f21c87ab49cfc14c956f6474464ac25dd8fddf4645c689ec45dda2f8  include/crypto/mldsa.h
+   c0bdb8f7ecf196a93528ea7a138b5ac0a3ee75ad8578bc771bb5c32c27145a14  lib/crypto/sha3.c
+   e6eda2e4f130f75ef599af86c2cae1e9d61a27cf8a9c7f848b59c807f47dd010  include/crypto/sha3.h
+   d8644d7047b67c7ea1cb0a2dddc5f2773099bd5e8f08586bc3be3db37ed81088  lib/crypto/fips-mldsa.h
+   9a916cb0923931c30fbbca345bc8e453c42d55216558124ce544752e94db4693  lib/crypto/fips-sha.h
+   (O2) check of the kernel SHA-3/SHAKE against hashlib: 272 comparisons, 0 different
+linux v7.4-rc3 mldsa.c (O2)        ML-DSA-44  vectors=410   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.4-rc3 mldsa.c (O2)        ML-DSA-65  vectors=296   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.4-rc3 mldsa.c (O2)        ML-DSA-87  vectors=297   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+   (asan) check of the kernel SHA-3/SHAKE against hashlib: 272 comparisons, 0 different
+linux v7.4-rc3 mldsa.c (asan)      ML-DSA-44  vectors=410   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.4-rc3 mldsa.c (asan)      ML-DSA-65  vectors=296   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+linux v7.4-rc3 mldsa.c (asan)      ML-DSA-87  vectors=297   INVALID ACCEPTED=0   valid rejected=0   (not applicable: 6)
+   diff mldsa.c v7.3.5 -> v7.0: 14 lines changed
+   diff mldsa.c v7.3.5 -> v7.4-rc3: identical
+
+########## strongSwan, ml plugin
+== strongSwan 6.1.0  (sha256 fe6c97481298767213cfc2e9a1da29fdd8018d481ff4cb9cf0283099654f20d4)
+strongswan ML-KEM-512: round trip (generate, encapsulate, decapsulate) with equal secrets: 20 of 20
+strongswan 6.1.0 ml            ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 129 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+strongswan ML-KEM-768: round trip (generate, encapsulate, decapsulate) with equal secrets: 20 of 20
+strongswan 6.1.0 ml            ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+strongswan ML-KEM-1024: round trip (generate, encapsulate, decapsulate) with equal secrets: 20 of 20
+strongswan 6.1.0 ml            ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=0, valid fails=0 | expanded dk: no interface
+   library messages (stderr), grouped:
+         232 ML_KEM_1024 public key encoding invalid
+         128 ML_KEM_512 public key encoding invalid
+         180 ML_KEM_768 public key encoding invalid
+
+########## Nettle, development branch
+== nettle, master branch, commit 10d33c60c1c797c5ac4adb36e22294a91174fcd9 (Sun Nov 15 16:11:06 2026 +0100)
+   Assembly files:    x86_64/fat x86_64
+nettle master 10d33c60         ML-KEM-512  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: no interface | expanded dk: no interface
+nettle master 10d33c60         ML-KEM-768  | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 181 vectors, INVALID ACCEPTED=180, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+nettle master 10d33c60         ML-KEM-1024 | seed: 0 vectors, INVALID ACCEPTED=0, valid fails=0 | encaps: 233 vectors, INVALID ACCEPTED=232, valid fails=0 | expanded dk: 88 vectors, INVALID ACCEPTED=38, valid fails=0
+      2   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the middle of t; stored hash unchanged InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of the first polynomial of t; stored hash unchanged InvalidDeca
+      2   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of t; stored hash unchanged InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the last byte of rho; stored hash unchanged InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the first byte of rho; stored hash unchanged InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Embedded encapsulation key: bit 0 flipped in the byte 16 of rho; stored hash unchanged InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 7 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 31 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 23 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 7 of byte 15 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 6 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 30 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 22 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 6 of byte 14 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 5 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 29 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 21 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 5 of byte 13 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 4 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 28 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 20 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 4 of byte 12 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 3 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 27 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 19 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 3 of byte 11 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 26 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 2 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 18 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 2 of byte 10 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 9 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 25 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 17 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 1 of byte 1 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 8 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 24 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 16 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [expanded dk]   E2c Bit 0 of byte 0 of the stored hash flipped InvalidDecapsulationKey
+      2   INVALID ACCEPTED  [encaps]   E3 Every coefficient is q (the vector t reduces to zero) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Every coefficient is 4095 (all the bytes of t are 0xff) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 96 of polynomial 2 is q (block 6 of 16, lane 0 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 95 of polynomial 2 is q (block 5 of 16, lane 15 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 90 of polynomial 1 is q (block 5 of 16, lane 10 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 85 of polynomial 0 is q (block 5 of 16, lane 5 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 78 of polynomial 2 is q (block 4 of 16, lane 14 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 73 of polynomial 1 is q (block 4 of 16, lane 9 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 68 of polynomial 0 is q (block 4 of 16, lane 4 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 61 of polynomial 2 is q (block 3 of 16, lane 13 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 56 of polynomial 1 is q (block 3 of 16, lane 8 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 51 of polynomial 0 is q (block 3 of 16, lane 3 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 5 of polynomial 1 is q (block 0 of 16, lane 5 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 44 of polynomial 2 is q (block 2 of 16, lane 12 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 39 of polynomial 1 is q (block 2 of 16, lane 7 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 34 of polynomial 0 is q (block 2 of 16, lane 2 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 27 of polynomial 2 is q (block 1 of 16, lane 11 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 255 of polynomial 0 is q (block 15 of 16, lane 15 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 249 of polynomial 2 is q (block 15 of 16, lane 9 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 244 of polynomial 1 is q (block 15 of 16, lane 4 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 238 of polynomial 0 is q (block 14 of 16, lane 14 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 232 of polynomial 2 is q (block 14 of 16, lane 8 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 227 of polynomial 1 is q (block 14 of 16, lane 3 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 221 of polynomial 0 is q (block 13 of 16, lane 13 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 22 of polynomial 1 is q (block 1 of 16, lane 6 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 215 of polynomial 2 is q (block 13 of 16, lane 7 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 210 of polynomial 1 is q (block 13 of 16, lane 2 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 204 of polynomial 0 is q (block 12 of 16, lane 12 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 198 of polynomial 2 is q (block 12 of 16, lane 6 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 193 of polynomial 1 is q (block 12 of 16, lane 1 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 187 of polynomial 0 is q (block 11 of 16, lane 11 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 181 of polynomial 2 is q (block 11 of 16, lane 5 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 176 of polynomial 1 is q (block 11 of 16, lane 0 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 175 of polynomial 1 is q (block 10 of 16, lane 15 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 170 of polynomial 0 is q (block 10 of 16, lane 10 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 17 of polynomial 0 is q (block 1 of 16, lane 1 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 164 of polynomial 2 is q (block 10 of 16, lane 4 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 158 of polynomial 1 is q (block 9 of 16, lane 14 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 153 of polynomial 0 is q (block 9 of 16, lane 9 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 147 of polynomial 2 is q (block 9 of 16, lane 3 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 141 of polynomial 1 is q (block 8 of 16, lane 13 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 136 of polynomial 0 is q (block 8 of 16, lane 8 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 130 of polynomial 2 is q (block 8 of 16, lane 2 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 124 of polynomial 1 is q (block 7 of 16, lane 12 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 119 of polynomial 0 is q (block 7 of 16, lane 7 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 113 of polynomial 2 is q (block 7 of 16, lane 1 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 107 of polynomial 1 is q (block 6 of 16, lane 11 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 102 of polynomial 0 is q (block 6 of 16, lane 6 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 10 of polynomial 2 is q (block 0 of 16, lane 10 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 0 of polynomial 0 is q (block 0 of 16, lane 0 of 16) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficients 2 and 3 of polynomial 0 are q (they share one byte of the encoding) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3329 and 3328 (they share one byte of the encoding) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3329 and 0 (they share one byte of the encoding) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 3328 and 3329 (they share one byte of the encoding) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficients 100 and 101 of polynomial 0 are 0 and 3329 (they share one byte of the encoding) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 9 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 9 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 9 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 8 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 8 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 8 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 7 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 7 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 7 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 65 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 65 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 65 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 64 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 64 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 64 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 63 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 63 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 63 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 4 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 4 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 4 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 33 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 33 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 33 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 32 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 32 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 32 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 31 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 31 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 31 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 3 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 3 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 3 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 255 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 255 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 255 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 253 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 253 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 253 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 252 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 252 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 252 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 251 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 251 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 251 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 248 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 248 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 248 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 247 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 247 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 247 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 240 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 240 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 240 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 239 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 239 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 239 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 224 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 224 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 224 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 223 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 223 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 223 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 2 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 2 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 2 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 192 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 192 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 192 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 191 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 191 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 191 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 17 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 17 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 17 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 16 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 16 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 16 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 15 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 15 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 15 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 129 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 129 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 129 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 127 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 127 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 127 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 100 of every polynomial is q ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 0 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 0 is 4095 (0xfff) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 0 is 4094 (0xffe) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 0 is 3840 (0xf00) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 0 is 3584 (0xe00) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 0 is 3330 (0xd02) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 0 of polynomial 2 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 0 of polynomial 1 is q (3329) ModulusOverflow
+      2   INVALID ACCEPTED  [encaps]   E3 Coefficient 0 of polynomial 0 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Every coefficient below 4096 - q is its value in the base key plus q (226 coefficients); the key reduces to the base key Modulus
+      1   INVALID ACCEPTED  [encaps]   E3 Every coefficient below 4096 - q is its value in the base key plus q (164 coefficients); the key reduces to the base key Modulus
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 84 of polynomial 3 is q (block 5 of 16, lane 4 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 67 of polynomial 3 is q (block 4 of 16, lane 3 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 50 of polynomial 3 is q (block 3 of 16, lane 2 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 33 of polynomial 3 is q (block 2 of 16, lane 1 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 254 of polynomial 3 is q (block 15 of 16, lane 14 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 237 of polynomial 3 is q (block 14 of 16, lane 13 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 220 of polynomial 3 is q (block 13 of 16, lane 12 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 203 of polynomial 3 is q (block 12 of 16, lane 11 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 186 of polynomial 3 is q (block 11 of 16, lane 10 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 169 of polynomial 3 is q (block 10 of 16, lane 9 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 16 of polynomial 3 is q (block 1 of 16, lane 0 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 152 of polynomial 3 is q (block 9 of 16, lane 8 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 15 of polynomial 3 is q (block 0 of 16, lane 15 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 135 of polynomial 3 is q (block 8 of 16, lane 7 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 118 of polynomial 3 is q (block 7 of 16, lane 6 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Diagonal: coefficient 101 of polynomial 3 is q (block 6 of 16, lane 5 of 16) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 9 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 9 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 8 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 7 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 65 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 64 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 63 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 6 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 5 of polynomial 3 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 4 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 4 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 33 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 32 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 31 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 3 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 255 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 255 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 3 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 3 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 3 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 3 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 3 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 3 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 2 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 2 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 2 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 2 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 2 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 254 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 253 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 253 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 253 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 252 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 252 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 251 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 248 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 247 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 240 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 239 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 224 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 223 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 2 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 2 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 192 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 191 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 17 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 16 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 157 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 154 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 15 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 129 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 2 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 2 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 2 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 2 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 2 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 1 is 4095 (0xfff) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 1 is 4094 (0xffe) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 1 is 3840 (0xf00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 1 is 3584 (0xe00) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 128 of polynomial 1 is 3330 (0xd02) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 127 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 127 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 126 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 123 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 115 of polynomial 3 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 108 of polynomial 0 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 1 of polynomial 1 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 0 of polynomial 3 is q (3329) ModulusOverflow
+      1   INVALID ACCEPTED  [encaps]   E3 Coefficient 0 of polynomial 2 is its value in the base key plus q; the key reduces to the base key ModulusOverflow
+END_c-libraries 08-12-2026 11:53 UTC

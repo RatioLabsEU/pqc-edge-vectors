@@ -1,0 +1,3 @@
+mldsa_44_verify_test.json: 180 vectors, 164 with a decodable signature | boundaries hit: 3 of 90 (top34 by tcId 132, wrap by tcId 127, zero by tcId 68)
+mldsa_65_verify_test.json: 210 vectors, 193 with a decodable signature | boundaries hit: 5 of 34 (bottom15 by tcId 143, top1 by tcId 140, top5 by tcId 12, top6 by tcId 1, zero by tcId 73)
+mldsa_87_verify_test.json: 241 vectors, 224 with a decodable signature | boundaries hit: 4 of 34 (bottom11 by tcId 99, bottom4 by tcId 153, top13 by tcId 155, zero by tcId 66)
