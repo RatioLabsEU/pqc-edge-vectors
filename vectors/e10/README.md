@@ -75,7 +75,7 @@ Every E10 vector is run, and none gives a wrong result, in these implementations
 
 | Implementations, as the logs print them | Where |
 |---|---|
-| wolfSSL `511ea63482eb` (automatic, without AVX-512, without AVX2); OpenSSL `354f1cf64842`, AWS-LC `784feabf5fe3` and BoringSSL `12cb59022ae9`, also with AVX-512, AVX2 and AVX masked off through `OPENSSL_ia32cap`; SymCrypt `286762b7730e`; Botan `3a5a820fa54e`; Go `crypto/mldsa` (go1.27.3); CIRCL `31be93db4772`; Bouncy Castle 1.87; RustCrypto `ml-dsa` 0.1.2 (`8d3230a53453`); `libcrux-ml-dsa` 0.0.12 (`24330863b3d1`; auto, portable, AVX2) | AVX2 and AVX-512 |
+| OpenSSL `354f1cf64842`, AWS-LC `784feabf5fe3` and BoringSSL `12cb59022ae9`, also with AVX-512, AVX2 and AVX masked off through `OPENSSL_ia32cap`; Botan `3a5a820fa54e`; Go `crypto/mldsa` (go1.27.3); CIRCL `31be93db4772`; Bouncy Castle 1.87; RustCrypto `ml-dsa` 0.1.2 (`8d3230a53453`); `libcrux-ml-dsa` 0.0.12 (`24330863b3d1`; auto, portable, AVX2) | AVX2 and AVX-512 |
 | pqcrypto (Dart) 0.4.4; noqtis 0.2.2; `@theqrl/mldsa87` 2.2.0 (ML-DSA-87 only) | AVX2 and AVX-512 |
 | SwiftDilithium 3.6.0; pqcrypto_compat v0.3.4 (PHP) | AVX-512 |
 | The E10 files alone, 18 vectors per set: Go `crypto/mldsa` (go1.27.4); CIRCL `31be93db4772`; RustCrypto `ml-dsa` `c361a24d2360`; libcrux `1d6a3ddd667d` (auto, portable, AVX2) | AVX2 |
@@ -95,8 +95,9 @@ These give no wrong result in E10, and do not run every E10 vector:
 
 | Implementations, as the logs print them | Where | Vectors not run |
 |---|---|---|
-| liboqs 0.12.0 to 0.16.0, portable builds, and liboqs 0.16.0, AVX2 build; liboqs 0.16.0 `5a1a854b0dc9` (optimised and portable); PQClean `0586a824fc0d`, clean | AVX2 and AVX-512 | 2 invalid vectors per set, counted as not applicable |
-| PQClean `0586a824fc0d` (aarch64 on ARM64, clean on RISC-V 64 and s390x); liboqs 0.12.0 to 0.16.0 | ARM64, RISC-V 64 and s390x, emulated on AVX2 and AVX-512 | 2 invalid vectors per set, counted as not applicable |
+| liboqs 0.12.0 to 0.16.0, portable builds, and liboqs 0.16.0, AVX2 build; liboqs 0.16.0 `5a1a854b0dc9` (optimised and portable); PQClean `0586a824fc0d`, clean | AVX2 and AVX-512 | Vectors 13 and 15, counted as not applicable: our program leaves out contexts longer than 255 bytes |
+| PQClean `0586a824fc0d` (aarch64 on ARM64, clean on RISC-V 64 and s390x); liboqs 0.12.0 to 0.16.0 | ARM64, RISC-V 64 and s390x, emulated on AVX2 and AVX-512 | Vectors 13 and 15, counted as not applicable: our program leaves out contexts longer than 255 bytes |
+| wolfSSL `511ea63482eb` (automatic, without AVX-512, without AVX2); SymCrypt `286762b7730e` | AVX2 and AVX-512 | Vectors 13 and 15 (contexts of 257 and 512 bytes): the adapters do not pass them to the library and count them as rejected |
 | wolfSSL `f10bbcc7a15e` in nine builds | 32-bit ARM, emulated on AVX2 | Vectors 13 and 15 (contexts of 257 and 512 bytes): the adapter does not pass them to the library and counts them as rejected |
 | OpenJDK 24.0.2, 25.0.5.1, 26.0.2.1 and 27.0.1.1, each with default flags, interpreter only and everything compiled | AVX2 and AVX-512 | 6 vectors per set, counted as not applicable |
 | The ML-DSA verifier of the Linux kernel at v7.0, v7.3.5 and v7.4-rc3 | AVX2 | 6 vectors per set, counted as not applicable |
@@ -104,10 +105,19 @@ These give no wrong result in E10, and do not run every E10 vector:
 
 Logs for this table: `major-libraries.log`, `mldsa-avx2-verifier.log`, `processor-paths.log` and `openjdk.log` in
 `harnesses/logs/` and `harnesses/logs-avx512/`; `arm32.log`, `c-libraries.log` and `rust-go.log` in `harnesses/logs/`.
-Except for wolfSSL, the logs do not name these vectors. In the AVX2 builds of liboqs 0.12.0 to 0.15.0 and PQClean every
-invalid E4 vector appears as accepted, and E13 has no invalid vector, so there the 2 not applicable are invalid E10
-vectors; the other liboqs and PQClean runs give the same counts. The E10 vectors with a non-empty context are 5, 6, 9,
-13, 14 and 15.
+Except for wolfSSL on 32-bit ARM, the logs do not name these vectors. In the AVX2 builds of liboqs 0.12.0 to 0.15.0
+and PQClean every invalid E4 vector appears as accepted, and E13 has no invalid vector, so there the 2 not applicable
+are invalid E10 vectors; the other liboqs and PQClean runs give the same counts. The E10 vectors with a non-empty
+context are 5, 6, 9, 13, 14 and 15.
+
+**Correction, 17 December 2026.** The first version of this file listed wolfSSL on x86_64 and SymCrypt among the
+implementations that run every E10 vector. They do not run vectors 13 and 15: our adapters counted them as rejected
+without passing them to the library. wolfSSL takes the length of the context in one byte, so these vectors cannot be
+passed to it. SymCrypt takes the length in a `SIZE_T`, gives 255 as its maximum and checks it. Run again with the
+check removed from our programs, SymCrypt `286762b7730e`, liboqs 0.16.0 `5a1a854b0dc9` and PQClean `0586a824fc0d`
+(clean) reject both vectors in the three sets: script and log in
+[`tests/adapter-lengths`](https://github.com/RatioLabsEU/pqc-field-notes/tree/main/tests/adapter-lengths) of
+RatioLabsEU/pqc-field-notes.
 
 Discrepancies in E10:
 

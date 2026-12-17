@@ -81,8 +81,13 @@ control, except Python `SLH-DSA`, Dart `pqcrypto` and `@noble/post-quantum`, whi
 
 HashSLH-DSA signatures are equal byte for byte wherever the randomness can be fixed. wolfSSL has no interface for 2
 valid or invalid HashSLH-DSA vectors per set, in verification and in signing, and leancrypto for 1 in each 128 set; the
-log does not name them. HashML-DSA: 48, 40 and 38 verification vectors per level have a fixed result and agree; signing
-was compared with noble only, byte for byte.
+log does not name them. HashML-DSA: 48, 40 and 38 verification vectors per level have a fixed result and agree. In
+wolfSSL two of them per level, HashML-DSA vectors 13 and 14 (contexts of 256 bytes), do not reach the library, which
+takes the length of the context in one byte: our adapter counts them as rejected. Signing was compared with noble only,
+byte for byte.
+
+**Correction, 17 December 2026.** The first version of this file did not say that wolfSSL does not run HashML-DSA
+vectors 13 and 14.
 
 ## Defects these vectors detect in released software
 
