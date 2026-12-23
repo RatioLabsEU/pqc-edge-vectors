@@ -24,7 +24,7 @@ The notes and tests of the earlier parts are in
 
 ## Families
 
-6,461 vectors in 124 files. The family codes are the ones we used while working; they are not consecutive.
+6,632 vectors in 130 files. The family codes are the ones we used while working; they are not consecutive.
 
 | Family | Algorithm | What it covers | Files | Vectors |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@ The notes and tests of the earlier parts are in
 | [E2c](vectors/e2c/) | ML-KEM (FIPS 203) | Decapsulation: the hash check of the key and implicit rejection | 3 | 138 |
 | [E3](vectors/e3/) | ML-KEM | Encapsulation: the modulus check with few coefficients out of range | 3 | 543 |
 | [E4](vectors/e4/) | ML-DSA (FIPS 204) | Verification: the norm of `z` position by position | 3 | 663 |
+| [E5](vectors/e5/) | ML-KEM and ML-DSA private keys in PKCS #8 (RFC 9935, RFC 9881) | Import: the seed, expanded and both forms; a seed and an expanded key that do not match; wrong sizes, tags and order; the identifier of another parameter set | 6 | 171 |
 | [E7](vectors/e7/) | HashML-DSA and HashSLH-DSA | The pre-hash variants: identifier, domain separation, context | 30 | 1,230 |
 | [E8](vectors/e8/) | Composite ML-DSA (RFC 10073) | Verification of the two components and of their encoding | 18 | 923 |
 | [E9](vectors/e9/) | LMS and HSS (RFC 8554, RFC 9858) | Verification: leaf index, typecodes, levels, lengths, the LM-OTS checksum | 21 | 1,356 |
@@ -100,6 +101,9 @@ Stated as it is, because it decides how much to expect from them:
   appended. The README of E9 gives the details.
 - **Defects of others, already fixed, that the vectors detect in released versions**: listed in the README of each
   family, with the public source of each.
+- **Private keys in PKCS #8 (E5): no defect of our own.** Three libraries load some key that is not one of the
+  encodings of the RFCs; each has a known reason, a change already proposed in its own repository or a choice
+  written in its code. The README of E5 gives the details.
 - **Several families found nothing**, and some classes of vectors detect no defect that has ever existed. The
   READMEs say which.
 - **Of 27 documented defects that have existed**, the public vectors and these detect 18 in common, the public

@@ -1,0 +1,404 @@
+# E5 · 23-12-2026 06:35 UTC · 171 vectors from 6 files
+# Host: Linux 6.18.58.1-microsoft-standard-WSL2 x86_64; gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0; g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== OpenSSL 4.1.1 (e6d19b7ea820)
+  ML-DSA-44    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-65    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-87    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-KEM-1024  valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-512   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-768   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+== OpenSSL 3.5.10 (938b2b47eb2a)
+  ML-DSA-44    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-65    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-87    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-KEM-1024  valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-512   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-768   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+== AWS-LC v5.19.0 (99ba05918ab9)
+  ML-DSA-44    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=2; acceptable: loaded, usable=1; acceptable: rejected at import=6; invalid: rejected at import=17; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+      INVALID LOADED, usable: tcId 24 [WrongEncoding] seed form followed by one more byte inside the privateKey OCTET STRING -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+      INVALID LOADED, usable: tcId 25 [WrongEncoding] both form followed by a third OCTET STRING inside the SEQUENCE -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-DSA-65    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=2; acceptable: loaded, usable=1; acceptable: rejected at import=6; invalid: rejected at import=17; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+      INVALID LOADED, usable: tcId 24 [WrongEncoding] seed form followed by one more byte inside the privateKey OCTET STRING -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+      INVALID LOADED, usable: tcId 25 [WrongEncoding] both form followed by a third OCTET STRING inside the SEQUENCE -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-DSA-87    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=2; acceptable: loaded, usable=1; acceptable: rejected at import=6; invalid: rejected at import=17; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+      INVALID LOADED, usable: tcId 24 [WrongEncoding] seed form followed by one more byte inside the privateKey OCTET STRING -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+      INVALID LOADED, usable: tcId 25 [WrongEncoding] both form followed by a third OCTET STRING inside the SEQUENCE -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-KEM-1024  valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-512   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-768   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+== BoringSSL main (887a56d68bde)
+  ML-DSA-44    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-65    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-87    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-KEM-1024  valid forms (seed, expanded, both): s-- | acceptable: rejected at import=5; invalid: rejected at import=20; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-512   not offered (parameter set not offered: N,N,N)
+  ML-KEM-768   valid forms (seed, expanded, both): s-- | acceptable: rejected at import=5; invalid: rejected at import=20; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+== wolfSSL v5.9.6-stable (e45c9bb894c6)
+  ML-DSA-44    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=3; acceptable: loaded, usable=6; acceptable: loaded, wrong result at use=1; invalid: rejected at import=16; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> loaded, public key of the seed half; usable (signature verifies with own+seed); use: sign:ok,own+seed:ok,exp:bad
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> loaded, public key of the seed half; usable (signature verifies with own+seed); use: sign:ok,own+seed:ok,exp:bad
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> loaded, no public key given; wrong result at use (signature verifies under no candidate key); use: sign:ok,exp:bad
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> loaded, no public key given; usable (signature verifies with exp); use: sign:ok,exp:ok
+      INVALID LOADED, usable: tcId 16 [WrongSize] both form, expanded key one byte short -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+      INVALID LOADED, usable: tcId 17 [WrongSize] both form, empty seed -> no public key given; usable (signature verifies with base); use: sign:ok,base:ok
+      INVALID LOADED, usable: tcId 18 [WrongSize] both form, empty expanded key -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-DSA-65    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=3; acceptable: loaded, usable=6; acceptable: loaded, wrong result at use=1; invalid: rejected at import=16; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> loaded, public key of the seed half; usable (signature verifies with own+seed); use: sign:ok,own+seed:ok,exp:bad
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> loaded, public key of the seed half; usable (signature verifies with own+seed); use: sign:ok,own+seed:ok,exp:bad
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> loaded, no public key given; wrong result at use (signature verifies under no candidate key); use: sign:ok,exp:bad
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> loaded, no public key given; usable (signature verifies with exp); use: sign:ok,exp:ok
+      INVALID LOADED, usable: tcId 16 [WrongSize] both form, expanded key one byte short -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+      INVALID LOADED, usable: tcId 17 [WrongSize] both form, empty seed -> no public key given; usable (signature verifies with base); use: sign:ok,base:ok
+      INVALID LOADED, usable: tcId 18 [WrongSize] both form, empty expanded key -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-DSA-87    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=3; acceptable: loaded, usable=6; acceptable: loaded, wrong result at use=1; invalid: rejected at import=16; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> loaded, public key of the seed half; usable (signature verifies with own+seed); use: sign:ok,own+seed:ok,exp:bad
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> loaded, public key of the seed half; usable (signature verifies with own+seed); use: sign:ok,own+seed:ok,exp:bad
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> loaded, public key of both halves (equal); usable (signature verifies with own+seed+exp); use: sign:ok,own+seed+exp:ok
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> loaded, no public key given; wrong result at use (signature verifies under no candidate key); use: sign:ok,exp:bad
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> loaded, no public key given; usable (signature verifies with exp); use: sign:ok,exp:ok
+      INVALID LOADED, usable: tcId 16 [WrongSize] both form, expanded key one byte short -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+      INVALID LOADED, usable: tcId 17 [WrongSize] both form, empty seed -> no public key given; usable (signature verifies with base); use: sign:ok,base:ok
+      INVALID LOADED, usable: tcId 18 [WrongSize] both form, empty expanded key -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-KEM-1024  not offered (parameter set not offered: N,N,N)
+  ML-KEM-512   not offered (parameter set not offered: N,N,N)
+  ML-KEM-768   not offered (parameter set not offered: N,N,N)
+== Botan 3.14.1 (01af88c039fc)
+  ML-DSA-44    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-65    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-87    valid forms (seed, expanded, both): sss | acceptable: rejected at import=7; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-KEM-1024  valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-512   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-768   valid forms (seed, expanded, both): sss | acceptable: rejected at import=5; invalid: rejected at import=20; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+== Bouncy Castle 1.87 (bcprov-jdk18on, on Java 21.0.13.1)
+  ML-DSA-44    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=1; acceptable: loaded, usable=1; acceptable: rejected at import=6; invalid: rejected at import=18; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> loaded, public key of the expanded half; usable (signature verifies with own+exp); use: sign:ok,own+exp:ok
+      INVALID LOADED, usable: tcId 19 [WrongEncoding,WrongSize] seed in a plain OCTET STRING (tag 04) instead of [0]: as an expandedKey it has t -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-DSA-65    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=1; acceptable: loaded, usable=1; acceptable: rejected at import=6; invalid: rejected at import=18; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> loaded, public key of the expanded half; usable (signature verifies with own+exp); use: sign:ok,own+exp:ok
+      INVALID LOADED, usable: tcId 19 [WrongEncoding,WrongSize] seed in a plain OCTET STRING (tag 04) instead of [0]: as an expandedKey it has t -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-DSA-87    valid forms (seed, expanded, both): sss | INVALID LOADED, usable=1; acceptable: loaded, usable=1; acceptable: rejected at import=6; invalid: rejected at import=18; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> loaded, public key of the expanded half; usable (signature verifies with own+exp); use: sign:ok,own+exp:ok
+      INVALID LOADED, usable: tcId 19 [WrongEncoding,WrongSize] seed in a plain OCTET STRING (tag 04) instead of [0]: as an expandedKey it has t -> public key of the base key; usable (signature verifies with own+base); use: sign:ok,own+base:ok
+  ML-KEM-1024  valid forms (seed, expanded, both): sss | INVALID LOADED, usable=1; acceptable: loaded, wrong result at use=1; acceptable: rejected at import=4; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> loaded, public key of the expanded half; wrong result at use (decapsulation returns another secret); use: own+exp:mismatch
+      INVALID LOADED, usable: tcId 18 [WrongEncoding,WrongSize] seed in a plain OCTET STRING (tag 04) instead of [0]: as an expandedKey it has t -> public key of the base key; usable (round trip ok with own+base); use: own+base:ok
+  ML-KEM-512   valid forms (seed, expanded, both): sss | INVALID LOADED, usable=1; acceptable: loaded, wrong result at use=1; acceptable: rejected at import=4; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> loaded, public key of the expanded half; wrong result at use (decapsulation returns another secret); use: own+exp:mismatch
+      INVALID LOADED, usable: tcId 18 [WrongEncoding,WrongSize] seed in a plain OCTET STRING (tag 04) instead of [0]: as an expandedKey it has t -> public key of the base key; usable (round trip ok with own+base); use: own+base:ok
+  ML-KEM-768   valid forms (seed, expanded, both): sss | INVALID LOADED, usable=1; acceptable: loaded, wrong result at use=1; acceptable: rejected at import=4; invalid: rejected at import=19; valid: loads and works=3
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> loaded, public key of the expanded half; wrong result at use (decapsulation returns another secret); use: own+exp:mismatch
+      INVALID LOADED, usable: tcId 18 [WrongEncoding,WrongSize] seed in a plain OCTET STRING (tag 04) instead of [0]: as an expandedKey it has t -> public key of the base key; usable (round trip ok with own+base); use: own+base:ok
+== Go go1.27.4 crypto/x509
+  ML-DSA-44    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-65    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-87    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-KEM-1024  not offered (refuses the three valid: R,R,R)
+  ML-KEM-512   not offered (refuses the three valid: R,R,R)
+  ML-KEM-768   not offered (refuses the three valid: R,R,R)
+== RustCrypto ml-dsa/ml-kem 0.1.3/0.3.8
+  ML-DSA-44    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-65    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-DSA-87    valid forms (seed, expanded, both): s-- | acceptable: rejected at import=7; invalid: rejected at import=19; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in K (one bit); the public ke -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in tr (one bit); signatures m -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of s -> refused at import
+      acceptable tcId 8 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 9 [InconsistentExpandedKey] expandedKey form with one bit of tr changed: tr is not the hash of the public ke -> refused at import
+      acceptable tcId 10 [InconsistentExpandedKey] expandedKey form with the first coefficient of t0 changed: t0 is not the low par -> refused at import
+  ML-KEM-1024  valid forms (seed, expanded, both): s-- | acceptable: rejected at import=5; invalid: rejected at import=20; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-512   valid forms (seed, expanded, both): s-- | acceptable: rejected at import=5; invalid: rejected at import=20; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+  ML-KEM-768   valid forms (seed, expanded, both): s-- | acceptable: rejected at import=5; invalid: rejected at import=20; valid: form not offered=2; valid: loads and works=1
+      form not offered: tcId 2 [ValidKey] expandedKey form
+      form not offered: tcId 3 [ValidKey] both form, expanded key generated from the seed
+      acceptable tcId 4 [SeedExpandedMismatch] both form, expanded key generated from another seed -> refused at import
+      acceptable tcId 5 [SeedExpandedMismatch] both form, expanded key differs from the seed only in z (one bit); the key pair  -> refused at import
+      acceptable tcId 6 [SeedExpandedMismatch] both form, expanded key differs from the seed only in the first coefficient of t -> refused at import
+      acceptable tcId 7 [SeedExpandedMismatch,HashCheck] both form, expanded key differs from the seed only in the stored H(ek) (one bit) -> refused at import
+      acceptable tcId 8 [InconsistentExpandedKey] expandedKey form with the first coefficient of the secret vector changed; the st -> refused at import
+END 06:35 UTC

@@ -1,0 +1,11 @@
+[package]
+name = "pkcs8-rustcrypto"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# E5 · PKCS #8 import and use with the RustCrypto ml-kem and ml-dsa crates, exact released versions.
+[dependencies]
+ml-kem = { version = "=0.3.8", features = ["pkcs8", "getrandom"] }
+ml-dsa = { version = "=0.1.3", features = ["pkcs8"] }
+hex = "0.4"

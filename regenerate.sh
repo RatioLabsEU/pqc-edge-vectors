@@ -28,6 +28,7 @@ SETS="SLH-DSA-SHA2-128s SLH-DSA-SHA2-128f SLH-DSA-SHA2-192s SLH-DSA-SHA2-192f SL
   done
   echo "python3 -B $G/gen_e3_mlkem_encaps.py e3 > log/e3.log 2>&1"
   echo "python3 -B $G/gen_e2c_mlkem_decaps_hash.py e2c > log/e2c.log 2>&1"
+  echo "python3 -B $G/gen_e5_private_key_formats.py e5 > log/e5.log 2>&1"
   echo "python3 -B $G/gen_e11_mlkem_decaps_rounding.py e11 > log/e11.log 2>&1"
   echo "python3 -B $G/gen_e12_mlkem_decaps_every_w.py e12 > log/e12.log 2>&1"
   echo "python3 -B $G/gen_e13_mldsa_decompose.py generate e13 > log/e13.log 2>&1"

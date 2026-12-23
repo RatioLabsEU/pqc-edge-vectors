@@ -1,0 +1,128 @@
+{
+  "type": "object",
+  "properties": {
+    "algorithm": {
+      "enum": [
+        "ML-KEM-512",
+        "ML-KEM-768",
+        "ML-KEM-1024",
+        "ML-DSA-44",
+        "ML-DSA-65",
+        "ML-DSA-87"
+      ]
+    },
+    "header": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "additional documentation"
+    },
+    "notes": {
+      "$ref": "common.json#/definitions/Notes"
+    },
+    "numberOfTests": {
+      "type": "integer",
+      "description": "the number of test vectors in this test"
+    },
+    "schema": {
+      "enum": [
+        "private_key_pkcs8_schema.json"
+      ]
+    },
+    "testGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/PrivateKeyPkcs8ImportGroup"
+      }
+    }
+  },
+  "required": [
+    "algorithm",
+    "numberOfTests",
+    "schema",
+    "testGroups"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "PrivateKeyPkcs8ImportGroup": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "PrivateKeyPkcs8Import"
+          ]
+        },
+        "source": {
+          "$ref": "common.json#/definitions/Source"
+        },
+        "parameterSet": {
+          "type": "string",
+          "description": "The parameter set that the keys of this group are for"
+        },
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tcId": {
+                "type": "integer",
+                "description": "Identifier of the test case"
+              },
+              "comment": {
+                "type": "string",
+                "description": "A brief description of the test case"
+              },
+              "privateKeyPkcs8": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The private key: a DER-encoded OneAsymmetricKey (PKCS #8)"
+              },
+              "publicKeyFromSeed": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The public key that the seed in the private key generates; absent when the key has no usable seed"
+              },
+              "publicKeyFromExpanded": {
+                "type": "string",
+                "format": "HexBytes",
+                "description": "The public key of the expanded key in the private key; absent when the key has no usable expanded key"
+              },
+              "result": {
+                "type": "string",
+                "description": "Test result",
+                "enum": [
+                  "valid",
+                  "invalid",
+                  "acceptable"
+                ]
+              },
+              "flags": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "A list of flags"
+              }
+            },
+            "required": [
+              "tcId",
+              "comment",
+              "result",
+              "flags",
+              "privateKeyPkcs8"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "source",
+        "parameterSet",
+        "tests"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
