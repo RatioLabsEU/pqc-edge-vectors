@@ -106,4 +106,7 @@ with a 256-byte context.
 
 - Earlier releases were run only for OpenSSL, liboqs, Botan and leancrypto (above). One key per parameter set, apart
   from the public-key groups.
-- Two injected faults (the root compared only in part) cannot be detected by any vector: that needs a forged signature.
+- Two injected faults (the root compared in its first 8 bytes only, or in all its bytes but the last) are detected by
+  no vector: that needs a signature whose computed root agrees with PK.root in at least 8 bytes, which is out of reach.
+  A comparison of very few bytes, or one that stops at a zero byte, can be detected without that, and E1 has no
+  vectors for it yet: see [issue 1](https://github.com/RatioLabsEU/pqc-edge-vectors/issues/1).
