@@ -17,6 +17,7 @@ SETS="SLH-DSA-SHA2-128s SLH-DSA-SHA2-128f SLH-DSA-SHA2-192s SLH-DSA-SHA2-192f SL
   for s in $SETS; do
     echo "python3 -B $G/gen_e1_slhdsa_verify.py e1 $s > log/e1v_$s.log 2>&1"
     echo "python3 -B $G/gen_e1_slhdsa_sign.py e1 $s > log/e1s_$s.log 2>&1"
+    echo "python3 -B $G/gen_e1_slhdsa_root_compare.py e1 $s > log/e1r_$s.log 2>&1"
     echo "python3 -B $G/gen_e7_hashslhdsa.py e7 $s > log/e7_$s.log 2>&1"
   done
   python3 -B -c "import sys; sys.path.insert(0, '$G'); import composite_ref as C; print('\n'.join(C.ALGS))" | while read -r a; do
