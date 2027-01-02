@@ -3,11 +3,11 @@ Each cell: accepts invalid / rejects valid / breaks (FP/FN/ERR).
 | Mutant | Fault it represents | A (ACVP) | E1 | E7 | Detected by |
 |---|---|---|---|---|---|
 | reference without fault | control: must give 0 everywhere | 0/0/0 | 0/0/0 | 0/0/0 | control OK |
-| real: SPHINCS+ 3.1 under the SLH-DSA name | [R-SLHDSA-01 · pqc-field-notes 2026-slhdsa-interoperability] FORS indices in the order of SPHINCS+ 3.1 (Alg. 17, line 1) and without the prefix of the external interface (Alg. 24, line 4): libbitcoinpqc fc08c052 | 0/64/0 | 2/120/0 | 0/104/0 | both |
-| real: internal interface as the public one | [R-SLHDSA-02 · PQMagic#15] verifies M without 0x00 || |ctx| || ctx and without a context parameter (Alg. 24, line 4): PQMagic 42f5b6e6 | 0/24/0 | 12/120/0 | 0/0/0 | both |
+| real: SPHINCS+ 3.1 under the SLH-DSA name | [R-SLHDSA-01 · pqc-field-notes 2026-slhdsa-interoperability] FORS indices in the order of SPHINCS+ 3.1 (Alg. 17, line 1) and without the prefix of the external interface (Alg. 24, line 4): libbitcoinpqc fc08c052 | 0/64/0 | 2/132/0 | 0/104/0 | both |
+| real: internal interface as the public one | [R-SLHDSA-02 · PQMagic#15] verifies M without 0x00 || |ctx| || ctx and without a context parameter (Alg. 24, line 4): PQMagic 42f5b6e6 | 0/24/0 | 12/132/0 | 0/0/0 | both |
 | real: empty message rejected | [R-SLHDSA-03 · pqc-field-notes 2026-mldsa-signing-and-slhdsa] verification returns false for an empty message; gmsm v0.45.4 | 0/0/0 | 0/24/0 | 0/0/0 | ours only |
 
-Vectors per collection (excluding "acceptable"): A 504, E1 548, E7 648. Parameter sets: all 12
+Vectors per collection (excluding "acceptable"): A 504, E1 668, E7 648. Parameter sets: all 12
 Mutants: 3. A only: 0; ours only: 1; both: 2; nobody: 0
 
 ## Vector classes that detect each real defect
@@ -20,16 +20,17 @@ Mutants: 3. A only: 0; ours only: 1; both: 2; nobody: 0
   - E7 · valid · ValidSignature · "baseline: non-empty message, empty context": 28
   - E7 · valid · ValidSignature,EmptyMessage · "empty message, empty context": 28
   - E7 · valid · ValidSignature,BoundaryCondition · "context of # bytes (the maximum)": 14
+  - E1 · valid · ValidSignature,ZeroByteInRoot · "PK.root starts with a zero byte": 12
   - E1 · valid · ValidSignature · "baseline: non-empty message, empty context": 12
   - E1 · valid · ValidSignature,EmptyMessage · "empty message, empty context": 12
   - E1 · valid · ValidSignature,EmptyMessage · "empty message, context of # bytes": 12
   - E1 · valid · ValidSignature,BoundaryCondition · "context of # bytes (the maximum)": 12
   - E1 · valid · ValidSignature,BoundaryCondition · "context of one zero byte": 12
   - E1 · valid · ValidSignature,LongMessage · "message of # bytes (more than one block of every hash function used)": 12
-  - E1 · valid · ValidSignature,IndexBoundary · "message chosen so that H_msg gives idx_leaf = # (the first leaf of the bottom tree)": 12
-  - ... and 5 more classes
+  - ... and 6 more classes
 - **real: internal interface as the public one**: 
   - A · valid · pure · "valid signature and message - signature should verify successfully": 24
+  - E1 · valid · ValidSignature,ZeroByteInRoot · "PK.root starts with a zero byte": 12
   - E1 · valid · ValidSignature · "baseline: non-empty message, empty context": 12
   - E1 · valid · ValidSignature,EmptyMessage · "empty message, empty context": 12
   - E1 · valid · ValidSignature,EmptyMessage · "empty message, context of # bytes": 12
@@ -73,6 +74,13 @@ Mutants: 3. A only: 0; ours only: 1; both: 2; nobody: 0
 | E1 | invalid | ModifiedSignature | one bit flipped in: R | 12 | **none** |
 | E1 | invalid | ModifiedSignature | one bit flipped in: hypertree layer #, WOTS+ chain # | 72 | **none** |
 | E1 | invalid | ModifiedSignature | one bit flipped in: hypertree layer #, authentication node # | 72 | **none** |
+| E1 | invalid | PartialRootComparison | computed root equal to PK.root in its first # byte only | 12 | **none** |
+| E1 | invalid | PartialRootComparison | computed root equal to PK.root in its first # bytes only | 24 | **none** |
+| E1 | invalid | PartialRootComparison | computed root equal to PK.root in its last # byte only | 12 | **none** |
+| E1 | invalid | PartialRootComparison | computed root equal to PK.root in its last # bytes only | 24 | **none** |
+| E1 | invalid | RootChangedInKey | signed with the first byte of PK.root changed in the key: the computed root differs from PK.root in that byte  | 12 | **none** |
+| E1 | invalid | RootChangedInKey | signed with the last byte of PK.root changed in the key: the computed root differs from PK.root in that byte o | 12 | **none** |
+| E1 | invalid | ZeroByteInRoot | PK.root and the computed root both start with a zero byte and differ in every comparison of whole bytes after  | 12 | **none** |
 | E1 | valid | ValidSignature | baseline: non-empty message, empty context | 12 | R-SLHDSA-01, R-SLHDSA-02 |
 | E1 | valid | ValidSignature,BoundaryCondition | context of # bytes (the maximum) | 12 | R-SLHDSA-01, R-SLHDSA-02 |
 | E1 | valid | ValidSignature,BoundaryCondition | context of one zero byte | 12 | R-SLHDSA-01, R-SLHDSA-02 |
@@ -83,6 +91,7 @@ Mutants: 3. A only: 0; ours only: 1; both: 2; nobody: 0
 | E1 | valid | ValidSignature,IndexBoundary | message chosen so that H_msg gives the top # bits of idx_tree all zero | 12 | R-SLHDSA-01, R-SLHDSA-02 |
 | E1 | valid | ValidSignature,IndexBoundary | message chosen so that H_msg gives the top bit of idx_tree set and every unused bit of the digest bytes set to | 12 | R-SLHDSA-01, R-SLHDSA-02 |
 | E1 | valid | ValidSignature,LongMessage | message of # bytes (more than one block of every hash function used) | 12 | R-SLHDSA-01, R-SLHDSA-02 |
+| E1 | valid | ValidSignature,ZeroByteInRoot | PK.root starts with a zero byte | 12 | R-SLHDSA-01, R-SLHDSA-02 |
 | E7 | invalid | ContextMismatch | signature for a context of one zero byte, verified with the empty context | 12 | **none** |
 | E7 | invalid | ContextMismatch | signature made with context 'a', verified with the empty context | 12 | **none** |
 | E7 | invalid | ContextMismatch | signature made with the empty context, verified with context 'a' | 48 | **none** |

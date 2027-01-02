@@ -51,6 +51,7 @@ redundant, not how many unknown defects it would catch.
 | `pruning_slhdsa.py` | one | The smallest subset of E1 and E7 that detects the same faults |
 | `mutants_lms.py` | general, `lenient` | Botan's test data, NIST ACVP and Mbed TLS test data ([`LMS_PUBLIC_DATA.md`](LMS_PUBLIC_DATA.md)); E9 |
 | `mutants_xmss.py` | one | Botan's test data; E15 |
+| `xmss_root_changed.py` | one | None: it shows that a root compared only in part can be detected in XMSS, with a signature made with one byte of the root changed in the key (output in `xmss_root_changed.txt`) |
 | `mutants_composite.py` | one | E8 (there are no public negative vectors) |
 | `pruning_composite.py` | one | The smallest subset of E8 that detects the same faults |
 

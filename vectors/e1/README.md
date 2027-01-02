@@ -4,7 +4,8 @@ Family E1. Test vectors in Wycheproof format for pure SLH-DSA through the extern
 parameter sets: verification (Algorithm 24, M' = 0x00 ‖ |ctx| ‖ ctx ‖ M, and Algorithm 20) and signing (Algorithm 22,
 deterministic and with additional randomness). Of the 35 or 36 invalid verification vectors per set, 8 are well-formed
 signatures made over another encoding of the message (context mismatch, 256-byte context, domain separation); the
-others are signatures or public keys of the wrong length or with one bit changed.
+others are signatures or public keys of the wrong length or with one bit changed. Two more files per set are about
+one step only, the comparison of the computed root with PK.root.
 
 ## Files
 
@@ -16,7 +17,9 @@ of Wycheproof, which has none for SLH-DSA. In each set the signing file uses the
 | `slh_dsa_{sha2,shake}_128{s,f}_verify_test.json` | 4 | 45 | 10 | 35 | 0 |
 | `slh_dsa_{sha2,shake}_{192,256}{s,f}_verify_test.json` | 8 | 46 | 10 | 36 | 0 |
 | `slh_dsa_{sha2,shake}_{128,192,256}{s,f}_sign_test.json` | 12 | 11 | 7 | 4 | 0 |
-| Total | 24 | 680 | 204 | 476 | 0 |
+| `slh_dsa_{sha2,shake}_{128,192,256}{s,f}_verify_root_changed_test.json` | 12 | 2 | 0 | 2 | 0 |
+| `slh_dsa_{sha2,shake}_{128,192,256}{s,f}_verify_root_compare_test.json` | 12 | 8 | 1 | 7 | 0 |
+| Total | 48 | 800 | 216 | 584 | 0 |
 
 Per set, verification: 10 valid (baseline; the empty message with two contexts; 255-byte and one-zero-byte contexts; a
 300-byte message; four messages that put the indices from `H_msg` at their extremes: first and last leaf, top bit of
@@ -25,16 +28,38 @@ domain-separation cases, 4 signature lengths, 17 single-bit flips across R, FORS
 public-key lengths and 4 (128 sets) or 5 bit flips in the public key. Signing: the first 5 valid cases, 2 with `rnd`
 (`rnd` = PK.seed must give the baseline), 2 with a 256-byte context and 2 private keys of the wrong length.
 
+The comparison of the computed root with PK.root (the last step of verification), per set:
+
+- **`_root_changed_`, 2 invalid.** The signature is made with a private key in which one byte of PK.root was changed,
+  the first or the last, and the public key of the vector has the same change. PK.root enters the signature only
+  through `H_msg`, so signer and verifier compute the same digest, and verification arrives at the root of the
+  unchanged key: the computed root differs from PK.root in that byte only. A verifier that leaves the last byte out
+  of the comparison (the first n-1 bytes, the first 8, the first one) accepts the second vector; one that leaves the
+  first byte out accepts the first. The construction is the one described for SLH-DSA in
+  [issue 304 of C2SP/wycheproof](https://github.com/C2SP/wycheproof/issues/304), by gabrielrondon.
+- **`_root_compare_`, 1 valid and 7 invalid, contributed by [yatuk](https://github.com/yatuk)**
+  ([issue 1](https://github.com/RatioLabsEU/pqc-edge-vectors/issues/1),
+  [pull request 2](https://github.com/RatioLabsEU/pqc-edge-vectors/pull/2)). Six signatures in which the last
+  authentication node of the top tree was replaced, after a search, so that the computed root agrees with PK.root in
+  its first or its last 1, 2 or 3 bytes and in nothing else (flag `PartialRootComparison`). And a key whose PK.root
+  starts with a zero byte, with a valid signature and with one whose computed root also starts with a zero byte and
+  differs after it (flag `ZeroByteInRoot`): a comparison of the roots as C strings (`strcmp`, `strncmp`) accepts it.
+  The searches are stored in `generators/e1_root_compare_hits.json`.
+
 ## What the public vectors already cover, and what these add
 
 - Wycheproof (commit `c0cfeee06548`) has no SLH-DSA vectors. The NIST ACVP vectors are known-answer tests; their
   shortest message is one byte, and their invalid sigVer cases are random changes to a valid signature.
 - Faults injected one at a time into the reference verifier, run against ACVP sigVer (504 vectors) and against E1 with
-  the HashSLH-DSA files of E7: of 44 faults that break the normal path, both detect 41, only E1/E7 detect 1 (a 256-byte
-  context treated as empty), neither detects 2. Of 12 lenient verifiers (correct, but also accepting a variant such
-  as another context or the internal interface), only E1/E7 detect 11, both 1 (bytes after the signature), neither 0.
-  The faults were written by the authors of the vectors: this is regression coverage, not independent detection power.
-- For E1 and HashSLH-DSA verification together, 161 of the 1,304 vectors (13 or 14 per set) detect the same faults; in
+  the HashSLH-DSA files of E7: of 44 faults that break the normal path, both detect 41 and only E1/E7 detect 3 (a
+  256-byte context treated as empty, and the root compared in its first n-1 bytes or in its first 8, which the
+  `_root_changed_` vectors detect). Before those vectors were added, neither collection detected the last two, and
+  this README said that no vector could, which was wrong. Of 12 lenient verifiers (correct, but also accepting a
+  variant such as another context or the internal interface), only E1/E7 detect 11, both 1 (bytes after the
+  signature), neither 0. The faults were written by the authors of the vectors: this is regression coverage, not
+  independent detection power.
+- For the first 24 files of E1 and HashSLH-DSA verification together (this study was made before the root-comparison
+  files), 161 of the 1,304 vectors (13 or 14 per set) detect the same faults; in
   one set, coherent negatives plus one valid signature. None of the 17 bit flips is needed; they repeat what ACVP does.
 - Against documented real defects, the empty-message vectors detect one that ACVP does not (gmsm, below). Apart from the
   signature made through the internal interface, no invalid class of E1 detects a documented real defect.
@@ -49,15 +74,24 @@ and 4n (private) bytes. Without `rnd`, opt_rand = PK.seed; with `rnd`, the hedge
 
 ## How the vectors were made
 
-Generators `gen_e1_slhdsa_verify.py` and `gen_e1_slhdsa_sign.py`, on `slhdsa_ref.py`, a pure-Python reference that
+Generators `gen_e1_slhdsa_verify.py`, `gen_e1_slhdsa_sign.py`, `gen_e1_slhdsa_root_changed.py` and
+`gen_e1_slhdsa_root_compare.py` (by yatuk; it rebuilds its vectors from the stored searches and checks them), on
+`slhdsa_ref.py`, a pure-Python reference that
 follows the numbered algorithms of FIPS 205. Standard library only; keys from SHAKE-256 of a fixed label, so a second
 run gives the same bytes. Each vector is checked with the reference verifier before it is written. Self-test:
 `selftest_slhdsa.py` matches OpenSSL 3.5 or later byte for byte (key generation from seed, deterministic signing, twelve
-sets). The files validate against their schemas; an earlier version passed `vectorgen fmt --check` and `lint`.
+sets). The 48 files pass `vectorgen fmt --check` and `lint` (`cross-checks/wycheproof-format`).
 
 ## Cross-checks
 
 Scripts and adapters, with the logs of the runs made with them: [`cross-checks/slhdsa`](../../cross-checks/slhdsa/) and [`cross-checks/libsodium`](../../cross-checks/libsodium/).
+
+The logs of the parts `c`, `languages` and `node` of `run_slhdsa.sh` are from 2 January 2027, a run of the same
+versions with the 48 files; the other logs are from December 2026 and have the first 24 files only. So the 24
+root-comparison files were run with the implementations of the first three rows of the table, the two rows of Rust,
+Go, Java, Python and Dart packages, gmsm, and OpenSSL 3.5.9 through Node.js. Every one gives the expected result on
+the 120 root-comparison vectors of the sets it has: none accepts an invalid one. They were not run with the earlier
+releases, libsodium, SwiftSPHINCS, Bouncy Castle C# or PQMagic.
 
 In the logged runs each program of the table first ran the ACVP sigVer vectors as a control, with no differences,
 except Python `SLH-DSA` and Dart `pqcrypto`, which `run_slhdsa.sh` runs without it. The row marked "earlier run" comes
@@ -106,7 +140,5 @@ with a 256-byte context.
 
 - Earlier releases were run only for OpenSSL, liboqs, Botan and leancrypto (above). One key per parameter set, apart
   from the public-key groups.
-- Two injected faults (the root compared in its first 8 bytes only, or in all its bytes but the last) are detected by
-  no vector: that needs a signature whose computed root agrees with PK.root in at least 8 bytes, which is out of reach.
-  A comparison of very few bytes, or one that stops at a zero byte, can be detected without that, and E1 has no
-  vectors for it yet: see [issue 1](https://github.com/RatioLabsEU/pqc-edge-vectors/issues/1).
+- The root-comparison vectors change the first or the last byte of the root, or make the first or the last 1, 2 or 3
+  bytes agree. A comparison that skips only bytes in the middle of the root is not covered.

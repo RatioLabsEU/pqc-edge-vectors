@@ -16,7 +16,7 @@ runs. Each directory has a README with the versions, the requirements, the time 
 | [`xwing/`](xwing/) | E14 | CIRCL, noble, BoringSSL and RustCrypto |
 | [`xmss/`](xmss/) | E15 | Botan, wolfSSL, liboqs, Bouncy Castle (1.87 and main branch), and a control with a memory checker |
 | [`pkcs8-private-keys/`](pkcs8-private-keys/) | E5 | OpenSSL, AWS-LC, BoringSSL, wolfSSL, Botan, Bouncy Castle, Go and RustCrypto: each private key is imported and, when it loads, used |
-| [`wycheproof-format/`](wycheproof-format/) | all | The format and the schemas of the 130 files, checked with Wycheproof's own tool (`vectorgen fmt --check` and `lint`) |
+| [`wycheproof-format/`](wycheproof-format/) | all | The format and the schemas of the 154 files, checked with Wycheproof's own tool (`vectorgen fmt --check` and `lint`) |
 
 ## Common rules
 
@@ -24,7 +24,7 @@ runs. Each directory has a README with the versions, the requirements, the time 
   and downloads and builds everything under `$WORK` (default `${TMPDIR:-/tmp}/pqc-edge-vectors-work`). Nothing is
   installed system-wide and nothing is written in the repository.
 - Versions are pinned by commit, by tag checked against its commit, or by checksum, and printed in the output.
-- The files in `logs/` are the output of our run of the script next to them, on 8 December 2026 (those of `pkcs8-private-keys/` and `wycheproof-format/`, on 23 December 2026), on an x86_64
+- The files in `logs/` are the output of our run of the script next to them, on 8 December 2026 (those of `pkcs8-private-keys/`, on 23 December 2026; those of `wycheproof-format/` and the parts `c`, `languages` and `node` of `slhdsa/`, on 2 January 2027), on an x86_64
   machine with AVX2 and without AVX-512 (AMD Ryzen 5 5500U, Linux under WSL2). The test programs that take the
   processor into account were also run on a machine with AVX-512 (Intel Xeon Platinum 8573C): those logs are in
   `harnesses/logs-avx512/` and `wolfssl-x86-older/logs/`, and `slhdsa/logs/run_slhdsa_languages_csharp_swift.log` is

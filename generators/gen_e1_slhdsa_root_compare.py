@@ -1,9 +1,8 @@
 """Family E1, added file: the comparison of the computed root with PK.root in SLH-DSA verification (pure SLH-DSA).
 
-The other E1 files cannot detect a root compared only in part: a signature whose computed root agrees with PK.root
-in many bytes would be a forgery. Two narrower faults can be detected, because the last authentication node of the
-top XMSS tree enters exactly one hash before the comparison (FIPS 205, Algorithm 11 line 12 or 15, then
-Algorithm 13 line 13):
+The verification and signing files of E1 do not detect a root compared only in part. Two narrow faults can be
+detected by a search, because the last authentication node of the top XMSS tree enters exactly one hash before the
+comparison (FIPS 205, Algorithm 11 line 12 or 15, then Algorithm 13 line 13):
 
   * a comparison of very few bytes (1 to 3 at either end), and
   * a comparison that stops at the first zero byte (strcmp, strncmp, C-string handling in a binding).
@@ -11,6 +10,9 @@ Algorithm 13 line 13):
 Replacing that node changes the computed root and nothing else, and each try costs one call to H. A search over
 2^8 to 2^26 values therefore gives a signature whose computed root agrees with PK.root in a chosen 1 to 3 bytes and
 differs elsewhere. Every such signature is invalid under Algorithm 13, because the roots differ.
+
+A comparison of more bytes is out of reach of this search; it is detected by the files of
+gen_e1_slhdsa_root_changed.py, which change a byte of PK.root in the key instead.
 
 The searches are not repeated on every run: their results are kept in e1_root_compare_hits.json, next to this
 script, and this generator only rebuilds each node from its counter and checks that the computed root still has the

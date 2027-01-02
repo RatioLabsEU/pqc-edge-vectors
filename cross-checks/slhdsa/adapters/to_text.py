@@ -5,7 +5,8 @@ Usage:  to_text.py <vectors/ directory> <output directory>
 
 SLH-DSA (E1), the 17-field format of the published harness tests/slh-dsa/c/slhdsa_harness.h of
 RatioLabsEU/pqc-field-notes, one file <set>.txt:
-  sv|E1-v<tcId>|set|external|pure|-|none|expected||pk|||msg|ctx||sig|comment
+  sv|E1-v<tcId>|set|external|pure|-|none|expected||pk|||msg|ctx||sig|comment    (vn and vk for the two
+                                                                                 root-comparison files)
   sg|E1-s<tcId>|set|external|pure|<1 deterministic, 0 with rnd>|none|expected|sk|pk||rnd|msg|ctx||sig|comment
 The comment starts with "OWN E": the harness then labels these vectors OWN (not NIST).
 HashSLH-DSA (family E7), the same 17-field format, with "preHash", the hash function in field 7 and PH(M) in field 15:
@@ -27,6 +28,13 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "generators"))
+
+
+def kind(path):
+    """The letter of the identifier: v for the verification file, vn and vk for the two root-comparison files (a
+    replaced authentication node, a root changed in the key), s for the signing file."""
+    name = os.path.basename(path)
+    return "s" if "_sign_" in name else "vn" if "root_compare" in name else "vk" if "root_changed" in name else "v"
 
 
 def load(p):
@@ -57,12 +65,12 @@ def main(base, out_dir):
                 o.write("\n".join(lines) + "\n")
             count[name] = len(lines)
     per_set = {}
-    for f in sorted(glob.glob(os.path.join(base, "e1", "*_verify_test.json"))):
+    for f in sorted(glob.glob(os.path.join(base, "e1", "*_verify*_test.json"))):
         d = load(f)
         for g in d["testGroups"]:
             for t in g["tests"]:
                 per_set.setdefault(d["algorithm"], []).append("|".join([
-                    "sv", "E1-v%d" % t["tcId"], d["algorithm"], "external", "pure", "-", "none", t["result"], "",
+                    "sv", "E1-%s%d" % (kind(f), t["tcId"]), d["algorithm"], "external", "pure", "-", "none", t["result"], "",
                     g["publicKey"].upper(), "", "", t["msg"].upper(), t.get("ctx", "").upper(), "", t["sig"].upper(),
                     com(t)]))
     for f in sorted(glob.glob(os.path.join(base, "e1", "*_sign_test.json"))):

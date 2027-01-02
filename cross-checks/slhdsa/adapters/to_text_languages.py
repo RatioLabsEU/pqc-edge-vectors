@@ -22,6 +22,13 @@ import os
 import sys
 
 
+def kind(path):
+    """The letter of the identifier: v for the verification file, vn and vk for the two root-comparison files (a
+    replaced authentication node, a root changed in the key), s for the signing file."""
+    name = os.path.basename(path)
+    return "s" if "_sign_" in name else "vn" if "root_compare" in name else "vk" if "root_changed" in name else "v"
+
+
 def load(p):
     with open(p, encoding="utf-8") as f:
         return json.load(f)
@@ -47,7 +54,7 @@ def main(base, out_dir):
                 for t in g["tests"]:
                     acc = t["result"] == "acceptable"
                     exp = "0" if t["result"] == "invalid" else "1"
-                    ident = "%s-%s%d" % (fam, "s" if sign else "v", t["tcId"])
+                    ident = "%s-%s%d" % (fam, kind(f), t["tcId"])
                     if sign:
                         if acc:
                             continue

@@ -24,11 +24,11 @@ The notes and tests of the earlier parts are in
 
 ## Families
 
-6,632 vectors in 130 files. The family codes are the ones we used while working; they are not consecutive.
+6,752 vectors in 154 files. The family codes are the ones we used while working; they are not consecutive.
 
 | Family | Algorithm | What it covers | Files | Vectors |
 |---|---|---|---|---|
-| [E1](vectors/e1/) | SLH-DSA (FIPS 205) | Verification and signing: context, domain separation, lengths, tree indices at their limits | 24 | 680 |
+| [E1](vectors/e1/) | SLH-DSA (FIPS 205) | Verification and signing: context, domain separation, lengths, tree indices at their limits, the comparison of the root | 48 | 800 |
 | [E2c](vectors/e2c/) | ML-KEM (FIPS 203) | Decapsulation: the hash check of the key and implicit rejection | 3 | 138 |
 | [E3](vectors/e3/) | ML-KEM | Encapsulation: the modulus check with few coefficients out of range | 3 | 543 |
 | [E4](vectors/e4/) | ML-DSA (FIPS 204) | Verification: the norm of `z` position by position | 3 | 663 |

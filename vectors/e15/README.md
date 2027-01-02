@@ -167,10 +167,13 @@ reference implementation when we searched on 8 December 2026. It has not been re
 
 - Only h = 10 for XMSS and h = 20 with d = 2 for XMSS^MT, with SHA2 and SHAKE256 at n = 32 and n = 24. Heights 16
   and 20 for XMSS, SHA-512, SHAKE128 and more layers are not covered.
-- The three partial-root-comparison faults in the table above are detected by no collection, and no vector can detect
-  them. The root enters the message hash, H_msg(r || root || toByte(idx_sig, n), M), and SEED enters every keyed hash,
-  so changing the key changes the whole computation. Detecting such a fault would need two roots that differ only in
-  the skipped bytes.
+- The three partial-root-comparison faults in the table above are detected by no collection. E15 has no vector for
+  them, but one can be made, and an earlier version of this README was wrong to say otherwise: a signature made with
+  one byte of the root changed in the key, and verified under the public key with the same change, leads to the root
+  of the unchanged key, which differs from the key's root in that byte only. `measurements/xmss_root_changed.py`
+  shows it with the reference for the eight sets of this family (`measurements/xmss_root_changed.txt`). It is the
+  construction of the `_root_changed_` files of [E1](../e1/), described in
+  [issue 304 of C2SP/wycheproof](https://github.com/C2SP/wycheproof/issues/304).
 - Botan has no XMSS^MT and liboqs has one XMSS^MT set. XMSSMT-SHAKE256_20/2_256 is confirmed by two implementations
   (wolfSSL and Bouncy Castle 1.87), and the two 192-bit XMSS^MT sets by wolfSSL and unreleased Bouncy Castle code.
 - Memory errors were checked only in the liboqs control above.

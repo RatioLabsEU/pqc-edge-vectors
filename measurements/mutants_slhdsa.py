@@ -343,7 +343,7 @@ def load(vect, acvp, sets):
     """List of (collection, parameter set, cases); case = (id, mode, hashAlg, pk, msg, ctx, sig, expected, comment,
     flags)."""
     out = {}
-    for fam, pattern, pre in (("E1", "e1/*_verify_test.json", False), ("E7", "e7/hash_slh_dsa_*_verify_test.json", True)):
+    for fam, pattern, pre in (("E1", "e1/*_verify*_test.json", False), ("E7", "e7/hash_slh_dsa_*_verify_test.json", True)):
         for f in sorted(glob.glob(os.path.join(vect, pattern))):
             d = json.load(open(f, encoding="utf-8"))
             if sets and d["algorithm"] not in sets:

@@ -32,7 +32,7 @@ Each part uses its own working directory for the harness, so parts can run at th
 - `c`: sphincsplus (`ef36d20ff358`, the baseline), OpenSSL (`354f1cf64842`), BoringSSL (`12cb59022ae9`), wolfSSL
   (`511ea63482eb`, modes `auto`, `no-avx512`, `no-avx2`), liboqs 0.16.0, Botan (`3a5a820fa54e`), leancrypto 1.9.1, with
   the build options of the harness. Our file per parameter set holds the E1 vectors and the valid and invalid
-  HashSLH-DSA vectors (1,472 lines in all). `SIGGEN_SETS` is set to all 12 parameter sets so that our signing vectors
+  HashSLH-DSA vectors (1,592 lines in all). `SIGGEN_SETS` is set to all 12 parameter sets so that our signing vectors
   of every set run; the harness then also signs its own ACVP sigGen vectors with the slow "s" sets. This is the long
   part: about 95 minutes in our first run on a loaded machine, 30 minutes for a second run with the builds kept.
 - `c-acceptable`: the 216 acceptable HashSLH-DSA vectors (a pre-hash weaker than the parameter set), written as
@@ -50,7 +50,7 @@ Each part uses its own working directory for the harness, so parts can run at th
 - `noble`: `adapters/noble_hash.mjs` on the 24 HashSLH-DSA files, with `@noble/post-quantum` 0.7.1 and
   `@noble/hashes` 2.4.0 installed from the `package-lock.json` of the harness. Deterministic signatures are compared
   byte for byte. About 30 minutes (signing with the "s" sets in JavaScript).
-- `node`: `adapters/node_crypto_slhdsa_verify.mjs` on the 12 E1 verification files, through the OpenSSL that Node.js
+- `node`: `adapters/node_crypto_slhdsa_verify.mjs` on the 36 E1 verification files, through the OpenSSL that Node.js
   carries (Node 26.14.0 has OpenSSL 3.5.9). A quick check, not part of the tables.
 
 ## Requirements
@@ -81,7 +81,9 @@ accepted, valid rejected, and for the acceptable vectors how many the library ac
 error before verifying). `run_slhdsa_liboqs_asan.sh` prints per parameter set either where AddressSanitizer stopped
 (the last vector handed to the library and the first frames) or that there was no warning.
 
-`logs/` has the output of our run of each script, and of each part of `run_slhdsa.sh` run separately. The harness
+`logs/` has the output of our run of each script, and of each part of `run_slhdsa.sh` run separately. The logs of the
+parts `c`, `languages` and `node` are from 2 January 2027, with the 48 files of E1; the others are from December 2026,
+with its first 24 files. The harness
 prints the date and time of each run and the machine load; paths under `$WORK` are printed as `$WORK/...`; nothing
 else is edited.
 

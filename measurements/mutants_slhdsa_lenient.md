@@ -16,5 +16,5 @@ Each cell: accepts invalid / rejects valid / breaks (FP/FN/ERR).
 | lenient: message not hashed | also accepts: M' with the message in clear | 0/0/0 | 0/0/0 | 12/0/0 | ours only |
 | lenient: pure signature of the digest | also accepts: a pure signature made over the digest | 0/0/0 | 0/0/0 | 12/0/0 | ours only |
 
-Vectors per collection (excluding "acceptable"): A 504, E1 548, E7 648. Parameter sets: all 12
+Vectors per collection (excluding "acceptable"): A 504, E1 668, E7 648. Parameter sets: all 12
 Mutants: 12. A only: 0; ours only: 11; both: 1; nobody: 0

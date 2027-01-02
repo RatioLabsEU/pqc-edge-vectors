@@ -128,7 +128,7 @@ part_noble() {
 part_node() {
     echo; echo "################ E1 verification through node:crypto (a quick first pass)"
     echo "# node $(node --version), OpenSSL $(node -p process.versions.openssl)"
-    node "$AD/node_crypto_slhdsa_verify.mjs" "$ROOT"/vectors/e1/*_verify_test.json 2>&1
+    node "$AD/node_crypto_slhdsa_verify.mjs" "$ROOT"/vectors/e1/*_verify*_test.json 2>&1
 }
 
 for a in "$@"; do
